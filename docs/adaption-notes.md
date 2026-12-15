@@ -91,6 +91,27 @@ node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_J
 - В ответе на запуск `constraints_status='failed'`: сервис не вынес ограничения из промпта. На генерацию это не влияет, а тип в каждой строке проверит `validate.py` в S9.
 - Дальше: `python pipeline/invent.py --status`, после `succeeded` — `--download` в `pipeline/data/invent_labels.jsonl`. Это уже S9, после 20:30.
 
+## S9: бенчмарк (15.12, 21:30)
+Подробности, метод и таблица для README лежат в `eval/README.md`, сырые данные — в `eval/results.json`.
+
+| Метрика | Наш пайплайн | Наивный вариант |
+|---|---|---|
+| Точная цена с точностью до $1 | 59 из 60 | 13 из 60 |
+| Средняя ошибка цены | $53 | $11 577 |
+| Скрытые кредиты пойманы | 25 из 26 | 0 из 26 |
+| Parent PLUS найден | 20 из 21 | 21 из 21 |
+
+- **Rate limit Adaption.** При 4 одновременных запросах приходит 429 «Inference rate limit reached for this user; retry after 60 seconds». С 2 одновременными ни одного 429. В демо 3 письма, это далеко от лимита. Но если клиент шлёт письма параллельно, а кто-то загрузит много писем, часть получит 502. Повтор при 429 есть только в eval, в `/api/extract` его нет.
+- **Правка для C в `lib/engine/aidTypes.ts`.** Это отобранные ключевые слова из меток Invent. На строках писем точность растёт с 89,2% до 97,3%, на отложенных метках Invent — с 83,9% до 86,7%. Заодно это чинит промах L28 (Parent PLUS).
+  - `direct_unsubsidized`: `"unsub"`;
+  - `fseog`: `"seog"`;
+  - `merit_scholarship`: `"trustee"`;
+  - `work_study`: `"student employment"`, `"campus employment"`, `"campus job"`;
+  - `parent_plus`: `"direct plus"`, `"plus (parent)"`.
+
+  Полный выученный список (`eval/classification.json`) даёт 97,9% и 88,1%, но в нём есть одиночные слова вроде «study», «private», «plus». Без ручной проверки их брать опасно.
+- **Токены.** На письмо у нас уходит в среднем около 1400 выходных токенов, хотя сам JSON занимает примерно 800. Остальное — холостой хвост из пробелов у gemma. Стриминг с обрывом этого хвоста сократит и задержку, и стоимость.
+
 ## Для C (вне зоны B)
 1. ~~`programDebt`~~ и ~~переменные лимитов в `.env.example`~~ сделаны в 99d2212.
 2. **`.env.example`:**

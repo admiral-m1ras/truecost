@@ -3,9 +3,9 @@
 | File | Step | What it does |
 |---|---|---|
 | `invent.py` | S3 | Adaption Invent: ~1000 aid-line label variants with their aid type |
-| `validate.py` | S9 | Drops Invent rows with a type outside the taxonomy or duplicate labels |
-| `generate.py` | S9 | 60–90 deterministic letters + exact ground truth (federal limits, missing COA lines, first-year grants) |
-| `eval.py` | S9 | Our pipeline vs a naive prompt → `eval/results.json` |
+| `validate.py` | S9 | Invent rows → clean (label, type) pairs: label from the prompt, type from the answer; drops ambiguous, contradicting and duplicate rows |
+| `generate.py` | S9 | 60 deterministic letters (txt / pdf / photo, 3 templates) + exact ground truth → `eval/letters/` |
+| `../eval/benchmark.test.ts` | S9 | `npm run eval`: our pipeline vs a naive prompt → `eval/results.json` (results: `eval/README.md`) |
 
 ```bash
 pip install -r pipeline/requirements.txt
