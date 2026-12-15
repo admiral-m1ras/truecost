@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+/*
+ * TrueCost design tokens.
+ * Spacing: Tailwind's 4px scale only. Radius: one value (rounded-lg, 8px) for cards, controls and badges.
+ * Depth: borders, no shadows. Colour is reserved for meaning: gift / earned / debt / info.
+ * Type: Geist for everything, Geist Mono only for quotes from a letter.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-paper: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-ink: #15191f;
+  --color-ink-2: #2f3640;
+  --color-muted: #566070;
+  --color-line: #e2dfd6;
+  --color-line-strong: #c4c0b3;
+  --color-focus: #2a56d6;
+
+  --color-gift: #17734a;
+  --color-gift-bg: #e8f4ed;
+  --color-gift-line: #b9dcc7;
+  --color-earned: #8a5700;
+  --color-earned-bg: #fbf0d4;
+  --color-earned-line: #e8cf92;
+  --color-debt: #b42318;
+  --color-debt-bg: #fdecea;
+  --color-debt-line: #f0bdb7;
+  --color-info: #1f4e8c;
+  --color-info-bg: #e9f0fa;
+  --color-info-line: #bcd0ea;
+  --color-neutral-bg: #eceef0;
+
+  --color-series-1: #1f4e8c;
+  --color-series-2: #c2571a;
+  --color-series-3: #1f7a7a;
+  --color-series-4: #6b5b3e;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #cfdcf7;
+}
+
+/* Money columns line up. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Indeterminate progress: a short bar sliding across the track. */
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.progress-indeterminate {
+  animation: progress-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
