@@ -6,6 +6,7 @@
  */
 import "server-only";
 import type { NegotiateRequest, NegotiateResponse, OfferAnalysis } from "@/lib/contracts";
+import { chatText, isMock } from "@/lib/ai/adaption";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
@@ -63,6 +64,13 @@ Thank you for your time.
 Sincerely,
 [Your name]`;
 
+const QUESTIONS = [
+  "Which of my grants renew every year, and what conditions apply?",
+  "Does the cost of attendance include housing, books, transportation and personal expenses?",
+  "Will an outside scholarship reduce my grants or my loans first?",
+  "Is the Parent PLUS loan required to enroll, or optional?",
+];
+
 export function templateLetter(req: NegotiateRequest): NegotiateResponse {
   const facts = buildFacts(req.target, req.competitors);
   const blocks = [TEMPLATE_INTRO];
@@ -71,21 +79,78 @@ export function templateLetter(req: NegotiateRequest): NegotiateResponse {
   if (req.student.circumstance) blocks.push(`I would also like you to know about my situation: ${req.student.circumstance}`);
   blocks.push(TEMPLATE_END);
   const { text, used } = fillFacts(blocks.join("\n\n"), facts);
-  return {
-    letter: text,
-    questions: [
-      "Which of my grants renew every year, and what conditions apply?",
-      "Does the cost of attendance include housing, books, transportation and personal expenses?",
-      "Will an outside scholarship reduce my grants or my loans first?",
-      "Is the Parent PLUS loan required to enroll, or optional?",
-    ],
-    factsUsed: used,
-    mock: true,
-  };
+  return { letter: text, questions: QUESTIONS, factsUsed: used, mock: true };
+}
+
+/** What each fact means, for the model. The model sees ids and meanings, never the values. */
+const FACT_MEANING: Record<string, string> = {
+  target_school: "name of the college this email is sent to",
+  target_grants: "grants and scholarships per year in this college's offer",
+  target_net_price: "this college's net price per year: full cost of attendance minus grants (before loans)",
+  rival_school: "name of a competing college that offered more grant aid",
+  rival_grants: "grants and scholarships per year from the competing college",
+  grant_gap: "how much more grant aid per year the competing college offered",
+  cheapest_school: "name of the college with the lowest four-year net price",
+  four_year_gap: "how much more this college costs over four years than the cheapest one",
+  student_major: "the student's intended major",
+  student_circumstance: "the student's special circumstance, in their own words",
+};
+
+export const NEGOTIATE_SYSTEM_PROMPT = `You write a short email from a high school senior to a US college financial aid office, asking for a professional judgment review of the grant aid in their offer.
+Hard rules:
+- Never write a digit or an amount. Every school name, amount and figure must be a placeholder from the list, written exactly as {{id}}. Never invent other placeholders.
+- Only use facts from the list. Do not add details, dates or claims that are not there.
+- Tone: grateful, specific, brief (150 to 250 words, 3 to 5 short paragraphs). Say the college is a top choice, give the facts, ask whether additional grant aid could be considered, offer to send the competing offer or documents.
+- No ultimatums or threats, no "unless", no demands. Ask for grants, not for more loans or work-study.
+- End with "Sincerely," and then "[Your name]" on its own line.
+- Output only the email body: no subject line, no notes, no markdown.`;
+
+function negotiateUserPrompt(facts: Facts): string {
+  const list = Object.keys(facts)
+    .map((id) => `- {{${id}}}: ${FACT_MEANING[id] ?? id}`)
+    .join("\n");
+  return `Placeholders you may use:\n${list}\n\nWrite the email now.`;
+}
+
+const LETTER_MIN = 300;
+const LETTER_MAX = 3000;
+
+/** Why the model's text cannot be used, or null if it can. */
+export function rejectReason(text: string, facts: Facts): string | null {
+  if (text.length < LETTER_MIN || text.length > LETTER_MAX) return `length ${text.length}`;
+  if (hasRawNumbers(text)) return "raw numbers";
+  const { missing } = fillFacts(text, facts);
+  if (missing.length) return `unknown placeholders: ${missing.join(", ")}`;
+  if (!text.includes("{{target_school}}")) return "no target school";
+  return null;
+}
+
+/** Facts plus what the student told us (their own words go in verbatim, through placeholders). */
+function factsFor(req: NegotiateRequest): Facts {
+  const facts = buildFacts(req.target, req.competitors);
+  const major = req.student.major?.trim().slice(0, 80);
+  const circumstance = req.student.circumstance?.trim().slice(0, 600);
+  if (major) facts.student_major = major;
+  if (circumstance) facts.student_circumstance = circumstance;
+  return facts;
 }
 
 export async function negotiate(req: NegotiateRequest): Promise<NegotiateResponse> {
-  // TODO(S8): chatText() writes the body with {{placeholders}}; if hasRawNumbers() or
-  // fillFacts().missing is not empty, fall back to the template.
-  return templateLetter(req);
+  if (isMock()) return templateLetter(req);
+  const facts = factsFor(req);
+  let text: string;
+  try {
+    text = await chatText(NEGOTIATE_SYSTEM_PROMPT, negotiateUserPrompt(facts), { signal: AbortSignal.timeout(60_000) });
+  } catch (e) {
+    console.warn("negotiate: model call failed, using the template:", e instanceof Error ? e.message : e);
+    return templateLetter(req);
+  }
+  text = text.replace(/^```\w*\s*|\s*```$/g, "").trim();
+  const reason = rejectReason(text, facts);
+  if (reason) {
+    console.warn(`negotiate: model text rejected (${reason}), using the template`);
+    return templateLetter(req);
+  }
+  const { text: letter, used } = fillFacts(text, facts);
+  return { letter, questions: QUESTIONS, factsUsed: used, mock: false };
 }

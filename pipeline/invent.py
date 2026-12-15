@@ -12,6 +12,7 @@ Usage (from truecost/):
     python pipeline/invent.py --estimate        # price only, creates nothing
     python pipeline/invent.py --launch --rows 1000
     python pipeline/invent.py --status
+    python pipeline/invent.py --download        # when succeeded: rows -> pipeline/data/invent_labels.jsonl
 
 Reads ADAPTION_API_KEY from .env.local. Docs: https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset/
 """
@@ -25,6 +26,7 @@ from adaption import Adaption
 from dotenv import load_dotenv
 
 STATE = Path(__file__).with_name("state.json")
+ROWS = Path(__file__).parent / "data" / "invent_labels.jsonl"
 
 TYPES = [
     "pell", "fseog", "state_grant", "institutional_grant", "merit_scholarship",
@@ -53,6 +55,7 @@ def main() -> None:
     ap.add_argument("--estimate", action="store_true")
     ap.add_argument("--launch", action="store_true")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--download", action="store_true")
     ap.add_argument("--rows", type=int, default=1000)
     args = ap.parse_args()
     c = client()
@@ -71,6 +74,11 @@ def main() -> None:
     if args.status:
         state = json.loads(STATE.read_text())
         print(c.datasets.get(state["invent_dataset_id"]))
+    if args.download:
+        state = json.loads(STATE.read_text())
+        ROWS.parent.mkdir(exist_ok=True)
+        c.datasets.download(state["invent_dataset_id"], file_format="jsonl").write_to_file(ROWS)
+        print("saved", ROWS, sum(1 for _ in ROWS.open(encoding="utf-8")), "rows")
 
 
 if __name__ == "__main__":

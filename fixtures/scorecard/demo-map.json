@@ -1,0 +1,27 @@
+{
+  "note": "The demo letters are from fictional schools. For College Scorecard data each one stands in for a comparable real school (sector, tuition, a bachelor's in nursing, CIP 51.38). The UI must say so next to the numbers.",
+  "cip4": "5138",
+  "schools": [
+    {
+      "id": "whitmore",
+      "school": "Whitmore University",
+      "unitid": 216597,
+      "real": "Villanova University",
+      "why": "Private, tuition above $60k, large BSN program"
+    },
+    {
+      "id": "lakeview",
+      "school": "Lakeview State University",
+      "unitid": 204796,
+      "real": "Ohio State University-Main Campus",
+      "why": "Public flagship, in-state tuition near $12-14k, large BSN program"
+    },
+    {
+      "id": "lakeside",
+      "school": "Lakeside College",
+      "unitid": 183239,
+      "real": "Saint Anselm College",
+      "why": "Private college, tuition near $50k, BSN program"
+    }
+  ]
+}

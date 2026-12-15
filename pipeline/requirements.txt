@@ -1,2 +1,5 @@
 adaption>=0.16.0
 python-dotenv>=1.0
+pillow>=10
+# optional: render_letters.py falls back to headless Chrome/Edge without it
+playwright>=1.45

@@ -3,8 +3,10 @@
  * zod error and the PDF path (which input actually works is decided in S1b).
  */
 import "server-only";
+import type * as z from "zod";
 import { ExtractedOfferJsonSchema, ExtractedOfferSchema, type ExtractResult, type ExtractedOffer } from "@/lib/contracts";
-import { chatJson, isMock, type ContentPart } from "@/lib/ai/adaption";
+import { AdaptionJsonError, chatJson, isMock, type ContentPart } from "@/lib/ai/adaption";
+import { pdfTextLayer } from "@/lib/ai/pdfText";
 import whitmore from "@/fixtures/offers/whitmore.json";
 import lakeview from "@/fixtures/offers/lakeview.json";
 import lakeside from "@/fixtures/offers/lakeside.json";
@@ -42,6 +44,12 @@ export interface ExtractInput {
   pdf: ArrayBuffer | null;
 }
 
+/**
+ * Raw PDFs go to the model as a `file` part only if Adaption reads them (S1b decides;
+ * ADAPTION_PDF_FILE=1). Otherwise the server's own text layer stands in for the PDF.
+ */
+const sendPdfFile = () => process.env.ADAPTION_PDF_FILE === "1";
+
 function toParts(input: ExtractInput): ContentPart[] {
   const parts: ContentPart[] = [];
   if (input.text) parts.push({ type: "text", text: `Letter text:\n\n${input.text}` });
@@ -49,14 +57,22 @@ function toParts(input: ExtractInput): ContentPart[] {
     const b64 = Buffer.from(img.bytes).toString("base64");
     parts.push({ type: "image_url", image_url: { url: `data:${img.type || "image/jpeg"};base64,${b64}`, detail: "high" } });
   }
-  if (input.pdf) {
+  if (input.pdf && sendPdfFile()) {
     const b64 = Buffer.from(input.pdf).toString("base64");
     parts.push({ type: "file", file: { filename: input.name, file_data: `data:application/pdf;base64,${b64}` } });
   }
-  if (input.images.length || input.pdf) {
+  if (parts.length > (input.text ? 1 : 0)) {
     parts.unshift({ type: "text", text: "Extract the offer from this letter (all pages)." });
   }
   return parts;
+}
+
+/** Short, model-readable list of what zod rejected. */
+export function zodSummary(error: z.ZodError): string {
+  return error.issues
+    .slice(0, 12)
+    .map((i) => `- ${i.path.join(".") || "(root)"}: ${i.message}`)
+    .join("\n");
 }
 
 /** "$21,000" -> 21000 for the fields that must be numbers; models sometimes return strings. */
@@ -91,13 +107,47 @@ export async function extractOffer(input: ExtractInput): Promise<ExtractResult> 
     const offer = FIXTURES[key];
     return { fileName: input.name, offer, model: "mock", ms: Date.now() - started, mock: true, unverifiedItems: unverifiedItems(offer, input.text) };
   }
-  const { data, model } = await chatJson({
-    system: EXTRACT_SYSTEM_PROMPT,
-    parts: toParts(input),
-    schemaName: "extracted_offer",
-    schema: OFFER_SCHEMA,
-    signal: AbortSignal.timeout(90_000),
-  });
-  const offer = ExtractedOfferSchema.parse(normalizeMoney(data));
-  return { fileName: input.name, offer, model, ms: Date.now() - started, mock: false, unverifiedItems: unverifiedItems(offer, input.text) };
+  // A raw PDF (curl, or the browser could not render it): read its text layer here.
+  let text = input.text;
+  if (input.pdf && !text) text = await pdfTextLayer(input.pdf).catch(() => null);
+  if (input.pdf && !text && !input.images.length && !sendPdfFile()) {
+    throw new UserFacingError("This PDF has no text layer (a scan?). Upload a photo or a screenshot of the letter instead.");
+  }
+  const parts = toParts({ ...input, text });
+  if (!parts.length) throw new UserFacingError("The letter is empty.");
+
+  // One deadline for the first try and the retry, inside the route's maxDuration.
+  const signal = AbortSignal.timeout(100_000);
+  const ask = (followUp?: { role: "assistant" | "user"; content: string }[]) =>
+    chatJson({ system: EXTRACT_SYSTEM_PROMPT, parts, followUp, schemaName: "extracted_offer", schema: OFFER_SCHEMA, signal });
+
+  let problem: string;
+  let previous: string;
+  try {
+    const first = await ask();
+    const parsed = ExtractedOfferSchema.safeParse(normalizeMoney(first.data));
+    if (parsed.success) return done(input.name, parsed.data, first.model, started, text);
+    problem = `It does not match the schema:\n${zodSummary(parsed.error)}`;
+    previous = JSON.stringify(first.data).slice(0, 8000);
+  } catch (e) {
+    if (!(e instanceof AdaptionJsonError)) throw e;
+    problem = "It is not valid JSON.";
+    previous = e.content.slice(0, 8000);
+  }
+
+  // One retry that shows the model its answer and what was wrong with it.
+  const second = await ask([
+    { role: "assistant", content: previous },
+    { role: "user", content: `Your answer cannot be used. ${problem}\nReturn the corrected JSON object only, with every key of the schema.` },
+  ]);
+  const parsed = ExtractedOfferSchema.safeParse(normalizeMoney(second.data));
+  if (!parsed.success) throw new UserFacingError(`Could not read this letter reliably. Add its lines by hand in Review.\n${zodSummary(parsed.error)}`);
+  return done(input.name, parsed.data, second.model, started, text);
+}
+
+/** An error whose message is meant for the user (the route passes it through). */
+export class UserFacingError extends Error {}
+
+function done(fileName: string, offer: ExtractedOffer, model: string, started: number, text: string | null): ExtractResult {
+  return { fileName, offer, model, ms: Date.now() - started, mock: false, unverifiedItems: unverifiedItems(offer, text) };
 }
