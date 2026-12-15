@@ -1,0 +1,18 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Riverbend College Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$20,425	$20,425	$40,850
+Housing and Food	$7,325	$7,325	$14,650
+Total Cost of Attendance	$27,750	$27,750	$55,500
+Awards
+Item	Fall	Spring	Academic Year
+MAP Grant (Illinois)	$4,125	$4,125	$8,250
+University Grant	$3,700	$3,700	$7,400
+Welcome Grant - first year only (first year only)	$350	$350	$700
+Federal Direct Subsidized Loan	$1,750	$1,750	$3,500
+Fed Direct Unsub	$1,000	$1,000	$2,000
+Federal Parent PLUS Loan	$9,275	$9,275	$18,550
+Total Awards	$20,200	$20,200	$40,400
+Amount You Owe: $15,100 per year

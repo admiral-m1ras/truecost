@@ -1,0 +1,76 @@
+{
+  "school": "Ironwood Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 60800,
+    "housingFood": 9500,
+    "books": 1400,
+    "transportation": 550,
+    "personal": 950,
+    "other": null,
+    "total": 73200,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Supplemental Educational Opportunity Grant",
+      "amount": 4000,
+      "period": "year",
+      "typeGuess": "fseog",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Supplemental Educational Opportunity Grant $4,000"
+    },
+    {
+      "label": "TAP Award",
+      "amount": 6400,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "TAP Award $6,400"
+    },
+    {
+      "label": "Ironwood Tuition Grant",
+      "amount": 12050,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ironwood Tuition Grant $12,050"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 1600,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Founders Award $1,600"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $5,500"
+    },
+    {
+      "label": "Parent PLUS (est.)",
+      "amount": 9050,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS (est.) $9,050"
+    }
+  ],
+  "stated": {
+    "totalAid": 38600,
+    "netCost": 34600,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}

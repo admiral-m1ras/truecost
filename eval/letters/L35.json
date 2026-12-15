@@ -1,0 +1,94 @@
+{
+  "school": "Oakmont University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 37850,
+    "housingFood": 9250,
+    "books": 1050,
+    "transportation": 1450,
+    "personal": 1250,
+    "other": null,
+    "total": 50850,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 950,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $950"
+    },
+    {
+      "label": "Federal SEOG",
+      "amount": 400,
+      "period": "year",
+      "typeGuess": "fseog",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal SEOG $400"
+    },
+    {
+      "label": "TEXAS Grant",
+      "amount": 3200,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "TEXAS Grant $3,200"
+    },
+    {
+      "label": "Oakmont Grant",
+      "amount": 4800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Oakmont Grant $4,800"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 3950,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Founders Award $3,950"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 2400,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $2,400"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 3100,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $3,100"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 8700,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan $8,700"
+    }
+  ],
+  "stated": {
+    "totalAid": 13300,
+    "netCost": 37550,
+    "netCostLabel": "Net Price"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "school": "Thornfield University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 24100,
+    "housingFood": 9650,
+    "books": 1400,
+    "transportation": 1600,
+    "personal": 2750,
+    "other": null,
+    "total": 39500,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $7,395"
+    },
+    {
+      "label": "Thornfield Tuition Grant",
+      "amount": 6450,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Thornfield Tuition Grant $6,450"
+    },
+    {
+      "label": "Early Deposit Award (first year only)",
+      "amount": 2950,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Early Deposit Award (first year only) $2,950"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 16050,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $16,050"
+    }
+  ],
+  "stated": {
+    "totalAid": 38345,
+    "netCost": 1155,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}

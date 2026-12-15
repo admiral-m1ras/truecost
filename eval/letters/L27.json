@@ -1,0 +1,67 @@
+{
+  "school": "Glenwood University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 53000,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 53000,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Glenwood Grant",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Glenwood Grant $5,500"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 2100,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Presidential Scholarship $2,100"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    },
+    {
+      "label": "Parent PLUS (est.)",
+      "amount": 10400,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS (est.) $10,400"
+    }
+  ],
+  "stated": {
+    "totalAid": 7600,
+    "netCost": 45400,
+    "netCostLabel": "Net Price"
+  }
+}

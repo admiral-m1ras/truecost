@@ -1,0 +1,76 @@
+{
+  "school": "Quarry Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 41900,
+    "housingFood": 14250,
+    "books": 600,
+    "transportation": 1200,
+    "personal": 2800,
+    "other": null,
+    "total": 60750,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 850,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $850"
+    },
+    {
+      "label": "MAP Grant (Illinois)",
+      "amount": 7700,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "MAP Grant (Illinois) $7,700"
+    },
+    {
+      "label": "University Grant",
+      "amount": 7650,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $7,650"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 1100,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $1,100"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 2550,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $2,550"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2950,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,950"
+    }
+  ],
+  "stated": {
+    "totalAid": 22800,
+    "netCost": 37950,
+    "netCostLabel": "Amount You Owe"
+  }
+}

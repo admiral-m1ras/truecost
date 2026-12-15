@@ -1,0 +1,76 @@
+{
+  "school": "Dunmore Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 24950,
+    "housingFood": 15550,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 40500,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $7,395"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 15350,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $15,350"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 3850,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $3,850"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $5,500"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 4750,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $4,750"
+    },
+    {
+      "label": "Institutional Loan",
+      "amount": 3650,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Loan $3,650"
+    }
+  ],
+  "stated": {
+    "totalAid": 26595,
+    "netCost": 13905,
+    "netCostLabel": "Net Price"
+  }
+}

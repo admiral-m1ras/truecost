@@ -1,0 +1,85 @@
+{
+  "school": "Juniper Valley University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 33500,
+    "housingFood": 16950,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 50450,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Need-Based Grant",
+      "amount": 4100,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $4,100"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 1850,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $1,850"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $2,500"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 7650,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $7,650"
+    },
+    {
+      "label": "University Loan",
+      "amount": 1350,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $1,350"
+    }
+  ],
+  "stated": {
+    "totalAid": 22950,
+    "netCost": 27500,
+    "netCostLabel": "Amount You Owe"
+  }
+}

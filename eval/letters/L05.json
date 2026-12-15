@@ -1,0 +1,76 @@
+{
+  "school": "Eastlake University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 22300,
+    "housingFood": 11950,
+    "books": 800,
+    "transportation": 1000,
+    "personal": 950,
+    "other": null,
+    "total": 37000,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $7,395"
+    },
+    {
+      "label": "University Grant",
+      "amount": 12600,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $12,600"
+    },
+    {
+      "label": "Trustee Scholarship",
+      "amount": 8150,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Trustee Scholarship $8,150"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    },
+    {
+      "label": "University Loan",
+      "amount": 3000,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $3,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 36645,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

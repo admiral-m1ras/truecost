@@ -1,0 +1,94 @@
+{
+  "school": "Dunmore University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 29050,
+    "housingFood": 15550,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 44600,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $7,395"
+    },
+    {
+      "label": "Federal SEOG",
+      "amount": 3000,
+      "period": "year",
+      "typeGuess": "fseog",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal SEOG $3,000"
+    },
+    {
+      "label": "Cal Grant A",
+      "amount": 7700,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Cal Grant A $7,700"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 5800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $5,800"
+    },
+    {
+      "label": "Academic Merit Award",
+      "amount": 7850,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Academic Merit Award $7,850"
+    },
+    {
+      "label": "FWS",
+      "amount": 2450,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FWS $2,450"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 39695,
+    "netCost": 4905,
+    "netCostLabel": "Remaining Balance"
+  }
+}

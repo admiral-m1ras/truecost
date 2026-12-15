@@ -1,0 +1,485 @@
+{
+ "seed": 20271215,
+ "letters": [
+  {
+   "id": "L01",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L01.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L02",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "nostated",
+   "file": "L02.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L03",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "nostated",
+   "file": "L03.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L04",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L04.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L05",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L05.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L06",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L06.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L07",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L07.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L08",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L08.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L09",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L09.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L10",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L10.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L11",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "nostated",
+   "file": "L11.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L12",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L12.jpg",
+   "parentPlus": true
+  },
+  {
+   "id": "L13",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L13.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L14",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L14.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L15",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L15.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L16",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L16.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L17",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L17.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L18",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L18.jpg",
+   "parentPlus": true
+  },
+  {
+   "id": "L19",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L19.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L20",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L20.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L21",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "honest",
+   "file": "L21.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L22",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L22.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L23",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L23.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L24",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L24.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L25",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L25.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L26",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L26.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L27",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L27.jpg",
+   "parentPlus": true
+  },
+  {
+   "id": "L28",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L28.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L29",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L29.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L30",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L30.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L31",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L31.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L32",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L32.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L33",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L33.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L34",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L34.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L35",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L35.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L36",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L36.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L37",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "honest",
+   "file": "L37.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L38",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L38.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L39",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "honest",
+   "file": "L39.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L40",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "honest",
+   "file": "L40.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L41",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L41.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L42",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L42.jpg",
+   "parentPlus": true
+  },
+  {
+   "id": "L43",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L43.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L44",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L44.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L45",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L45.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L46",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L46.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L47",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L47.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L48",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L48.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L49",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L49.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L50",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "nostated",
+   "file": "L50.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L51",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "honest",
+   "file": "L51.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L52",
+   "kind": "txt",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L52.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L53",
+   "kind": "pdf",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L53.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L54",
+   "kind": "photo",
+   "template": "cfp",
+   "scenario": "honest",
+   "file": "L54.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L55",
+   "kind": "txt",
+   "template": "letter",
+   "scenario": "nostated",
+   "file": "L55.txt",
+   "parentPlus": false
+  },
+  {
+   "id": "L56",
+   "kind": "pdf",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L56.pdf",
+   "parentPlus": false
+  },
+  {
+   "id": "L57",
+   "kind": "photo",
+   "template": "letter",
+   "scenario": "hidden",
+   "file": "L57.jpg",
+   "parentPlus": false
+  },
+  {
+   "id": "L58",
+   "kind": "txt",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L58.txt",
+   "parentPlus": true
+  },
+  {
+   "id": "L59",
+   "kind": "pdf",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L59.pdf",
+   "parentPlus": true
+  },
+  {
+   "id": "L60",
+   "kind": "photo",
+   "template": "portal",
+   "scenario": "hidden",
+   "file": "L60.jpg",
+   "parentPlus": true
+  }
+ ]
+}

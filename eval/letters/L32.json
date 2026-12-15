@@ -1,0 +1,76 @@
+{
+  "school": "Linden College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 38150,
+    "housingFood": 11600,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 49750,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "MAP Grant (Illinois)",
+      "amount": 1250,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "MAP Grant (Illinois) $1,250"
+    },
+    {
+      "label": "Linden Tuition Grant",
+      "amount": 16000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Linden Tuition Grant $16,000"
+    },
+    {
+      "label": "Trustee Scholarship",
+      "amount": 11950,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Trustee Scholarship $11,950"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Alternative Loan (private lender)",
+      "amount": 5850,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Alternative Loan (private lender) $5,850"
+    }
+  ],
+  "stated": {
+    "totalAid": 40550,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "school": "Linden Hall University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 53900,
+    "housingFood": 9850,
+    "books": 1100,
+    "transportation": 800,
+    "personal": 1750,
+    "other": null,
+    "total": 67400,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "University Grant",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $5,500"
+    },
+    {
+      "label": "Dean's Scholarship",
+      "amount": 11150,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Dean's Scholarship $11,150"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 1200,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $1,200"
+    },
+    {
+      "label": "FWS",
+      "amount": 1250,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FWS $1,250"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 19800,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan $19,800"
+    }
+  ],
+  "stated": {
+    "totalAid": 44400,
+    "netCost": 23000,
+    "netCostLabel": "Amount You Owe"
+  }
+}

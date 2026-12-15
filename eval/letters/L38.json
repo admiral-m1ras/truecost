@@ -1,0 +1,67 @@
+{
+  "school": "Riverbend University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 56650,
+    "housingFood": 15750,
+    "books": 1050,
+    "transportation": 1050,
+    "personal": 2250,
+    "other": null,
+    "total": 76750,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 2100,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $2,100"
+    },
+    {
+      "label": "Need-Based Grant",
+      "amount": 11250,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $11,250"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 3450,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $3,450"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 22300,
+    "netCost": 54450,
+    "netCostLabel": "Amount You Owe"
+  }
+}

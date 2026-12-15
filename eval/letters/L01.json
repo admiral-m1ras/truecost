@@ -1,0 +1,58 @@
+{
+  "school": "Ashford College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 19050,
+    "housingFood": 12100,
+    "books": 800,
+    "transportation": 750,
+    "personal": 1600,
+    "other": null,
+    "total": 34300,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Ashford Tuition Grant",
+      "amount": 4950,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ashford Tuition Grant $4,950"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 9300,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Presidential Scholarship $9,300"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $5,500"
+    },
+    {
+      "label": "Private Education Loan",
+      "amount": 4800,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Private Education Loan $4,800"
+    }
+  ],
+  "stated": {
+    "totalAid": 24550,
+    "netCost": 9750,
+    "netCostLabel": "Remaining Balance"
+  }
+}

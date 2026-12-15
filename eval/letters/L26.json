@@ -1,0 +1,67 @@
+{
+  "school": "Fairhaven College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 53050,
+    "housingFood": 15250,
+    "books": 1200,
+    "transportation": 650,
+    "personal": 1200,
+    "other": null,
+    "total": 71350,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $7,395"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 10300,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Founders Award $10,300"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 1700,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $1,700"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 19395,
+    "netCost": 51955,
+    "netCostLabel": "Net Price"
+  }
+}

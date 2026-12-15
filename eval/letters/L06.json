@@ -1,0 +1,67 @@
+{
+  "school": "Fairhaven College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 17750,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 17750,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Ohio College Opportunity Grant",
+      "amount": 4650,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ohio College Opportunity Grant $4,650"
+    },
+    {
+      "label": "Fairhaven Tuition Grant",
+      "amount": 4100,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fairhaven Tuition Grant $4,100"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $2,500"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 16750,
+    "netCost": 1000,
+    "netCostLabel": "Amount You Owe"
+  }
+}

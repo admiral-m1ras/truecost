@@ -1,0 +1,49 @@
+{
+  "school": "Juniper Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 25300,
+    "housingFood": 16350,
+    "books": 900,
+    "transportation": 850,
+    "personal": 1550,
+    "other": null,
+    "total": 44950,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Early Deposit Award (first year only)",
+      "amount": 550,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Early Deposit Award (first year only) $550"
+    },
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 3150,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $3,150"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $5,500"
+    }
+  ],
+  "stated": {
+    "totalAid": 9200,
+    "netCost": 35750,
+    "netCostLabel": "Remaining Balance"
+  }
+}

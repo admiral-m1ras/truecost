@@ -1,0 +1,76 @@
+{
+  "school": "Marlow College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 40000,
+    "housingFood": 13600,
+    "books": 950,
+    "transportation": 1750,
+    "personal": 1050,
+    "other": null,
+    "total": 57350,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Institutional Award",
+      "amount": 5100,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $5,100"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 9400,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Founders Award $9,400"
+    },
+    {
+      "label": "Early Deposit Award (first year only)",
+      "amount": 3700,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Early Deposit Award (first year only) $3,700"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 1650,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $1,650"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 25350,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

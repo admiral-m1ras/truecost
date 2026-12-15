@@ -1,0 +1,94 @@
+{
+  "school": "Stonebridge College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 38250,
+    "housingFood": 12400,
+    "books": 1200,
+    "transportation": 1800,
+    "personal": 1650,
+    "other": null,
+    "total": 55300,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Ohio College Opportunity Grant",
+      "amount": 2650,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ohio College Opportunity Grant $2,650"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 11250,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $11,250"
+    },
+    {
+      "label": "Dean's Scholarship",
+      "amount": 12300,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Dean's Scholarship $12,300"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 4000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $4,000"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2850,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $2,850"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 16550,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan $16,550"
+    }
+  ],
+  "stated": {
+    "totalAid": 55100,
+    "netCost": 200,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}

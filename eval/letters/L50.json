@@ -1,0 +1,76 @@
+{
+  "school": "Juniper University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 9300,
+    "housingFood": 15850,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 25150,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 850,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $850"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 9850,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Presidential Scholarship $9,850"
+    },
+    {
+      "label": "FWS",
+      "amount": 3450,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FWS $3,450"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 1600,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $1,600"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 3900,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $3,900"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan $5,500"
+    }
+  ],
+  "stated": {
+    "totalAid": 25150,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

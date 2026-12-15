@@ -1,0 +1,76 @@
+{
+  "school": "Riverbend College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 40850,
+    "housingFood": 14650,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 55500,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "MAP Grant (Illinois)",
+      "amount": 8250,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "MAP Grant (Illinois) $8,250"
+    },
+    {
+      "label": "University Grant",
+      "amount": 7400,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $7,400"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 700,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $700"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 18550,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan $18,550"
+    }
+  ],
+  "stated": {
+    "totalAid": 40400,
+    "netCost": 15100,
+    "netCostLabel": "Amount You Owe"
+  }
+}

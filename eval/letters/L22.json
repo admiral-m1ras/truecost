@@ -1,0 +1,67 @@
+{
+  "school": "Brookhaven College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 9650,
+    "housingFood": 15650,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 25300,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Brookhaven Tuition Grant",
+      "amount": 5450,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Brookhaven Tuition Grant $5,450"
+    },
+    {
+      "label": "Academic Merit Award",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Academic Merit Award $2,000"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS (est.)",
+      "amount": 12350,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS (est.) $12,350"
+    }
+  ],
+  "stated": {
+    "totalAid": 25300,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

@@ -1,0 +1,20 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Eastlake University
+College Financing Plan, 2027-2028 academic year
+Cost of Attendance
+Tuition and Fees	$35,100
+Housing and Food	$16,050
+Books and Supplies	$600
+Transportation	$900
+Personal Expenses	$1,050
+Estimated Cost of Attendance	$53,700
+Grants and Scholarships to Pay for College
+FSEOG	$1,000
+Institutional Award	$11,000
+Academic Merit Award	$4,400
+Total Grants and Scholarships (gift aid; no repayment needed)	$16,400
+Net Price: $37,300 (cost of attendance minus grants and scholarships)
+Options to Pay Net Price
+Fed Direct Subsidized	$3,500
+Federal Direct Unsubsidized Loan	$2,000
+Loans must be repaid. Work-study is earned through a campus job.

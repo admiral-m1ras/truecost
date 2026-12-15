@@ -1,0 +1,17 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Cedar University
+College Financing Plan, 2027-2028 academic year
+Cost of Attendance
+Tuition and Fees	$39,200
+Housing and Food	$10,600
+Estimated Cost of Attendance	$49,800
+Grants and Scholarships to Pay for College
+Pell Grant	$2,650
+Cedar Grant	$13,300
+Founders Award	$2,100
+Total Grants and Scholarships (gift aid; no repayment needed)	$18,050
+Net Price: $31,750 (cost of attendance minus grants and scholarships)
+Options to Pay Net Price
+Federal Direct Subsidized Loan	$3,500
+Direct Unsub Loan	$2,000
+Loans must be repaid. Work-study is earned through a campus job.

@@ -1,0 +1,76 @@
+{
+  "school": "Brookhaven University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 60800,
+    "housingFood": 15500,
+    "books": 1050,
+    "transportation": 700,
+    "personal": 1700,
+    "other": null,
+    "total": 79750,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Ohio College Opportunity Grant",
+      "amount": 6300,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ohio College Opportunity Grant $6,300"
+    },
+    {
+      "label": "Trustee Scholarship",
+      "amount": 8350,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Trustee Scholarship $8,350"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 1800,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $1,800"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS (est.)",
+      "amount": 19050,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS (est.) $19,050"
+    }
+  ],
+  "stated": {
+    "totalAid": 41000,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

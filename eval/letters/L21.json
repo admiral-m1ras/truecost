@@ -1,0 +1,49 @@
+{
+  "school": "Ashford Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 56350,
+    "housingFood": 14100,
+    "books": 1400,
+    "transportation": 600,
+    "personal": 1800,
+    "other": null,
+    "total": 74250,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "University Grant",
+      "amount": 29250,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $29,250"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 1950,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $1,950"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 3550,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $3,550"
+    }
+  ],
+  "stated": {
+    "totalAid": 29250,
+    "netCost": 45000,
+    "netCostLabel": "Cost After Grants"
+  }
+}

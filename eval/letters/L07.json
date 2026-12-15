@@ -1,0 +1,85 @@
+{
+  "school": "Glenwood University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 62000,
+    "housingFood": 16250,
+    "books": 1200,
+    "transportation": 500,
+    "personal": 1400,
+    "other": null,
+    "total": 81350,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 1000,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $1,000"
+    },
+    {
+      "label": "TEXAS Grant",
+      "amount": 6400,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "TEXAS Grant $6,400"
+    },
+    {
+      "label": "Glenwood Grant",
+      "amount": 7350,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Glenwood Grant $7,350"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 3250,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $3,250"
+    },
+    {
+      "label": "FWS",
+      "amount": 3050,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FWS $3,050"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 18000,
+    "netCost": 63350,
+    "netCostLabel": "Net Price"
+  }
+}

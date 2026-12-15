@@ -1,0 +1,58 @@
+{
+  "school": "Pinecrest University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 18150,
+    "housingFood": 13650,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 31800,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "University Grant",
+      "amount": 10300,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Grant $10,300"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Alternative Loan (private lender)",
+      "amount": 5550,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Alternative Loan (private lender) $5,550"
+    }
+  ],
+  "stated": {
+    "totalAid": 21350,
+    "netCost": 10450,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}
