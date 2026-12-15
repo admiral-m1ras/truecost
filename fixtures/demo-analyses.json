@@ -155,7 +155,7 @@
         "code": "MISSING_INDIRECT",
         "severity": "medium",
         "title": "Living costs are missing",
-        "detail": "The letter leaves out housingFood, books, transportation, personal. We added $19,000 of typical costs.",
+        "detail": "The letter leaves out housing and food, books, transportation and personal costs. We added $19,000 of typical costs.",
         "amount": 19000,
         "itemIndex": null,
         "source": {

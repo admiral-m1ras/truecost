@@ -70,7 +70,13 @@ export async function getSchool(unitid: number, cip4: string): Promise<Scorecard
     const { cip4: cachedCip, fetchedAt: _at, ...result } = cached;
     void _at;
     // The cache holds one program; for another one the program figure is unknown.
-    return { ...result, programEarnings: cachedCip === cip4 ? result.programEarnings : null, source: "cache" };
+    const same = cachedCip === cip4;
+    return {
+      ...result,
+      programEarnings: same ? result.programEarnings : null,
+      programDebt: same ? (result.programDebt ?? null) : null,
+      source: "cache",
+    };
   };
   if (cached && !hasKey()) return fromCache();
 

@@ -15,7 +15,12 @@ const row = {
   "latest.earnings.10_yrs_after_entry.median": 115382,
   "latest.programs.cip_4_digit": [
     { code: "5138", credential: { level: 5 }, earnings: { "1_yr": { overall_median_earnings: 130000 } } },
-    { code: "5138", credential: { level: 3 }, earnings: { "1_yr": { overall_median_earnings: 95659 } } },
+    {
+      code: "5138",
+      credential: { level: 3 },
+      earnings: { "1_yr": { overall_median_earnings: 95659 } },
+      debt: { staff_grad_plus: { all: { eval_inst: { median: 24878 } } } },
+    },
     { code: "5201", credential: { level: 3 }, earnings: { "1_yr": { overall_median_earnings: 70000 } } },
   ],
 };
@@ -23,6 +28,7 @@ const row = {
 describe("toResult", () => {
   it("takes the bachelor's program for the CIP code, not the master's", () => {
     expect(toResult(row, "5138", "live").programEarnings).toBe(95659);
+    expect(toResult(row, "5138", "live").programDebt).toBe(24878);
   });
   it("turns privacy-suppressed values into null", () => {
     expect(toResult(row, "5138", "live").medianDebt).toBeNull();
@@ -31,6 +37,7 @@ describe("toResult", () => {
   });
   it("is null when the school has no such program", () => {
     expect(toResult(row, "1107", "live").programEarnings).toBeNull();
+    expect(toResult(row, "1107", "live").programDebt).toBeNull();
   });
   it("uses off-campus room and board when on-campus is missing", () => {
     expect(toResult(row, "5138", "live").roomBoard).toBe(16000);

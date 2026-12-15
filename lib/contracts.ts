@@ -212,6 +212,8 @@ export interface ScorecardResult extends ScorecardSchool {
   medianDebt: number | null;
   medianEarnings: number | null;
   programEarnings: number | null;
+  /** Median federal debt of this program's graduates (Stafford + Grad PLUS), null if suppressed. */
+  programDebt: number | null;
   roomBoard: number | null;
   source: "live" | "cache";
 }

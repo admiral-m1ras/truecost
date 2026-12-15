@@ -29,7 +29,7 @@
 ## 3. Стоимость обучения (COA)
 - `letterCoa = coa.total`, если сумма напечатана, иначе сумма непустых строк.
 - Если `coa.period = "term"`, умножаем на `termsPerYear`.
-- **Подстановка (флаг MISSING_INDIRECT).** Касается строк `housingFood`, `books`, `transportation` и `personal`.
+- **Подстановка (флаг MISSING_INDIRECT).** Касается строк `housingFood`, `books`, `transportation` и `personal`. В тексте флага пиши названия строк по-человечески (`COA_LABEL` в `lib/client/category.ts`), а не ключи.
   - Подставляем каждую пустую из них из `assumptions.imputedIndirect`, **только если строка `other` тоже пуста**: непустая `other` может их покрывать.
   - Тогда `coa.imputed = true`, а `coa.missing` перечисляет подставленные строки в этом порядке.
   - Для реального колледжа жильё подставляет Scorecard (`roomBoard`, S7).

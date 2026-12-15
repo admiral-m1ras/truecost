@@ -21,6 +21,7 @@ const DETAIL_FIELDS = [
   "latest.programs.cip_4_digit.code",
   "latest.programs.cip_4_digit.credential.level",
   "latest.programs.cip_4_digit.earnings.1_yr.overall_median_earnings",
+  "latest.programs.cip_4_digit.debt.staff_grad_plus.all.eval_inst.median",
 ];
 
 type Raw = Record<string, unknown>;
@@ -65,6 +66,7 @@ export function toResult(raw: Raw, cip4: string, source: ScorecardResult["source
     medianDebt: num(get(raw, "latest.aid.median_debt.completers.overall")),
     medianEarnings: num(get(raw, "latest.earnings.10_yrs_after_entry.median")),
     programEarnings: num(get(program, "earnings.1_yr.overall_median_earnings")),
+    programDebt: num(get(program, "debt.staff_grad_plus.all.eval_inst.median")),
     roomBoard: num(get(raw, "latest.cost.roomboard.oncampus")) ?? num(get(raw, "latest.cost.roomboard.offcampus")),
     source,
   };
