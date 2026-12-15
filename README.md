@@ -24,6 +24,21 @@ npm run dev                  # http://localhost:3000
 2. **Decide.** A deterministic engine (`lib/engine`, no AI at runtime) classifies every line as gift, earned or borrowed using federal definitions, raises flags with sources, and computes the GAO net price and a 4-year projection.
 3. **Compare and act.** Side-by-side comparison, College Scorecard outcomes, and an appeal letter built only from the extracted facts.
 
+## Does it work? Benchmark on 60 letters
+60 synthetic aid letters with exact ground truth (20 text, 20 PDF, 20 phone photos; 3 templates including a College Financing Plan). Same model for both columns: `gemma-4-31b-it` through Adaption.
+
+| | TrueCost (model reads lines, rules compute) | Same model, one prompt |
+|---|---|---|
+| Net price exact to $1 (GAO: cost of attendance minus grants) | **59 / 60** (98%) | 13 / 60 (22%) |
+| Mean absolute error of the net price | **$53** | $11,577 |
+| "You pay" that quietly subtracts loans: caught | **25 / 26** (96%) | 0 / 26 |
+| Parent PLUS loan found | 20 / 21 (95%) | 21 / 21 (100%) |
+
+- The one-prompt baseline *sees* the loans but repeats the letter's own "you pay". The rules engine is what fixes the number.
+- Errors come from photos: mean error $0 on text and PDF, $158 on photos.
+- Adaption Invent labels raised keyword classification of aid lines from 89.2% to 97.3% on these letters (83.9% to 86.7% on held-out Invent labels). Those curated keywords are now in `lib/engine/aidTypes.ts`; the table above was measured before they were added.
+- Cost: 0.037 Adaption credits for the whole run, about 0.0006 per letter. Method, misses and how to rerun: [`eval/README.md`](eval/README.md) (`npm run eval`).
+
 ## Status
 Work in progress. See `docs/PLAN.md` and `docs/TASKS.md`.
 
