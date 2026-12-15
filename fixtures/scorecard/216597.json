@@ -1,0 +1,13 @@
+{
+  "unitid": 216597,
+  "name": "Villanova University",
+  "city": "Villanova",
+  "state": "PA",
+  "medianDebt": 25000,
+  "medianEarnings": 115382,
+  "programEarnings": 95659,
+  "roomBoard": 18520,
+  "source": "cache",
+  "cip4": "5138",
+  "fetchedAt": "2026-12-15"
+}
