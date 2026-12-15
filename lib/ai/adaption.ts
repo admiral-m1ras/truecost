@@ -70,21 +70,30 @@ export async function chatJson(opts: ChatJsonOptions): Promise<{ data: unknown; 
   return { data: JSON.parse(content), model: json.model ?? model };
 }
 
+/** Reasoning models may inline their thinking; it is never part of the answer. */
+export const stripThinking = (s: string) => s.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+
 /** Plain-text completion (used for the appeal letter). */
-export async function chatText(system: string, user: string, model = DEFAULT_MODEL): Promise<string> {
+export async function chatText(
+  system: string,
+  user: string,
+  opts: { model?: string; temperature?: number; maxTokens?: number; signal?: AbortSignal } = {},
+): Promise<string> {
   const res = await fetch(`${BASE_URL}/api/v1/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.ADAPTION_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model,
-      temperature: 0.3,
+      model: opts.model ?? DEFAULT_MODEL,
+      temperature: opts.temperature ?? 0.3,
+      max_tokens: opts.maxTokens ?? 1500,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
       ],
     }),
+    signal: opts.signal,
   });
   if (!res.ok) throw new AdaptionError(res.status, await res.text());
   const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  return json.choices?.[0]?.message?.content ?? "";
+  return stripThinking(json.choices?.[0]?.message?.content ?? "");
 }
