@@ -1,0 +1,67 @@
+{
+  "school": "Lakeside College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 48500,
+    "housingFood": 14200,
+    "books": 1100,
+    "transportation": null,
+    "personal": null,
+    "other": 1800,
+    "total": 65600,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Lakeside Founders Grant",
+      "amount": 30000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Lakeside Founders Grant  $30,000"
+    },
+    {
+      "label": "First-Year Welcome Award",
+      "amount": 5000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": null,
+      "evidence": "First-Year Welcome Award  $5,000  (first year only)"
+    },
+    {
+      "label": "Dean's Scholarship",
+      "amount": 4000,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "3.0 GPA and 30 credits each year",
+      "evidence": "Dean's Scholarship  $4,000  (requires a 3.0 GPA and 30 credits each year)"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan  $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan  $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 44500,
+    "netCost": 21100,
+    "netCostLabel": "You Pay"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "school": "Whitmore University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 63500,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 63500,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Whitmore Grant",
+      "amount": 21000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Whitmore Grant .............................. $21,000"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 6000,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.3 or higher",
+      "evidence": "Presidential Scholarship .................... $6,000"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study .......................... $2,500"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan .............. $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan ............ $2,000"
+    },
+    {
+      "label": "Federal Parent PLUS Loan",
+      "amount": 13000,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Parent PLUS Loan .................... $13,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 48000,
+    "netCost": 15500,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}

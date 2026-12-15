@@ -1,0 +1,58 @@
+{
+  "school": "Lakeview State University",
+  "academicYear": "2027-28",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 11800,
+    "housingFood": 12400,
+    "books": 1200,
+    "transportation": 1400,
+    "personal": 2100,
+    "other": null,
+    "total": 28900,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 4200,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant: $4,200"
+    },
+    {
+      "label": "State Opportunity Grant",
+      "amount": 3000,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "State Opportunity Grant: $3,000"
+    },
+    {
+      "label": "Lakeview Access Grant",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Lakeview Access Grant: $2,500"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan: $3,500"
+    }
+  ],
+  "stated": {
+    "totalAid": 9700,
+    "netCost": 19200,
+    "netCostLabel": "NET PRICE (cost of attendance minus grants & scholarships)"
+  }
+}

@@ -1,0 +1,57 @@
+/**
+ * POST /api/extract — ONE letter per request (Vercel caps a request body at ~4.5 MB).
+ * multipart/form-data, either:
+ *   file   one .txt / .png / .jpg / .webp / .pdf (curl, fallback), or
+ *   pages  up to 3 images the browser rendered from a PDF (JPEG, <= 1600 px),
+ *   text   optional text layer of that PDF (lets us verify evidence),
+ *   name   original file name (with pages).
+ * Answers ExtractResponse. Do not export `runtime`: cacheComponents is on and Node is the default.
+ */
+import type { ExtractResponse } from "@/lib/contracts";
+import { extractOffer, type ExtractInput } from "@/lib/ai/extract";
+
+const MAX_TOTAL = 4 * 1024 * 1024;
+const MAX_PAGES = 3;
+const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+export const maxDuration = 120;
+
+const fail = (fileName: string, message: string, status: number) =>
+  Response.json({ ok: false, fileName, message } satisfies ExtractResponse, { status });
+
+export async function POST(request: Request) {
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return fail("", "Send multipart/form-data with a 'file' or 'pages' field.", 400);
+  }
+  const file = form.get("file");
+  const pages = form.getAll("pages").filter((p): p is File => p instanceof File);
+  const textField = form.get("text");
+  const name = String(form.get("name") ?? (file instanceof File ? file.name : "letter"));
+
+  const size = (file instanceof File ? file.size : 0) + pages.reduce((s, p) => s + p.size, 0);
+  if (size === 0) return fail(name, "No file.", 400);
+  if (size > MAX_TOTAL) return fail(name, "File is larger than 4 MB. Send a smaller photo or a screenshot.", 413);
+  if (pages.length > MAX_PAGES) return fail(name, `Up to ${MAX_PAGES} pages per letter.`, 400);
+
+  const input: ExtractInput = { name, text: typeof textField === "string" && textField.trim() ? textField : null, images: [], pdf: null };
+  for (const p of pages) {
+    if (!IMAGE_TYPES.includes(p.type)) return fail(name, `Unsupported page type ${p.type}.`, 415);
+    input.images.push({ type: p.type, bytes: await p.arrayBuffer() });
+  }
+  if (file instanceof File) {
+    const bytes = await file.arrayBuffer();
+    if (file.type === "text/plain" || file.name.endsWith(".txt")) input.text = Buffer.from(bytes).toString("utf8");
+    else if (file.type === "application/pdf") input.pdf = bytes;
+    else if (IMAGE_TYPES.includes(file.type)) input.images.push({ type: file.type, bytes });
+    else return fail(name, `Unsupported type ${file.type || "unknown"}. Send a PDF, a JPEG/PNG photo or a screenshot.`, 415);
+  }
+
+  try {
+    return Response.json({ ok: true, result: await extractOffer(input) } satisfies ExtractResponse);
+  } catch (e) {
+    return fail(name, e instanceof Error ? e.message : "Extraction failed.", 502);
+  }
+}

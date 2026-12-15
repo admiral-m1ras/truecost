@@ -1,0 +1,462 @@
+[
+  {
+    "id": "whitmore",
+    "school": "Whitmore University",
+    "items": [
+      {
+        "label": "Whitmore Grant",
+        "amount": 21000,
+        "period": "year",
+        "typeGuess": "institutional_grant",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Whitmore Grant .............................. $21,000",
+        "category": "gift",
+        "ruleId": "kw:institutional_grant",
+        "needsReview": false,
+        "annualAmount": 21000
+      },
+      {
+        "label": "Presidential Scholarship",
+        "amount": 6000,
+        "period": "year",
+        "typeGuess": "merit_scholarship",
+        "renewable": "yes",
+        "condition": "cumulative GPA of 3.3 or higher",
+        "evidence": "Presidential Scholarship .................... $6,000",
+        "category": "gift",
+        "ruleId": "kw:merit_scholarship",
+        "needsReview": false,
+        "annualAmount": 6000
+      },
+      {
+        "label": "Federal Work-Study",
+        "amount": 2500,
+        "period": "year",
+        "typeGuess": "work_study",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Work-Study .......................... $2,500",
+        "category": "earned",
+        "ruleId": "kw:work_study",
+        "needsReview": false,
+        "annualAmount": 2500
+      },
+      {
+        "label": "Federal Direct Subsidized Loan",
+        "amount": 3500,
+        "period": "year",
+        "typeGuess": "direct_subsidized",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Direct Subsidized Loan .............. $3,500",
+        "category": "loan_student",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 3500
+      },
+      {
+        "label": "Federal Direct Unsubsidized Loan",
+        "amount": 2000,
+        "period": "year",
+        "typeGuess": "direct_unsubsidized",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Direct Unsubsidized Loan ............ $2,000",
+        "category": "loan_student",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 2000
+      },
+      {
+        "label": "Federal Parent PLUS Loan",
+        "amount": 13000,
+        "period": "year",
+        "typeGuess": "parent_plus",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Parent PLUS Loan .................... $13,000",
+        "category": "loan_parent",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 13000
+      }
+    ],
+    "totals": {
+      "gift": 27000,
+      "earned": 2500,
+      "loan_student": 5500,
+      "loan_parent": 13000,
+      "loan_private": 0,
+      "unknown": 0
+    },
+    "coa": {
+      "total": 82500,
+      "imputed": true,
+      "missing": [
+        "housingFood",
+        "books",
+        "transportation",
+        "personal"
+      ]
+    },
+    "netPriceGao": 55500,
+    "statedNetCost": 15500,
+    "understatement": {
+      "total": 40000,
+      "indirectOmitted": 19000,
+      "loansSubtracted": 18500,
+      "workStudySubtracted": 2500,
+      "unexplained": 0
+    },
+    "fourYear": {
+      "netPriceByYear": [
+        55500,
+        57975,
+        60524.25,
+        63149.97749999999
+      ],
+      "totalNetPrice": 237149.22749999998,
+      "studentDebt": 22000,
+      "parentDebt": 52000
+    },
+    "monthly": {
+      "student": 250.02948240719667,
+      "parent": 470.20107186604736,
+      "studentYears": 10,
+      "parentYears": 20
+    },
+    "flags": [
+      {
+        "code": "LOAN_IN_AWARD",
+        "severity": "high",
+        "title": "$18,500 of this \"aid\" is loans",
+        "detail": "The letter counts loans as aid. Loans must be repaid with interest.",
+        "amount": 18500,
+        "itemIndex": null,
+        "source": {
+          "label": "GAO-23-104708: Financial Aid Offers (2022)",
+          "url": "https://www.gao.gov/products/gao-23-104708"
+        }
+      },
+      {
+        "code": "PARENT_PLUS",
+        "severity": "high",
+        "title": "$13,000 a year is a Parent PLUS loan",
+        "detail": "Your parents borrow this after a credit check and owe it themselves.",
+        "amount": 13000,
+        "itemIndex": null,
+        "source": {
+          "label": "Direct PLUS Loans for parents",
+          "url": "https://studentaid.gov/understand-aid/types/loans/plus/parent"
+        }
+      },
+      {
+        "code": "MISSING_INDIRECT",
+        "severity": "medium",
+        "title": "Living costs are missing",
+        "detail": "The letter leaves out housingFood, books, transportation, personal. We added $19,000 of typical costs.",
+        "amount": 19000,
+        "itemIndex": null,
+        "source": {
+          "label": "Federal Student Aid: Cost of attendance",
+          "url": "https://studentaid.gov/help-center/answers/article/what-is-cost-of-attendance"
+        }
+      },
+      {
+        "code": "NET_UNDERSTATED",
+        "severity": "high",
+        "title": "The letter understates your cost by $40,000",
+        "detail": "Real net price = full cost minus grants only (GAO best practice).",
+        "amount": 40000,
+        "itemIndex": null,
+        "source": {
+          "label": "GAO-23-104708: Financial Aid Offers (2022)",
+          "url": "https://www.gao.gov/products/gao-23-104708"
+        }
+      },
+      {
+        "code": "CONDITIONAL",
+        "severity": "info",
+        "title": "Presidential Scholarship has conditions",
+        "detail": "Renews only if: cumulative GPA of 3.3 or higher.",
+        "amount": 6000,
+        "itemIndex": 1,
+        "source": {
+          "label": "Federal Student Aid: Types of aid",
+          "url": "https://studentaid.gov/understand-aid/types"
+        }
+      },
+      {
+        "code": "WORK_STUDY",
+        "severity": "medium",
+        "title": "Work-study is a paycheck, not a discount",
+        "detail": "You earn $2,500 by working; the job is not guaranteed.",
+        "amount": 2500,
+        "itemIndex": null,
+        "source": {
+          "label": "Federal Work-Study",
+          "url": "https://studentaid.gov/understand-aid/types/work-study"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lakeview",
+    "school": "Lakeview State University",
+    "items": [
+      {
+        "label": "Federal Pell Grant",
+        "amount": 4200,
+        "period": "year",
+        "typeGuess": "pell",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Pell Grant: $4,200",
+        "category": "gift",
+        "ruleId": "kw:institutional_grant",
+        "needsReview": false,
+        "annualAmount": 4200
+      },
+      {
+        "label": "State Opportunity Grant",
+        "amount": 3000,
+        "period": "year",
+        "typeGuess": "state_grant",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "State Opportunity Grant: $3,000",
+        "category": "gift",
+        "ruleId": "kw:state_grant",
+        "needsReview": false,
+        "annualAmount": 3000
+      },
+      {
+        "label": "Lakeview Access Grant",
+        "amount": 2500,
+        "period": "year",
+        "typeGuess": "institutional_grant",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Lakeview Access Grant: $2,500",
+        "category": "gift",
+        "ruleId": "kw:institutional_grant",
+        "needsReview": false,
+        "annualAmount": 2500
+      },
+      {
+        "label": "Federal Direct Subsidized Loan",
+        "amount": 3500,
+        "period": "year",
+        "typeGuess": "direct_subsidized",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Direct Subsidized Loan: $3,500",
+        "category": "loan_student",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 3500
+      }
+    ],
+    "totals": {
+      "gift": 9700,
+      "earned": 0,
+      "loan_student": 3500,
+      "loan_parent": 0,
+      "loan_private": 0,
+      "unknown": 0
+    },
+    "coa": {
+      "total": 28900,
+      "imputed": false,
+      "missing": []
+    },
+    "netPriceGao": 19200,
+    "statedNetCost": 19200,
+    "understatement": {
+      "total": 0,
+      "indirectOmitted": 0,
+      "loansSubtracted": 0,
+      "workStudySubtracted": 0,
+      "unexplained": 0
+    },
+    "fourYear": {
+      "netPriceByYear": [
+        19200,
+        20067,
+        20960.01,
+        21879.8103
+      ],
+      "totalNetPrice": 82106.82029999999,
+      "studentDebt": 14000,
+      "parentDebt": 0
+    },
+    "monthly": {
+      "student": 159.1096706227615,
+      "parent": 0,
+      "studentYears": 10,
+      "parentYears": 10
+    },
+    "flags": []
+  },
+  {
+    "id": "lakeside",
+    "school": "Lakeside College",
+    "items": [
+      {
+        "label": "Lakeside Founders Grant",
+        "amount": 30000,
+        "period": "year",
+        "typeGuess": "institutional_grant",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Lakeside Founders Grant  $30,000",
+        "category": "gift",
+        "ruleId": "kw:institutional_grant",
+        "needsReview": false,
+        "annualAmount": 30000
+      },
+      {
+        "label": "First-Year Welcome Award",
+        "amount": 5000,
+        "period": "year",
+        "typeGuess": "institutional_grant",
+        "renewable": "no",
+        "condition": null,
+        "evidence": "First-Year Welcome Award  $5,000  (first year only)",
+        "category": "gift",
+        "ruleId": "kw:institutional_grant",
+        "needsReview": false,
+        "annualAmount": 5000
+      },
+      {
+        "label": "Dean's Scholarship",
+        "amount": 4000,
+        "period": "year",
+        "typeGuess": "merit_scholarship",
+        "renewable": "yes",
+        "condition": "3.0 GPA and 30 credits each year",
+        "evidence": "Dean's Scholarship  $4,000  (requires a 3.0 GPA and 30 credits each year)",
+        "category": "gift",
+        "ruleId": "kw:merit_scholarship",
+        "needsReview": false,
+        "annualAmount": 4000
+      },
+      {
+        "label": "Federal Direct Subsidized Loan",
+        "amount": 3500,
+        "period": "year",
+        "typeGuess": "direct_subsidized",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Direct Subsidized Loan  $3,500",
+        "category": "loan_student",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 3500
+      },
+      {
+        "label": "Federal Direct Unsubsidized Loan",
+        "amount": 2000,
+        "period": "year",
+        "typeGuess": "direct_unsubsidized",
+        "renewable": "unknown",
+        "condition": null,
+        "evidence": "Federal Direct Unsubsidized Loan  $2,000",
+        "category": "loan_student",
+        "ruleId": "label-loan",
+        "needsReview": false,
+        "annualAmount": 2000
+      }
+    ],
+    "totals": {
+      "gift": 39000,
+      "earned": 0,
+      "loan_student": 5500,
+      "loan_parent": 0,
+      "loan_private": 0,
+      "unknown": 0
+    },
+    "coa": {
+      "total": 65600,
+      "imputed": false,
+      "missing": []
+    },
+    "netPriceGao": 26600,
+    "statedNetCost": 21100,
+    "understatement": {
+      "total": 5500,
+      "indirectOmitted": 0,
+      "loansSubtracted": 5500,
+      "workStudySubtracted": 0,
+      "unexplained": 0
+    },
+    "fourYear": {
+      "netPriceByYear": [
+        26600,
+        33568,
+        35595.03999999999,
+        37682.8912
+      ],
+      "totalNetPrice": 133445.9312,
+      "studentDebt": 22000,
+      "parentDebt": 0
+    },
+    "monthly": {
+      "student": 250.02948240719667,
+      "parent": 0,
+      "studentYears": 10,
+      "parentYears": 10
+    },
+    "flags": [
+      {
+        "code": "LOAN_IN_AWARD",
+        "severity": "high",
+        "title": "$5,500 of this \"aid\" is loans",
+        "detail": "The letter counts loans as aid. Loans must be repaid with interest.",
+        "amount": 5500,
+        "itemIndex": null,
+        "source": {
+          "label": "GAO-23-104708: Financial Aid Offers (2022)",
+          "url": "https://www.gao.gov/products/gao-23-104708"
+        }
+      },
+      {
+        "code": "NET_UNDERSTATED",
+        "severity": "high",
+        "title": "The letter understates your cost by $5,500",
+        "detail": "Real net price = full cost minus grants only (GAO best practice).",
+        "amount": 5500,
+        "itemIndex": null,
+        "source": {
+          "label": "GAO-23-104708: Financial Aid Offers (2022)",
+          "url": "https://www.gao.gov/products/gao-23-104708"
+        }
+      },
+      {
+        "code": "ONE_TIME_GIFT",
+        "severity": "medium",
+        "title": "First-Year Welcome Award is first-year only",
+        "detail": "Years 2-4 cost $5,000 more each.",
+        "amount": 5000,
+        "itemIndex": 1,
+        "source": {
+          "label": "Federal Student Aid: Types of aid",
+          "url": "https://studentaid.gov/understand-aid/types"
+        }
+      },
+      {
+        "code": "CONDITIONAL",
+        "severity": "info",
+        "title": "Dean's Scholarship has conditions",
+        "detail": "Renews only if: 3.0 GPA and 30 credits each year.",
+        "amount": 4000,
+        "itemIndex": 2,
+        "source": {
+          "label": "Federal Student Aid: Types of aid",
+          "url": "https://studentaid.gov/understand-aid/types"
+        }
+      }
+    ]
+  }
+]
