@@ -1,0 +1,67 @@
+{
+  "school": "Thornfield College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 56100,
+    "housingFood": 9050,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 65150,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $7,395"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 10800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $10,800"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    },
+    {
+      "label": "Direct PLUS (Parent)",
+      "amount": 4300,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct PLUS (Parent) $4,300"
+    }
+  ],
+  "stated": {
+    "totalAid": 27995,
+    "netCost": 37155,
+    "netCostLabel": "Remaining Balance"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "school": "Kestrel College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 52950,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 52950,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Kestrel Grant",
+      "amount": 18350,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Kestrel Grant $18,350"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 18350,
+    "netCost": 34600,
+    "netCostLabel": "Cost After Grants"
+  }
+}

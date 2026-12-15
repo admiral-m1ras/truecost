@@ -1,0 +1,76 @@
+{
+  "school": "Harrow University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 35700,
+    "housingFood": 14700,
+    "books": 600,
+    "transportation": 1150,
+    "personal": 1850,
+    "other": null,
+    "total": 54000,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "TAP Award",
+      "amount": 1550,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "TAP Award $1,550"
+    },
+    {
+      "label": "Harrow Grant",
+      "amount": 14400,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Harrow Grant $14,400"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 5750,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Founders Award $5,750"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 2150,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $2,150"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 29350,
+    "netCost": 24650,
+    "netCostLabel": "Remaining Balance"
+  }
+}

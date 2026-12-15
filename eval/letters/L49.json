@@ -1,0 +1,67 @@
+{
+  "school": "Ironwood College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 54100,
+    "housingFood": 9850,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 63950,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 6400,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $6,400"
+    },
+    {
+      "label": "Need-Based Grant",
+      "amount": 3550,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $3,550"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2400,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $2,400"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 17850,
+    "netCost": 46100,
+    "netCostLabel": "Amount You Owe"
+  }
+}

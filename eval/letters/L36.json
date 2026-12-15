@@ -1,0 +1,67 @@
+{
+  "school": "Pinecrest Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 31800,
+    "housingFood": 9600,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 41400,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Institutional Award",
+      "amount": 15700,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $15,700"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 1300,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $1,300"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Alternative Loan (private lender)",
+      "amount": 6350,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Alternative Loan (private lender) $6,350"
+    }
+  ],
+  "stated": {
+    "totalAid": 15700,
+    "netCost": 25700,
+    "netCostLabel": "Net Price"
+  }
+}

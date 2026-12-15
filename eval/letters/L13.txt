@@ -1,0 +1,17 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Marlow State University Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$20,425	$20,425	$40,850
+Total Cost of Attendance	$20,425	$20,425	$40,850
+Awards
+Item	Fall	Spring	Academic Year
+Fed Pell Grant	$3,698	$3,698	$7,395
+Marlow Grant	$1,500	$1,500	$3,000
+Welcome Grant - first year only (first year only)	$300	$300	$600
+Work-Study (estimated earnings)	$1,075	$1,075	$2,150
+Fed Direct Subsidized	$1,600	$1,600	$3,200
+Fed Direct Unsub	$1,150	$1,150	$2,300
+Total Awards	$9,322	$9,322	$18,645
+Amount You Owe: $22,205 per year

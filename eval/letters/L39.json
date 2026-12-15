@@ -1,0 +1,58 @@
+{
+  "school": "Stonebridge Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 9550,
+    "housingFood": 14000,
+    "books": 600,
+    "transportation": 450,
+    "personal": 1950,
+    "other": null,
+    "total": 26550,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Stonebridge Grant",
+      "amount": 6850,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Stonebridge Grant $6,850"
+    },
+    {
+      "label": "Early Deposit Award (first year only)",
+      "amount": 1750,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Early Deposit Award (first year only) $1,750"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 8600,
+    "netCost": 17950,
+    "netCostLabel": "Cost After Grants"
+  }
+}

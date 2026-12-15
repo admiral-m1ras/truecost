@@ -1,0 +1,20 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Linden College
+College Financing Plan, 2027-2028 academic year
+Cost of Attendance
+Tuition and Fees	$39,450
+Housing and Food	$12,050
+Books and Supplies	$1,050
+Transportation	$650
+Personal Expenses	$950
+Estimated Cost of Attendance	$54,150
+Grants and Scholarships to Pay for College
+Pell Grant	$3,250
+Cal Grant A	$2,100
+Total Grants and Scholarships (gift aid; no repayment needed)	$5,350
+Net Price: $48,800 (cost of attendance minus grants and scholarships)
+Options to Pay Net Price
+Work-Study (estimated earnings)	$2,000
+Fed Direct Subsidized	$3,500
+Federal Direct Unsubsidized Loan	$2,000
+Loans must be repaid. Work-study is earned through a campus job.

@@ -1,0 +1,99 @@
+{
+  "note": "Category accuracy of the keyword rules alone (model guess withheld). Invent pairs split by row parity: even rows teach keywords, odd rows test.",
+  "inventPairs": {
+    "clean": 287,
+    "train": 144,
+    "test": 143
+  },
+  "learnedKeywords": {
+    "private_loan": [
+      "private"
+    ],
+    "direct_subsidized": [
+      "subsidized loan"
+    ],
+    "work_study": [
+      "work",
+      "study",
+      "campus",
+      "employment"
+    ],
+    "direct_unsubsidized": [
+      "unsub",
+      "unsub loan",
+      "unsubsidized loan"
+    ],
+    "parent_plus": [
+      "parent",
+      "plus"
+    ],
+    "pell": [
+      "pell grant"
+    ],
+    "merit_scholarship": [
+      "trustee"
+    ],
+    "fseog": [
+      "seog"
+    ]
+  },
+  "curatedKeywords": {
+    "direct_unsubsidized": [
+      "unsub"
+    ],
+    "fseog": [
+      "seog"
+    ],
+    "merit_scholarship": [
+      "trustee"
+    ],
+    "work_study": [
+      "student employment",
+      "campus employment",
+      "campus job"
+    ],
+    "parent_plus": [
+      "direct plus",
+      "plus (parent)"
+    ]
+  },
+  "generatedLetterLines": {
+    "n": 333,
+    "baseAccuracyPct": 89.2,
+    "extendedAccuracyPct": 97.9,
+    "curatedAccuracyPct": 97.3
+  },
+  "inventHeldOut": {
+    "n": 143,
+    "baseAccuracyPct": 83.9,
+    "extendedAccuracyPct": 88.1,
+    "curatedAccuracyPct": 86.7
+  },
+  "misses": {
+    "base": [
+      "Teaching Assistantship Stipend -> work_study",
+      "EdFed Direct Unsub (est.) -> direct_unsubsidized",
+      "State Aid - FL Bright Futures -> state_grant",
+      "Direct Unsub (Year 1) -> direct_unsubsidized",
+      "Girls -> outside_scholarship",
+      "Private Alternative Loan -> direct_unsubsidized",
+      "Institutional Gift Aid -> state_grant",
+      "Trustee Scholars -> merit_scholarship",
+      "Settlement Loan for Arrears -> private_loan",
+      "Badger Honor Fellowship -> merit_scholarship",
+      "Beijing University Graduate Stipend (Non-Repayable) -> institutional_grant",
+      "Student Employment Award -> work_study",
+      "Private Education Loan -> private_loan",
+      "Departmental Fellowship -> institutional_grant",
+      "WS-Job -> work_study",
+      "Fixed-Rate Private Education Loan -> private_loan",
+      "Future-Dated Disbursement Loan -> private_loan",
+      "Makerere University Student Aid Fund -> institutional_grant",
+      "Borsa di Studio Regionale (Lazio) -> state_grant",
+      "Bright Futures (FL) -> merit_scholarship",
+      "University Fellowship with Tuition Remission -> institutional_grant",
+      "Departmental Teaching Assistantship Stipend -> work_study",
+      "Florida Bright Futures Academic Scholar -> merit_scholarship"
+    ]
+  }
+}

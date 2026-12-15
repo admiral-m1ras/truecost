@@ -1,0 +1,67 @@
+{
+  "school": "Linden College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 39450,
+    "housingFood": 12050,
+    "books": 1050,
+    "transportation": 650,
+    "personal": 950,
+    "other": null,
+    "total": 54150,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 3250,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $3,250"
+    },
+    {
+      "label": "Cal Grant A",
+      "amount": 2100,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Cal Grant A $2,100"
+    },
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $2,000"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 5350,
+    "netCost": 48800,
+    "netCostLabel": "Net Price"
+  }
+}

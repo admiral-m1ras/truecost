@@ -1,0 +1,76 @@
+{
+  "school": "Marlow State University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 40850,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 40850,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $7,395"
+    },
+    {
+      "label": "Marlow Grant",
+      "amount": 3000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Marlow Grant $3,000"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 600,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $600"
+    },
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 2150,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $2,150"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3200,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,200"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2300,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,300"
+    }
+  ],
+  "stated": {
+    "totalAid": 18645,
+    "netCost": 22205,
+    "netCostLabel": "Amount You Owe"
+  }
+}

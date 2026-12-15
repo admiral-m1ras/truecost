@@ -1,0 +1,16 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Brookhaven College Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$4,825	$4,825	$9,650
+Housing and Food	$7,825	$7,825	$15,650
+Total Cost of Attendance	$12,650	$12,650	$25,300
+Awards
+Item	Fall	Spring	Academic Year
+Brookhaven Tuition Grant	$2,725	$2,725	$5,450
+Academic Merit Award (renewable: cumulative GPA of 3.25 or higher)	$1,000	$1,000	$2,000
+Fed Direct Subsidized	$1,750	$1,750	$3,500
+Fed Direct Unsub	$1,000	$1,000	$2,000
+Parent PLUS (est.)	$6,175	$6,175	$12,350
+Total Awards	$12,650	$12,650	$25,300

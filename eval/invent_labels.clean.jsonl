@@ -1,0 +1,287 @@
+{"label": "Private Alt Loan", "type": "private_loan", "row": 1}
+{"label": "Incidental Fee Waiver (Merit)", "type": "merit_scholarship", "row": 3}
+{"label": "FSEOG - Need Based", "type": "fseog", "row": 4}
+{"label": "Federal Grant - Pell", "type": "pell", "row": 5}
+{"label": "Direct Subsidized Loan (Eligible)", "type": "direct_subsidized", "row": 6}
+{"label": "Fed Direct Unsub Loan (est.)", "type": "direct_unsubsidized", "row": 7}
+{"label": "Institutional Need-Based Grant", "type": "pell", "row": 8}
+{"label": "State Merit Award", "type": "merit_scholarship", "row": 9}
+{"label": "Work Study - Campus Job", "type": "work_study", "row": 12}
+{"label": "President's Gold Scholarship", "type": "merit_scholarship", "row": 13}
+{"label": "University Need-Based Grant", "type": "institutional_grant", "row": 17}
+{"label": "Federal Perkins Loan", "type": "direct_subsidized", "row": 19}
+{"label": "SoFi Student Loan", "type": "private_loan", "row": 20}
+{"label": "Direct Unsubsidized Loan (Dependent)", "type": "direct_unsubsidized", "row": 22}
+{"label": "Direct Unsub (Indep)", "type": "direct_unsubsidized", "row": 23}
+{"label": "Institutional Scholarship (Renewable)", "type": "institutional_grant", "row": 24}
+{"label": "FSEOG Grant", "type": "fseog", "row": 25}
+{"label": "Yale Scholarship (Need-Based)", "type": "institutional_grant", "row": 28}
+{"label": "Direct Subsidized Loan", "type": "direct_subsidized", "row": 30}
+{"label": "Parent PLUS (est.)", "type": "parent_plus", "row": 31}
+{"label": "Parent PLUS Loan (Estimated)", "type": "parent_plus", "row": 33}
+{"label": "Dean's Scholarship", "type": "merit_scholarship", "row": 35}
+{"label": "Fed Direct Unsub Loan", "type": "direct_unsubsidized", "row": 37}
+{"label": "Federal Work Study - Part Time", "type": "work_study", "row": 41}
+{"label": "Inst. Loan - Short Term", "type": "institutional_loan", "row": 44}
+{"label": "Alumni Memorial Scholarship", "type": "institutional_grant", "row": 53}
+{"label": "Illinois Monetary Award Program (MAP)", "type": "state_grant", "row": 56}
+{"label": "Campus Work-Study Program", "type": "work_study", "row": 57}
+{"label": "FWS - Fall/Spring Employment", "type": "work_study", "row": 59}
+{"label": "Trustee Merit Award", "type": "merit_scholarship", "row": 61}
+{"label": "Direct Unsub Loan (Unsubsidized)", "type": "direct_unsubsidized", "row": 64}
+{"label": "Teaching Assistantship Stipend", "type": "work_study", "row": 66}
+{"label": "PTCC Award: MN SWS", "type": "work_study", "row": 67}
+{"label": "Private Student Loan - Sallie Mae", "type": "private_loan", "row": 68}
+{"label": "Dean's List Scholarship", "type": "merit_scholarship", "row": 69}
+{"label": "Unsubsidized Staffford Loan", "type": "direct_unsubsidized", "row": 77}
+{"label": "Jefferson Scholarship", "type": "merit_scholarship", "row": 80}
+{"label": "EdFed Direct Unsub (est.)", "type": "direct_unsubsidized", "row": 81}
+{"label": "Parent Borrower Loan", "type": "parent_plus", "row": 86}
+{"label": "State Aid - FL Bright Futures", "type": "state_grant", "row": 87}
+{"label": "Institutional Loan (Interest-bearing)", "type": "institutional_loan", "row": 90}
+{"label": "Federal Pell Grant", "type": "pell", "row": 91}
+{"label": "Work Study Opportunity", "type": "work_study", "row": 92}
+{"label": "Federal Pell Grant Award", "type": "pell", "row": 93}
+{"label": "Parent PLUS Loan (Estimated Disbursement)", "type": "parent_plus", "row": 96}
+{"label": "Direct Unsub (Year 1)", "type": "direct_unsubsidized", "row": 100}
+{"label": "Direct Sub Loan - 1st Year", "type": "direct_subsidized", "row": 103}
+{"label": "Institutional Loan", "type": "institutional_loan", "row": 104}
+{"label": "FWS - Fall/Spring", "type": "work_study", "row": 106}
+{"label": "Alumni Memorial Endowed Scholarship", "type": "institutional_grant", "row": 109}
+{"label": "Merit Scholarship - Dean's List", "type": "merit_scholarship", "row": 111}
+{"label": "Fed Direct Subsidized Loan", "type": "direct_subsidized", "row": 113}
+{"label": "Unsubsidized Federal Direct Student Loan", "type": "direct_unsubsidized", "row": 115}
+{"label": "Direct Unsub Loan", "type": "direct_unsubsidized", "row": 124}
+{"label": "Campus Job Eligibility: Federal CWSP", "type": "work_study", "row": 128}
+{"label": "Girls", "type": "outside_scholarship", "row": 139}
+{"label": "Credit Builder Student Loan", "type": "private_loan", "row": 140}
+{"label": "Parent PLUS Loan", "type": "parent_plus", "row": 141}
+{"label": "Work-Study Allocation", "type": "work_study", "row": 154}
+{"label": "State Grant - Cal Grant A", "type": "state_grant", "row": 155}
+{"label": "Federal Work Study", "type": "work_study", "row": 156}
+{"label": "Fed Direct Sub Loan", "type": "direct_subsidized", "row": 157}
+{"label": "Federal Pell Grant (Partial)", "type": "pell", "row": 163}
+{"label": "Direct Unsubsidized Loan", "type": "direct_unsubsidized", "row": 165}
+{"label": "Direct Unsubsidized Loan (Grad)", "type": "direct_unsubsidized", "row": 167}
+{"label": "Clemson Trustee Merit Scholarship", "type": "merit_scholarship", "row": 170}
+{"label": "Pell", "type": "pell", "row": 172}
+{"label": "Direct Unsubsidized Loan (Consolidated)", "type": "direct_unsubsidized", "row": 177}
+{"label": "New Student Orientation Grant", "type": "institutional_grant", "row": 184}
+{"label": "FWS (Work Study)", "type": "work_study", "row": 186}
+{"label": "Federal Supplemental Educational Opportunity Grant", "type": "fseog", "row": 188}
+{"label": "Pell Grant (Actual)", "type": "pell", "row": 193}
+{"label": "Work-Study Assistance (Not Guaranteed)", "type": "work_study", "row": 196}
+{"label": "Private Alternative Loan", "type": "direct_unsubsidized", "row": 202}
+{"label": "Virginia Commonwealth Award", "type": "state_grant", "row": 207}
+{"label": "SEOG Grant", "type": "fseog", "row": 211}
+{"label": "MA State Grant Program", "type": "state_grant", "row": 214}
+{"label": "Federal Supplemental Ed Opportunity Grant", "type": "fseog", "row": 216}
+{"label": "Alumni Association Award", "type": "merit_scholarship", "row": 217}
+{"label": "Alternative Loan", "type": "private_loan", "row": 221}
+{"label": "Unsub Loan", "type": "direct_unsubsidized", "row": 224}
+{"label": "EU Horizon 2020 Research Grant", "type": "outside_scholarship", "row": 228}
+{"label": "State Grant - Need Based", "type": "state_grant", "row": 229}
+{"label": "Parent Plus (Estimated)", "type": "parent_plus", "row": 230}
+{"label": "Institutional Loan - Low Interest", "type": "institutional_loan", "row": 234}
+{"label": "Unsubsidized Student Loan", "type": "direct_unsubsidized", "row": 237}
+{"label": "Federal Direct Subsidized Loan", "type": "direct_subsidized", "row": 238}
+{"label": "Federal Direct Unsubsidized Loan (Stafford)", "type": "direct_unsubsidized", "row": 239}
+{"label": "Direct Sub Loan", "type": "direct_subsidized", "row": 245}
+{"label": "Dept. of Work-Study Earnings", "type": "work_study", "row": 247}
+{"label": "Fed Direct Unsub Loan (2024-25)", "type": "direct_unsubsidized", "row": 248}
+{"label": "Work-Study (Combined)", "type": "work_study", "row": 250}
+{"label": "Federal Pell", "type": "pell", "row": 257}
+{"label": "University of Michigan Grant", "type": "institutional_grant", "row": 261}
+{"label": "Trustee's Excellence Scholarship", "type": "merit_scholarship", "row": 263}
+{"label": "Tuition Waiver Grant", "type": "institutional_grant", "row": 265}
+{"label": "Local Arts Council Project Grant", "type": "outside_scholarship", "row": 270}
+{"label": "FSEOG (Federal Supplemental)", "type": "fseog", "row": 273}
+{"label": "Institutional Need-Based Award", "type": "pell", "row": 275}
+{"label": "FWS-Student Employment (Est)", "type": "work_study", "row": 277}
+{"label": "Perkins Loan", "type": "institutional_loan", "row": 289}
+{"label": "PLUS Loan for Parents", "type": "parent_plus", "row": 291}
+{"label": "Federal Work-Study (FWS)", "type": "work_study", "row": 292}
+{"label": "Cal Grant B", "type": "state_grant", "row": 294}
+{"label": "Federal Pell Grant 2023-24", "type": "pell", "row": 302}
+{"label": "Departmental Scholarship", "type": "institutional_grant", "row": 307}
+{"label": "Direct Subsidized Loan (Y1)", "type": "direct_subsidized", "row": 311}
+{"label": "Texas Grant", "type": "state_grant", "row": 319}
+{"label": "Alumni Grant", "type": "institutional_grant", "row": 321}
+{"label": "FWS - 6+ Credits Required", "type": "work_study", "row": 324}
+{"label": "Direct Subsidized Loan (Annual)", "type": "direct_subsidized", "row": 326}
+{"label": "Direct Subsidized Loan (Dependent)", "type": "direct_subsidized", "row": 329}
+{"label": "Campus Employment", "type": "work_study", "row": 339}
+{"label": "Private Loan (Sofi)", "type": "private_loan", "row": 341}
+{"label": "MASSGrant", "type": "state_grant", "row": 342}
+{"label": "Unsubsidized Stafford Loan", "type": "direct_unsubsidized", "row": 345}
+{"label": "Parent PLUS (Parental Loan)", "type": "parent_plus", "row": 350}
+{"label": "Pell Grant", "type": "pell", "row": 356}
+{"label": "Institutional Merit Award", "type": "merit_scholarship", "row": 357}
+{"label": "Institutional Freshman Grant", "type": "institutional_grant", "row": 358}
+{"label": "Institutional Need Grant", "type": "institutional_grant", "row": 367}
+{"label": "Federal Work-Study Eligibility", "type": "work_study", "row": 369}
+{"label": "Direct Unsubsidized", "type": "direct_unsubsidized", "row": 374}
+{"label": "State Grant - NY TAP", "type": "state_grant", "row": 377}
+{"label": "Parent PLUS Loan (credit check required)", "type": "parent_plus", "row": 382}
+{"label": "Institutional Gift Aid", "type": "state_grant", "row": 383}
+{"label": "Subsidized Direct Loan", "type": "direct_subsidized", "row": 384}
+{"label": "Trustee Award", "type": "merit_scholarship", "row": 388}
+{"label": "Work-Study Program", "type": "work_study", "row": 397}
+{"label": "Institutional Grant - Need Based", "type": "institutional_grant", "row": 399}
+{"label": "Fairfax Memorial Scholarship", "type": "institutional_grant", "row": 400}
+{"label": "Campus Work-Study Job", "type": "work_study", "row": 401}
+{"label": "Federal Work-Study (Student-Earned)", "type": "work_study", "row": 404}
+{"label": "Dean's Merit Award", "type": "merit_scholarship", "row": 409}
+{"label": "Direct Subsidized Loan (Dept of Ed)", "type": "direct_subsidized", "row": 410}
+{"label": "Trustee Scholars", "type": "merit_scholarship", "row": 414}
+{"label": "FWS - Student Employment", "type": "work_study", "row": 415}
+{"label": "FSEOG (Institutional)", "type": "fseog", "row": 428}
+{"label": "Susie Scholarship Fund", "type": "state_grant", "row": 438}
+{"label": "Direct Unsub Loan (Grad)", "type": "direct_unsubsidized", "row": 439}
+{"label": "Instant Disbursement Loan", "type": "private_loan", "row": 441}
+{"label": "Settlement Loan for Arrears", "type": "private_loan", "row": 442}
+{"label": "Parent PLUS (Actual)", "type": "parent_plus", "row": 449}
+{"label": "Badger Honor Fellowship", "type": "merit_scholarship", "row": 457}
+{"label": "Private Student Loan", "type": "private_loan", "row": 462}
+{"label": "Bright Futures Medalist Award", "type": "merit_scholarship", "row": 468}
+{"label": "Direct Subsidized (Year 1)", "type": "direct_subsidized", "row": 473}
+{"label": "Beijing University Graduate Stipend (Non-Repayable)", "type": "institutional_grant", "row": 475}
+{"label": "Washington State Need Grant", "type": "state_grant", "row": 480}
+{"label": "Pell Grant - Max Award", "type": "pell", "row": 484}
+{"label": "Provost's Presidential Scholarship", "type": "merit_scholarship", "row": 493}
+{"label": "Colorado Student Grant", "type": "state_grant", "row": 496}
+{"label": "NMSC One-Time Grant", "type": "merit_scholarship", "row": 500}
+{"label": "Student Employment Award", "type": "work_study", "row": 503}
+{"label": "Private Bank Education Loan (Variable Rate)", "type": "private_loan", "row": 504}
+{"label": "State Grant - Resident", "type": "state_grant", "row": 518}
+{"label": "FWS - Off Campus", "type": "work_study", "row": 520}
+{"label": "San Diego County Community Foundation Grant", "type": "outside_scholarship", "row": 521}
+{"label": "Direct PLUS Loan", "type": "parent_plus", "row": 523}
+{"label": "Parent PLUS Loan (est)", "type": "parent_plus", "row": 529}
+{"label": "Harvard College Grant (Need-Based)", "type": "institutional_grant", "row": 533}
+{"label": "Pell Grant (Estimated)", "type": "pell", "row": 535}
+{"label": "Minnesota State Grant", "type": "state_grant", "row": 540}
+{"label": "Harvard Grant", "type": "institutional_grant", "row": 544}
+{"label": "Pell Grant Award", "type": "pell", "row": 546}
+{"label": "Ohio College Opportunity Grant", "type": "state_grant", "row": 557}
+{"label": "Institutional Grant - General", "type": "institutional_grant", "row": 562}
+{"label": "Subsidized Stafford", "type": "direct_subsidized", "row": 573}
+{"label": "University of Texas at Dallas Merit Award", "type": "merit_scholarship", "row": 581}
+{"label": "Academic Excellence Alumni Merit Scholarship", "type": "merit_scholarship", "row": 585}
+{"label": "University Loan", "type": "institutional_loan", "row": 589}
+{"label": "Subsidized Stafford Loan", "type": "direct_subsidized", "row": 590}
+{"label": "St. Thomas Aquinas College Academic Award", "type": "institutional_grant", "row": 591}
+{"label": "University Merit Award", "type": "merit_scholarship", "row": 592}
+{"label": "State Grant Assistance", "type": "state_grant", "row": 593}
+{"label": "Federal Supplemental Educational Opportunity Grants (FSEOG)", "type": "fseog", "row": 595}
+{"label": "NSF CAREER Award Supplement for Student", "type": "outside_scholarship", "row": 597}
+{"label": "Direct Subsidized Loan (Fed)", "type": "direct_subsidized", "row": 599}
+{"label": "Federal FSEOG", "type": "fseog", "row": 600}
+{"label": "Direct Unsubsidized Loan (est.)", "type": "direct_unsubsidized", "row": 604}
+{"label": "Direct Unsub Loan (Eligible)", "type": "direct_unsubsidized", "row": 607}
+{"label": "Private Education Loan", "type": "private_loan", "row": 620}
+{"label": "Campus Work Opportunity (Federal)", "type": "work_study", "row": 622}
+{"label": "Faulkner Merit Award", "type": "merit_scholarship", "row": 624}
+{"label": "State Grant - Merit", "type": "state_grant", "row": 625}
+{"label": "Departmental Fellowship", "type": "institutional_grant", "row": 626}
+{"label": "IEEE Travel Support Award", "type": "outside_scholarship", "row": 636}
+{"label": "WS-Job", "type": "work_study", "row": 637}
+{"label": "NY TAP Grant", "type": "state_grant", "row": 642}
+{"label": "Institutional Loan (Emergency)", "type": "institutional_loan", "row": 645}
+{"label": "Trustee Scholarship", "type": "merit_scholarship", "row": 649}
+{"label": "CES Institutional Loan (est.)", "type": "institutional_loan", "row": 652}
+{"label": "Pell Grant (Maximum)", "type": "pell", "row": 653}
+{"label": "FSEOG (Federal)", "type": "fseog", "row": 657}
+{"label": "Direct Unsub (Dept of Ed)", "type": "direct_unsubsidized", "row": 659}
+{"label": "Outside Scholarship", "type": "outside_scholarship", "row": 660}
+{"label": "Federal Parent Loan for Undergraduate Students", "type": "parent_plus", "row": 665}
+{"label": "Federal Direct Unsubsidized Loan", "type": "direct_unsubsidized", "row": 670}
+{"label": "Grad PLUS", "type": "parent_plus", "row": 674}
+{"label": "Fixed-Rate Private Education Loan", "type": "private_loan", "row": 676}
+{"label": "Work-Study (Campus)", "type": "work_study", "row": 684}
+{"label": "Children of Fallen Heroes Pell Grant", "type": "pell", "row": 685}
+{"label": "Pantawid Pamilyang Pilipino Program (4Ps) Educational Grant", "type": "state_grant", "row": 694}
+{"label": "Future-Dated Disbursement Loan", "type": "private_loan", "row": 696}
+{"label": "Kentucky Higher Education Assistance Authority Grant", "type": "state_grant", "row": 706}
+{"label": "Direct Unsub Loan (Undergrad)", "type": "direct_unsubsidized", "row": 714}
+{"label": "Commonwealth Grant (VA)", "type": "state_grant", "row": 718}
+{"label": "Bresee Freshman Scholarship", "type": "merit_scholarship", "row": 720}
+{"label": "First-Choice College Merit Grant", "type": "merit_scholarship", "row": 723}
+{"label": "Unsubsidized Direct Staffford Loan", "type": "direct_unsubsidized", "row": 724}
+{"label": "Direct Unsubsidized Loan (Annual Limit)", "type": "direct_unsubsidized", "row": 731}
+{"label": "Endowed Dean's List Scholarship", "type": "merit_scholarship", "row": 736}
+{"label": "Direct Subsidized", "type": "direct_subsidized", "row": 739}
+{"label": "State Grant - Opportunity Fund", "type": "state_grant", "row": 741}
+{"label": "State Tuition Assistance Grant (STAG)", "type": "state_grant", "row": 748}
+{"label": "Direct Subsidized (Dept of Ed)", "type": "direct_subsidized", "row": 749}
+{"label": "Work-Study (Federal)", "type": "work_study", "row": 750}
+{"label": "Unsubsidized Direct Loan", "type": "direct_unsubsidized", "row": 751}
+{"label": "Federal Direct Subsidized Loan (L)", "type": "direct_subsidized", "row": 757}
+{"label": "Grad PLUS Loan", "type": "parent_plus", "row": 766}
+{"label": "Direct Subsidized Loan (Limit)", "type": "direct_subsidized", "row": 779}
+{"label": "Plus Loan (Parent)", "type": "parent_plus", "row": 780}
+{"label": "M-Pact Award", "type": "institutional_grant", "row": 788}
+{"label": "UVA Blue Ribbon Grant", "type": "institutional_grant", "row": 796}
+{"label": "Bright Futures - Academic Scholars", "type": "merit_scholarship", "row": 797}
+{"label": "Institutional Loan - Emergency Fund", "type": "institutional_loan", "row": 804}
+{"label": "Direct Subsidized Loan (Year 1)", "type": "direct_subsidized", "row": 807}
+{"label": "Direct Sub Loan (Subsidized)", "type": "direct_subsidized", "row": 812}
+{"label": "Emergency Cash Grant", "type": "institutional_grant", "row": 822}
+{"label": "University Merit Scholarship", "type": "merit_scholarship", "row": 824}
+{"label": "SEOG", "type": "fseog", "row": 827}
+{"label": "NMSC Corporate-Sponsored Award", "type": "merit_scholarship", "row": 833}
+{"label": "FSEOG (Estimated)", "type": "fseog", "row": 834}
+{"label": "Makerere University Student Aid Fund", "type": "institutional_grant", "row": 838}
+{"label": "Merit Aid - Academic Excellence", "type": "merit_scholarship", "row": 841}
+{"label": "Parent PLUS Loan (Approved)", "type": "parent_plus", "row": 844}
+{"label": "Direct Subsidized Loan (Annual Limit)", "type": "direct_subsidized", "row": 846}
+{"label": "Spire Award (Need-Based)", "type": "state_grant", "row": 850}
+{"label": "Presidential Full Ride Scholarship", "type": "merit_scholarship", "row": 852}
+{"label": "Private Loan - Sallie Mae", "type": "private_loan", "row": 859}
+{"label": "Fed Pell Grant (Max)", "type": "pell", "row": 860}
+{"label": "Direct Unsubsidized (Year 2)", "type": "direct_unsubsidized", "row": 863}
+{"label": "Trustee Fellows", "type": "merit_scholarship", "row": 866}
+{"label": "Direct Unsub Loan (est.)", "type": "direct_unsubsidized", "row": 867}
+{"label": "Direct Subsidized (Year 2)", "type": "direct_subsidized", "row": 870}
+{"label": "Fed Direct Unsub Loan (Fall/Spring)", "type": "direct_unsubsidized", "row": 871}
+{"label": "FWS - Fall/Spring Assignment", "type": "work_study", "row": 875}
+{"label": "King's Sport Scholarship", "type": "merit_scholarship", "row": 876}
+{"label": "Federal Work-Study (Summer)", "type": "work_study", "row": 877}
+{"label": "Unsubsidized Federal Loan", "type": "direct_unsubsidized", "row": 878}
+{"label": "Parent Loan (PLUS)", "type": "parent_plus", "row": 879}
+{"label": "Direct Unsubsidized Stafford Loan", "type": "direct_unsubsidized", "row": 880}
+{"label": "Federal Work-Study (Student Employment)", "type": "work_study", "row": 881}
+{"label": "University Presidential Scholarship", "type": "merit_scholarship", "row": 882}
+{"label": "State SEOG", "type": "fseog", "row": 895}
+{"label": "Borsa di Studio Regionale (Lazio)", "type": "state_grant", "row": 896}
+{"label": "Federal Pell Grant 2026-27", "type": "pell", "row": 904}
+{"label": "State Grant (Estimated)", "type": "state_grant", "row": 905}
+{"label": "FWS - Part Time", "type": "work_study", "row": 910}
+{"label": "Pioneer Scholarship", "type": "institutional_grant", "row": 911}
+{"label": "Federal Direct Subsidized", "type": "direct_subsidized", "row": 912}
+{"label": "Alumni Association Scholarship", "type": "outside_scholarship", "row": 914}
+{"label": "Federal Direct Unsubsidized", "type": "direct_unsubsidized", "row": 918}
+{"label": "Bright Futures (FL)", "type": "merit_scholarship", "row": 920}
+{"label": "Cross-Institutional Exchange Grant", "type": "institutional_grant", "row": 921}
+{"label": "HELB Government Loan", "type": "direct_unsubsidized", "row": 923}
+{"label": "Community Service Scholarship", "type": "institutional_grant", "row": 926}
+{"label": "State Resident Tuition Grant", "type": "state_grant", "row": 927}
+{"label": "SEOG Award", "type": "fseog", "row": 937}
+{"label": "Federal Pell Grant (Maximum)", "type": "pell", "row": 941}
+{"label": "Parent PLUS (Proposed)", "type": "parent_plus", "row": 946}
+{"label": "Fed Direct Subsid Loan", "type": "direct_subsidized", "row": 952}
+{"label": "Subsidized Direct Loan (Year 1)", "type": "direct_subsidized", "row": 955}
+{"label": "Federal Direct Unsub Loan", "type": "direct_unsubsidized", "row": 960}
+{"label": "NMSC Special Candidate Award", "type": "merit_scholarship", "row": 961}
+{"label": "Work-Study Employment", "type": "work_study", "row": 962}
+{"label": "Endowed Scholarship Fund", "type": "institutional_grant", "row": 963}
+{"label": "DOE Office of Science Graduate Student Research Award", "type": "outside_scholarship", "row": 965}
+{"label": "Cal Grant B Access Award", "type": "state_grant", "row": 966}
+{"label": "University Fellowship with Tuition Remission", "type": "institutional_grant", "row": 971}
+{"label": "Federal Pell Grant (pending FAFSA)", "type": "pell", "row": 981}
+{"label": "Departmental Teaching Assistantship Stipend", "type": "work_study", "row": 983}
+{"label": "Massachusetts State Grant", "type": "state_grant", "row": 986}
+{"label": "Florida Bright Futures Academic Scholar", "type": "merit_scholarship", "row": 991}
+{"label": "FSEOG", "type": "fseog", "row": 993}
+{"label": "Rotary Club Scholarship", "type": "outside_scholarship", "row": 994}
+{"label": "Virginia Guaranteed Assistance Program (VGAP)", "type": "state_grant", "row": 998}

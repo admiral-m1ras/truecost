@@ -1,0 +1,67 @@
+{
+  "school": "Kestrel College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 39150,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 39150,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "PHEAA State Grant",
+      "amount": 5650,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "PHEAA State Grant $5,650"
+    },
+    {
+      "label": "Kestrel Tuition Grant",
+      "amount": 13250,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Kestrel Tuition Grant $13,250"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 2550,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $2,550"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2950,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,950"
+    },
+    {
+      "label": "Private Education Loan",
+      "amount": 6150,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Private Education Loan $6,150"
+    }
+  ],
+  "stated": {
+    "totalAid": 30550,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

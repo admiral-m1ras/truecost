@@ -1,0 +1,76 @@
+{
+  "school": "Quarry Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 61600,
+    "housingFood": 10700,
+    "books": 800,
+    "transportation": 1700,
+    "personal": 1200,
+    "other": null,
+    "total": 76000,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 5900,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $5,900"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $5,500"
+    },
+    {
+      "label": "Trustee Scholarship",
+      "amount": 14250,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Trustee Scholarship $14,250"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 18300,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $18,300"
+    }
+  ],
+  "stated": {
+    "totalAid": 25650,
+    "netCost": 50350,
+    "netCostLabel": "Cost After Grants"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "school": "Cedar University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 39200,
+    "housingFood": 10600,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 49800,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 2650,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $2,650"
+    },
+    {
+      "label": "Cedar Grant",
+      "amount": 13300,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Cedar Grant $13,300"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 2100,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Founders Award $2,100"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 18050,
+    "netCost": 31750,
+    "netCostLabel": "Net Price"
+  }
+}

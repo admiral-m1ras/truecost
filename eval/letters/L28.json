@@ -1,0 +1,67 @@
+{
+  "school": "Harrow College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 31650,
+    "housingFood": 11400,
+    "books": 1000,
+    "transportation": 1700,
+    "personal": 2500,
+    "other": null,
+    "total": 48250,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 6050,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $6,050"
+    },
+    {
+      "label": "Harrow Tuition Grant",
+      "amount": 12750,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Harrow Tuition Grant $12,750"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 2450,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $2,450"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 3050,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $3,050"
+    },
+    {
+      "label": "Direct PLUS (Parent)",
+      "amount": 10550,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct PLUS (Parent) $10,550"
+    }
+  ],
+  "stated": {
+    "totalAid": 34850,
+    "netCost": 13400,
+    "netCostLabel": "Amount You Owe"
+  }
+}

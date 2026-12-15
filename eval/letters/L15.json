@@ -1,0 +1,85 @@
+{
+  "school": "Oakmont University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 20250,
+    "housingFood": 11200,
+    "books": 1000,
+    "transportation": 1600,
+    "personal": 1850,
+    "other": null,
+    "total": 35900,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $7,395"
+    },
+    {
+      "label": "Need-Based Grant",
+      "amount": 12150,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $12,150"
+    },
+    {
+      "label": "Dean's Scholarship",
+      "amount": 4800,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Dean's Scholarship $4,800"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 3850,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $3,850"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    },
+    {
+      "label": "University Loan",
+      "amount": 1150,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $1,150"
+    }
+  ],
+  "stated": {
+    "totalAid": 34845,
+    "netCost": 1055,
+    "netCostLabel": "Your Estimated Cost After Aid"
+  }
+}

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "verify": "npm run typecheck && npm run lint && npm run test",
     "check:keys": "node --env-file-if-exists=.env.local scripts/check-keys.mjs",
-    "extract:check": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run scripts/extract-check.test.ts"
+    "extract:check": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run scripts/extract-check.test.ts",
+    "eval": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run eval/benchmark.test.ts"
   },
   "dependencies": {
     "next": "16.5.1",

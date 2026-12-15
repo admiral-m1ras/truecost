@@ -1,0 +1,85 @@
+{
+  "school": "Riverbend State University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 55650,
+    "housingFood": 16750,
+    "books": 1300,
+    "transportation": 550,
+    "personal": 1350,
+    "other": null,
+    "total": 75600,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Cal Grant A",
+      "amount": 6000,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Cal Grant A $6,000"
+    },
+    {
+      "label": "Riverbend Tuition Grant",
+      "amount": 10800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Riverbend Tuition Grant $10,800"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $800"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 1450,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $1,450"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3100,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,100"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2400,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,400"
+    },
+    {
+      "label": "Direct PLUS (Parent)",
+      "amount": 9350,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct PLUS (Parent) $9,350"
+    }
+  ],
+  "stated": {
+    "totalAid": 17600,
+    "netCost": 58000,
+    "netCostLabel": "Net Price"
+  }
+}

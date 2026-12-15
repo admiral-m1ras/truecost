@@ -1,0 +1,49 @@
+{
+  "school": "Oakmont Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 53850,
+    "housingFood": 16400,
+    "books": 600,
+    "transportation": 900,
+    "personal": 1950,
+    "other": null,
+    "total": 73700,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Oakmont Tuition Grant",
+      "amount": 18750,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Oakmont Tuition Grant $18,750"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $5,500"
+    },
+    {
+      "label": "Institutional Loan",
+      "amount": 2200,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Loan $2,200"
+    }
+  ],
+  "stated": {
+    "totalAid": 26450,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

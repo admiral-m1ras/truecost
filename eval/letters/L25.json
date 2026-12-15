@@ -1,0 +1,67 @@
+{
+  "school": "Eastlake University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 35100,
+    "housingFood": 16050,
+    "books": 600,
+    "transportation": 900,
+    "personal": 1050,
+    "other": null,
+    "total": 53700,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "FSEOG",
+      "amount": 1000,
+      "period": "year",
+      "typeGuess": "fseog",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FSEOG $1,000"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 11000,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $11,000"
+    },
+    {
+      "label": "Academic Merit Award",
+      "amount": 4400,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Academic Merit Award $4,400"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 16400,
+    "netCost": 37300,
+    "netCostLabel": "Net Price"
+  }
+}

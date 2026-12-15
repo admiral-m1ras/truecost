@@ -1,0 +1,19 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Northgate College
+College Financing Plan, 2027-2028 academic year
+Cost of Attendance
+Tuition and Fees	$32,750
+Housing and Food	$10,650
+Estimated Cost of Attendance	$43,400
+Grants and Scholarships to Pay for College
+Fed Pell Grant	$7,395
+FSEOG	$3,850
+Northgate Grant	$9,950
+Dean's Scholarship	$1,300
+Total Grants and Scholarships (gift aid; no repayment needed)	$22,495
+Net Price: $20,905 (cost of attendance minus grants and scholarships)
+Options to Pay Net Price
+Federal Work-Study	$2,300
+Direct Sub Loan	$3,500
+Direct Unsub Loan	$2,000
+Loans must be repaid. Work-study is earned through a campus job.

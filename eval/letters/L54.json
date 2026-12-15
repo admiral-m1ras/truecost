@@ -1,0 +1,85 @@
+{
+  "school": "Northgate Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 51900,
+    "housingFood": 14350,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 66250,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Pell Grant",
+      "amount": 4250,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Pell Grant $4,250"
+    },
+    {
+      "label": "Northgate Tuition Grant",
+      "amount": 12900,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Northgate Tuition Grant $12,900"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 7700,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Presidential Scholarship $7,700"
+    },
+    {
+      "label": "Early Deposit Award (first year only)",
+      "amount": 2650,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Early Deposit Award (first year only) $2,650"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $2,000"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 27500,
+    "netCost": 38750,
+    "netCostLabel": "Net Price"
+  }
+}

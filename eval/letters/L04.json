@@ -1,0 +1,58 @@
+{
+  "school": "Dunmore College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 55850,
+    "housingFood": 11300,
+    "books": 1200,
+    "transportation": 950,
+    "personal": 2100,
+    "other": null,
+    "total": 71400,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Dunmore Tuition Grant",
+      "amount": 14200,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Dunmore Tuition Grant $14,200"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2650,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $2,650"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3350,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,350"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2150,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,150"
+    }
+  ],
+  "stated": {
+    "totalAid": 22350,
+    "netCost": 49050,
+    "netCostLabel": "Amount You Owe"
+  }
+}

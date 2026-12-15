@@ -1,0 +1,76 @@
+{
+  "school": "Ashford Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 24950,
+    "housingFood": 11950,
+    "books": 700,
+    "transportation": 1150,
+    "personal": 2650,
+    "other": null,
+    "total": 41400,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "MAP Grant (Illinois)",
+      "amount": 1650,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "MAP Grant (Illinois) $1,650"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 3100,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $3,100"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 16600,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $16,600"
+    },
+    {
+      "label": "University Loan",
+      "amount": 3700,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $3,700"
+    }
+  ],
+  "stated": {
+    "totalAid": 30550,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

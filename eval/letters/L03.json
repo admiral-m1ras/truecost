@@ -1,0 +1,94 @@
+{
+  "school": "Cedar Ridge University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 52900,
+    "housingFood": null,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 52900,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $7,395"
+    },
+    {
+      "label": "Cedar Tuition Grant",
+      "amount": 16950,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Cedar Tuition Grant $16,950"
+    },
+    {
+      "label": "Presidential Scholarship",
+      "amount": 11500,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Presidential Scholarship $11,500"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 3600,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $3,600"
+    },
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 2650,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $2,650"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    },
+    {
+      "label": "Alternative Loan (private lender)",
+      "amount": 3300,
+      "period": "year",
+      "typeGuess": "private_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Alternative Loan (private lender) $3,300"
+    }
+  ],
+  "stated": {
+    "totalAid": 50895,
+    "netCost": null,
+    "netCostLabel": null
+  }
+}

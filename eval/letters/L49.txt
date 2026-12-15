@@ -1,0 +1,17 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Ironwood College Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$27,050	$27,050	$54,100
+Housing and Food	$4,925	$4,925	$9,850
+Total Cost of Attendance	$31,975	$31,975	$63,950
+Awards
+Item	Fall	Spring	Academic Year
+Pell Grant	$3,200	$3,200	$6,400
+Need-Based Grant	$1,775	$1,775	$3,550
+Federal Work-Study	$1,200	$1,200	$2,400
+Direct Sub Loan	$1,750	$1,750	$3,500
+Direct Unsub Loan	$1,000	$1,000	$2,000
+Total Awards	$8,925	$8,925	$17,850
+Amount You Owe: $46,100 per year

@@ -1,0 +1,19 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Dunmore College Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$27,925	$27,925	$55,850
+Housing and Food	$5,650	$5,650	$11,300
+Books and Supplies	$600	$600	$1,200
+Transportation	$475	$475	$950
+Personal Expenses	$1,050	$1,050	$2,100
+Total Cost of Attendance	$35,700	$35,700	$71,400
+Awards
+Item	Fall	Spring	Academic Year
+Dunmore Tuition Grant	$7,100	$7,100	$14,200
+Federal Work-Study	$1,325	$1,325	$2,650
+Direct Sub Loan	$1,675	$1,675	$3,350
+Federal Direct Unsubsidized Loan	$1,075	$1,075	$2,150
+Total Awards	$11,175	$11,175	$22,350
+Amount You Owe: $49,050 per year

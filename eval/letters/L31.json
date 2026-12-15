@@ -1,0 +1,85 @@
+{
+  "school": "Kestrel Institute",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 18200,
+    "housingFood": 10550,
+    "books": 1300,
+    "transportation": 450,
+    "personal": 1550,
+    "other": null,
+    "total": 32050,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Need-Based Grant",
+      "amount": 7300,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $7,300"
+    },
+    {
+      "label": "Founders Award",
+      "amount": 1950,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.5 or higher",
+      "evidence": "Founders Award $1,950"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $2,500"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2150,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $2,150"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 2300,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $2,300"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 3200,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $3,200"
+    },
+    {
+      "label": "University Loan",
+      "amount": 2450,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $2,450"
+    }
+  ],
+  "stated": {
+    "totalAid": 21850,
+    "netCost": 10200,
+    "netCostLabel": "Amount You Owe"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "school": "Northgate College",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 32750,
+    "housingFood": 10650,
+    "books": null,
+    "transportation": null,
+    "personal": null,
+    "other": null,
+    "total": 43400,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Fed Pell Grant",
+      "amount": 7395,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Pell Grant $7,395"
+    },
+    {
+      "label": "FSEOG",
+      "amount": 3850,
+      "period": "year",
+      "typeGuess": "fseog",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FSEOG $3,850"
+    },
+    {
+      "label": "Northgate Grant",
+      "amount": 9950,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Northgate Grant $9,950"
+    },
+    {
+      "label": "Dean's Scholarship",
+      "amount": 1300,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Dean's Scholarship $1,300"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 2300,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work-Study $2,300"
+    },
+    {
+      "label": "Direct Sub Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Sub Loan $3,500"
+    },
+    {
+      "label": "Direct Unsub Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Direct Unsub Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 22495,
+    "netCost": 20905,
+    "netCostLabel": "Net Price"
+  }
+}

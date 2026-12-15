@@ -1,0 +1,76 @@
+{
+  "school": "Harrow State University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 60300,
+    "housingFood": 14800,
+    "books": 1050,
+    "transportation": 1250,
+    "personal": 2750,
+    "other": null,
+    "total": 80150,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Need-Based Grant",
+      "amount": 7750,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Need-Based Grant $7,750"
+    },
+    {
+      "label": "Welcome Grant - first year only",
+      "amount": 1200,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Welcome Grant - first year only $1,200"
+    },
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 2500,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $2,500"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $2,000"
+    },
+    {
+      "label": "Parent PLUS Loan",
+      "amount": 14450,
+      "period": "year",
+      "typeGuess": "parent_plus",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Parent PLUS Loan $14,450"
+    }
+  ],
+  "stated": {
+    "totalAid": 8950,
+    "netCost": 71200,
+    "netCostLabel": "Net Price"
+  }
+}

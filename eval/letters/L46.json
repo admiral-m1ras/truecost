@@ -1,0 +1,58 @@
+{
+  "school": "Fairhaven University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 36900,
+    "housingFood": 16450,
+    "books": 1000,
+    "transportation": 700,
+    "personal": 2750,
+    "other": null,
+    "total": 57800,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Institutional Award",
+      "amount": 16300,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $16,300"
+    },
+    {
+      "label": "Academic Merit Award",
+      "amount": 14900,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.25 or higher",
+      "evidence": "Academic Merit Award $14,900"
+    },
+    {
+      "label": "Federal Work Study Program",
+      "amount": 1150,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Work Study Program $1,150"
+    },
+    {
+      "label": "Fed Direct Unsub",
+      "amount": 5500,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Unsub $5,500"
+    }
+  ],
+  "stated": {
+    "totalAid": 37850,
+    "netCost": 19950,
+    "netCostLabel": "Amount You Owe"
+  }
+}

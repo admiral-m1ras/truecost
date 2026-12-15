@@ -1,0 +1,22 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Kestrel Institute Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$9,100	$9,100	$18,200
+Housing and Food	$5,275	$5,275	$10,550
+Books and Supplies	$650	$650	$1,300
+Transportation	$225	$225	$450
+Personal Expenses	$775	$775	$1,550
+Total Cost of Attendance	$16,025	$16,025	$32,050
+Awards
+Item	Fall	Spring	Academic Year
+Need-Based Grant	$3,650	$3,650	$7,300
+Founders Award (renewable: cumulative GPA of 3.5 or higher)	$975	$975	$1,950
+Welcome Grant - first year only (first year only)	$1,250	$1,250	$2,500
+Federal Work-Study	$1,075	$1,075	$2,150
+Fed Direct Subsidized	$1,150	$1,150	$2,300
+Fed Direct Unsub	$1,600	$1,600	$3,200
+University Loan	$1,225	$1,225	$2,450
+Total Awards	$10,925	$10,925	$21,850
+Amount You Owe: $10,200 per year

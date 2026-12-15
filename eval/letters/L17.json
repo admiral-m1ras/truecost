@@ -1,0 +1,58 @@
+{
+  "school": "Quarry Hill University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 57850,
+    "housingFood": 10550,
+    "books": 950,
+    "transportation": 500,
+    "personal": 1000,
+    "other": null,
+    "total": 70850,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Ohio College Opportunity Grant",
+      "amount": 1450,
+      "period": "year",
+      "typeGuess": "state_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Ohio College Opportunity Grant $1,450"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 22300,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $22,300"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 23750,
+    "netCost": 47100,
+    "netCostLabel": "Net Price"
+  }
+}

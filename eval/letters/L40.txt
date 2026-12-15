@@ -1,0 +1,19 @@
+SAMPLE LETTER - SYNTHETIC DEMO DATA - NOT A REAL INSTITUTION
+Thornfield College Student Portal
+Financial Aid Award Summary, 2027-2028
+Estimated Cost of Attendance
+Item	Fall	Spring	Academic Year
+Tuition and Fees	$24,000	$24,000	$48,000
+Total Cost of Attendance	$24,000	$24,000	$48,000
+Awards
+Item	Fall	Spring	Academic Year
+TEXAS Grant	$1,825	$1,825	$3,650
+Institutional Award	$5,550	$5,550	$11,100
+Dean's Scholarship (renewable: cumulative GPA of 3.25 or higher)	$6,025	$6,025	$12,050
+Total Grants and Scholarships	$13,400	$13,400	$26,800
+Optional Loans and Work-Study (not included above)
+Item	Fall	Spring	Academic Year
+FWS	$725	$725	$1,450
+Federal Direct Subsidized Loan	$1,750	$1,750	$3,500
+Fed Direct Unsub	$1,000	$1,000	$2,000
+Net Price: $21,200 per year

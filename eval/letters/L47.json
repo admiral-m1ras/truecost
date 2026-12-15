@@ -1,0 +1,85 @@
+{
+  "school": "Glenwood University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 20850,
+    "housingFood": 11550,
+    "books": 1150,
+    "transportation": 1450,
+    "personal": 1800,
+    "other": null,
+    "total": 36800,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Federal Pell Grant",
+      "amount": 2600,
+      "period": "year",
+      "typeGuess": "pell",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Pell Grant $2,600"
+    },
+    {
+      "label": "Institutional Award",
+      "amount": 4800,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Institutional Award $4,800"
+    },
+    {
+      "label": "Academic Merit Award",
+      "amount": 7750,
+      "period": "year",
+      "typeGuess": "merit_scholarship",
+      "renewable": "yes",
+      "condition": "cumulative GPA of 3.0 or higher",
+      "evidence": "Academic Merit Award $7,750"
+    },
+    {
+      "label": "Enrollment Incentive (year 1)",
+      "amount": 3950,
+      "period": "year",
+      "typeGuess": "institutional_grant",
+      "renewable": "no",
+      "condition": "first year only",
+      "evidence": "Enrollment Incentive (year 1) $3,950"
+    },
+    {
+      "label": "FWS",
+      "amount": 2350,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "FWS $2,350"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Subsidized Loan $3,500"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,000"
+    }
+  ],
+  "stated": {
+    "totalAid": 26950,
+    "netCost": 9850,
+    "netCostLabel": "Remaining Balance"
+  }
+}

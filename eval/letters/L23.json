@@ -1,0 +1,58 @@
+{
+  "school": "Cedar University",
+  "academicYear": "2027-2028",
+  "termsPerYear": 2,
+  "coa": {
+    "tuitionFees": 47100,
+    "housingFood": 12250,
+    "books": 650,
+    "transportation": 750,
+    "personal": 2200,
+    "other": null,
+    "total": 62950,
+    "period": "year"
+  },
+  "aidItems": [
+    {
+      "label": "Work-Study (estimated earnings)",
+      "amount": 1500,
+      "period": "year",
+      "typeGuess": "work_study",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Work-Study (estimated earnings) $1,500"
+    },
+    {
+      "label": "Fed Direct Subsidized",
+      "amount": 3200,
+      "period": "year",
+      "typeGuess": "direct_subsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Fed Direct Subsidized $3,200"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2300,
+      "period": "year",
+      "typeGuess": "direct_unsubsidized",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "Federal Direct Unsubsidized Loan $2,300"
+    },
+    {
+      "label": "University Loan",
+      "amount": 3300,
+      "period": "year",
+      "typeGuess": "institutional_loan",
+      "renewable": "unknown",
+      "condition": null,
+      "evidence": "University Loan $3,300"
+    }
+  ],
+  "stated": {
+    "totalAid": 10300,
+    "netCost": 52650,
+    "netCostLabel": "Amount You Owe"
+  }
+}
