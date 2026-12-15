@@ -8,7 +8,9 @@
  * Answers ExtractResponse. Do not export `runtime`: cacheComponents is on and Node is the default.
  */
 import type { ExtractResponse } from "@/lib/contracts";
-import { extractOffer, type ExtractInput } from "@/lib/ai/extract";
+import { extractOffer, UserFacingError, type ExtractInput } from "@/lib/ai/extract";
+import { isMock } from "@/lib/ai/adaption";
+import { clientIp, extractLimiter } from "@/lib/ai/rateLimit";
 
 const MAX_TOTAL = 4 * 1024 * 1024;
 const MAX_PAGES = 3;
@@ -49,9 +51,23 @@ export async function POST(request: Request) {
     else return fail(name, `Unsupported type ${file.type || "unknown"}. Send a PDF, a JPEG/PNG photo or a screenshot.`, 415);
   }
 
+  // Mock answers cost nothing; real calls spend Adaption credits.
+  if (!isMock()) {
+    const gate = extractLimiter.take(clientIp(request));
+    if (!gate.ok) {
+      return Response.json({ ok: false, fileName: name, message: gate.message } satisfies ExtractResponse, {
+        status: 429,
+        headers: { "Retry-After": String(gate.retryAfterSec) },
+      });
+    }
+  }
+
   try {
     return Response.json({ ok: true, result: await extractOffer(input) } satisfies ExtractResponse);
   } catch (e) {
-    return fail(name, e instanceof Error ? e.message : "Extraction failed.", 502);
+    if (e instanceof UserFacingError) return fail(name, e.message, 422);
+    const timeout = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
+    console.error("extract failed:", e);
+    return fail(name, timeout ? "The AI took too long on this letter. Try again, or add its lines by hand in Review." : "Could not read this letter. Try again, or add its lines by hand in Review.", 502);
   }
 }
