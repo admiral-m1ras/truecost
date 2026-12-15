@@ -121,7 +121,7 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
 
   if (analyses.length < 2) {
     return (
-      <p className="text-2xl font-semibold tracking-tight">
+      <p className="text-xl font-semibold tracking-tight sm:text-2xl">
         With one letter there is nothing to compare yet. Add another to see which college really costs less.
       </p>
     );
@@ -129,7 +129,7 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
   if (byLetter && byLetter.id !== cheapest.id) {
     const extra = comparison.deltas[byLetter.id] ?? 0;
     return (
-      <p className="text-2xl leading-snug font-semibold tracking-tight">
+      <p className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
         By the letters, {byLetter.school} looks cheapest at <span className="num">{usd(byLetter.statedNetCost ?? 0)}</span> a year. Over four
         years it costs <span className="num text-debt">{usd(byLetter.fourYear.totalNetPrice)}</span>:{" "}
         <span className="num text-debt">{usd(extra)}</span> more than {cheapest.school}
@@ -146,7 +146,7 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
     .filter((a) => a.id !== cheapest.id)
     .reduce((m, a) => ((comparison.deltas[a.id] ?? 0) < (comparison.deltas[m.id] ?? 0) ? a : m));
   return (
-    <p className="text-2xl leading-snug font-semibold tracking-tight">
+    <p className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
       {cheapest.school} is the cheapest over four years at <span className="num">{usd(cheapest.fourYear.totalNetPrice)}</span>. The next,{" "}
       {runnerUp.school}, costs <span className="num">{usd(comparison.deltas[runnerUp.id] ?? 0)}</span> more.
     </p>

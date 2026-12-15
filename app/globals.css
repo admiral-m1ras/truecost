@@ -62,6 +62,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Screens move focus to their title for screen readers; the title isn't a control, so no ring. */
+[data-step-title]:focus {
+  outline: none;
+}
+
 ::selection {
   background: #cfdcf7;
 }

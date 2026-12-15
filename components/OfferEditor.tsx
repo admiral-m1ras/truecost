@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { AID_TYPES, type AidType, type ClassifiedItem, type OfferAnalysis } from "@/lib/contracts";
 import { AID_TYPE_LABEL, CATEGORY_META, COA_LABEL, type CoaKey } from "@/lib/client/category";
 import { blankItem, validateEntry } from "@/lib/client/entries";
@@ -162,7 +162,8 @@ function LineRow({
 
 export function OfferEditor({ entry, index, analysis, onChange, onRemove }: Props) {
   const listId = useId();
-  const suggestions = useColleges(entry.school);
+  const [typing, setTyping] = useState(false);
+  const suggestions = useColleges(entry.school, typing);
   const issues = validateEntry(entry);
   const classified = classifiedByKey(entry, analysis);
   const setEntry = (patch: Partial<OfferEntry>) => onChange((e) => ({ ...e, ...patch }));
@@ -217,6 +218,7 @@ export function OfferEditor({ entry, index, analysis, onChange, onRemove }: Prop
                 value={entry.school}
                 onChange={(e) => {
                   const name = e.target.value;
+                  setTyping(true);
                   const hit = suggestions.find((s) => s.name.toLowerCase() === name.trim().toLowerCase());
                   setEntry({ school: name, unitid: hit?.unitid ?? null });
                 }}
