@@ -86,6 +86,8 @@ export function normalizeMoney(raw: unknown): unknown {
   const o = structuredClone(raw) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
   for (const k of Object.keys(o.coa ?? {})) if (k !== "period") o.coa[k] = toNumber(o.coa[k]);
   for (const k of ["totalAid", "netCost"]) if (o.stated) o.stated[k] = toNumber(o.stated[k]);
+  // The last key of the schema; a model cut off at max_tokens drops it first.
+  if (o.stated && o.stated.netCostLabel === undefined) o.stated.netCostLabel = null;
   for (const item of o.aidItems ?? []) item.amount = toNumber(item.amount);
   o.termsPerYear = toNumber(o.termsPerYear) ?? 2;
   return o;
@@ -119,7 +121,8 @@ export async function extractOffer(input: ExtractInput): Promise<ExtractResult> 
   // One deadline for the first try and the retry, inside the route's maxDuration.
   const signal = AbortSignal.timeout(100_000);
   const ask = (followUp?: { role: "assistant" | "user"; content: string }[]) =>
-    chatJson({ system: EXTRACT_SYSTEM_PROMPT, parts, followUp, schemaName: "extracted_offer", schema: OFFER_SCHEMA, signal });
+    // A letter is ~800 output tokens; the cap bounds a whitespace run-on (see closeTruncatedJson) to ~25 s.
+    chatJson({ system: EXTRACT_SYSTEM_PROMPT, parts, followUp, schemaName: "extracted_offer", schema: OFFER_SCHEMA, maxTokens: 2000, signal });
 
   let problem: string;
   let previous: string;

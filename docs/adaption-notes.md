@@ -1,6 +1,11 @@
 # Adaption и данные: заметки потока B
 
-**Статус S1b на 13:05.** Ключа нет: `.env.local` не положен ни в `truecost`, ни в `truecost-ai`. Живые вызовы не сделаны, гейт S1b не пройден. Скрипт проверки готов. Код уже работает на безопасной ветке (см. «Решение по гейту»), так что ответ гейта меняет только две переменные окружения.
+**Статус на 20:30.**
+- S1b пройден. Модель — `gemma-4-31b-it`, PDF идёт текстовым слоем.
+- `extract:check`: 9 из 9 файлов совпали с эталоном, средняя задержка 20,6 с.
+- Invent запущен: 1000 строк, 100 из 1500 кредитов.
+
+**Нужно сделать вне кода:** в `.env.local` и в Vercel поставить `ADAPTION_MODEL=gemma-4-31b-it` или удалить переменную, тогда сработает новый дефолт в коде. С `qwen3.5-397b` извлечение падает: модель тратит весь `max_tokens` на рассуждения и возвращает пустой ответ (502).
 
 ## Как прогнать S1b
 ```bash
@@ -31,29 +36,68 @@ node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_J
 - Лимиты запросов и размер тела не документированы.
 
 ## Результаты S1b
-_Заполнить после прогона: вставить таблицу из вывода скрипта._
+Прогон 15.12, около 20:05. По одному вызову на модель, письмо `whitmore`; задержки шумные.
+
+| Модель | Текст + `json_schema` | Фото (`image_url`, PNG) | PDF (`file`) | Рассуждения |
+|---|---|---|---|---|
+| qwen3.5-397b | 69,4 с, zod ok, суммы верны | 71,2 с, ok, верны | 400 | `reasoning_content`, 1,3–2,1k reasoning-токенов |
+| qwen3.5-397b, `reasoning_effort=none` | 13,2 с, ok, верны | 25,4 с, ok, верны | 400 | нет |
+| **gemma-4-31b-it** | **9,7 с**, ok, верны | **5,8 с**, ok, верны | 400 | нет |
+| gemma-4-26b-a4b-it | 5,3 с, ok, верны | 17,4 с, ok, верны | 400 | нет |
+| qwen3.8-27b | 23,0 с, ok, верны | 23,1 с, ok, верны | 400 | 0,4–3k reasoning-токенов |
+
+- `GET /api/v1/models?type=hosted` отвечает 200 и отдаёт 9 моделей.
+- На часть `file` с PDF все модели отвечают 400 «The model provider rejected the request».
+- Картинки по `image_url` (data URL) читают все пять моделей.
+- `/api/v1/responses` не понадобился.
+
+### Живой `extract:check`
+Прогонялся `npm run extract:check` с `ADAPTION_MODEL=gemma-4-31b-it`.
+
+| Файл | txt | pdf (текстовый слой на сервере) | png (только фото) |
+|---|---|---|---|
+| whitmore | 9,9 с | 4,2 с | 28,0 с |
+| lakeview | 4,5 с | 46,8 с | 25,5 с |
+| lakeside | 21,1 с | 22,9 с | 22,4 с |
+
+- Совпали все 9 файлов. Сверялись все суммы с точностью до $1, «you pay» из письма, типы займов и work-study, а у txt и pdf ещё все evidence (`unverified []`).
+- Средняя задержка 20,6 с, медиана 22,4 с.
+
+### Что нашли по дороге
+- **qwen3.5-397b с рассуждениями.** На промпте извлечения он вернул пустой `content` (502 «empty completion») на 2 файлах из 2. Причина: при `max_tokens` 4000 весь бюджет уходит на рассуждения. Теперь ошибка пишет `finish_reason` и подсказку, что делать.
+- **gemma-4-31b-it под strict `json_schema`.** Иногда она не пишет последний ключ `stated.netCostLabel`, а печатает пробелы, пока не кончится `max_tokens`. Так было с 5 из 6 pdf и png, по 60–100 с, и все 5 попыток не прошли.
+  - Исправлено так. `closeTruncatedJson` закрывает обрезанный JSON, а `normalizeMoney` ставит `netCostLabel: null`. У извлечения `max_tokens` снижен до 2000, поэтому холостой хвост занимает около 20 с, а не 60+. Тест есть в `lib/ai/ai.test.ts`.
+  - Отсюда разброс задержек: 4–47 с.
+  - Что ещё ускорит: стриминг с обрывом на длинной серии пробелов. Не сделано, поддержку `stream` у Adaption не проверяли.
+- **`response_format: json_object` вместо схемы.** Проверили на 6 pdf и png: все 6 не прошли (дважды невалидный объект). Оставлена strict-схема.
 
 ## Решение по гейту
-Пока ключа нет, действует ветка, которая не зависит от ответа:
-- **PDF.** Браузер шлёт до 3 JPEG-страниц и текстовый слой. Сырой PDF (curl, запасной путь) сервер сам читает через `pdfjs-dist` и отправляет текстом; часть `file` уходит, только если `ADAPTION_PDF_FILE=1`. Скан без текстового слоя получает понятное сообщение 422.
-- **JSON.** `json_schema` strict, плюс разбор из ```json и `<think>`, плюс `normalizeMoney` и zod. Один ретрай, в котором модель видит свой ответ и ошибку zod. После второй неудачи — 422 «добавьте строки вручную».
-- **Модель.** `ADAPTION_MODEL`, по умолчанию `qwen3.5-397b`.
-
-Что поменять после прогона:
-| Итог S1b | Действие |
-|---|---|
-| `file` с PDF читается, суммы верны | `ADAPTION_PDF_FILE=1` в Vercel (необязательно: текстовый слой уже работает) |
-| qwen думает > 30 с на письмо | `ADAPTION_MODEL=gemma-4-31b-it` или `reasoning_effort` в `chatJson` |
-| `json_schema` игнорируется | Ничего: ретрай с ошибкой zod уже есть; при частых ретраях — схему в промпт |
-| `image_url` не принимается | Фото не поддерживаем: UI просит PDF или скриншот |
-| REST из Node нет | FastAPI-прокси на Python SDK (SDK 0.21.0 ставится, проверено) |
+- **Модель: `gemma-4-31b-it`.** Это дефолт в `lib/ai/adaption.ts`. Она в 7 раз быстрее qwen3.5-397b на одном и том же письме, без рассуждений и примерно в 7 раз дешевле, а суммы такие же. Запасной вариант: `ADAPTION_MODEL=qwen3.5-397b` вместе с `ADAPTION_REASONING_EFFORT=none`, это 13–25 с.
+- **PDF.** `ADAPTION_PDF_FILE` не включать: часть `file` отклоняется всеми моделями. Браузер шлёт JPEG-страницы и текстовый слой. Сырой PDF сервер сам читает через `pdfjs-dist`. На скан без текста приходит 422 с просьбой прислать фото.
+- **JSON.** Strict `json_schema`. Сверху `parseJsonContent` (```json, `<think>`, обрезанный хвост), `normalizeMoney` и zod. Один ретрай с ошибкой zod, после второй неудачи 422.
+- **Апелляция (`/api/negotiate`)** идёт той же моделью через `chatText`. Пустой ответ или любая ошибка дают шаблон.
+- **Новая необязательная переменная:** `ADAPTION_REASONING_EFFORT` (`none` … `max`). Её получают и `chatJson`, и `chatText`.
 
 ## S3 (Invent)
-SDK `adaption` 0.21.0 установлен в отдельный venv (PyPI из этой сети отвечает по ~20 с на запрос, установка заняла минуты). `pipeline/invent.py --estimate` и `--launch` ждут ключ.
+- Оценка `--estimate`: 100 кредитов из 1500 доступных (6,7%). Запущено, `--launch --rows 1000`.
+- Dataset id: `2416f2a2-60fb-41c4-9fce-5ad253f99957`, он сохранён в `pipeline/state.json`. На 20:25 статус `running`.
+- Вывод доменов по промпту временно недоступен (400). Поэтому `invent.py` передаёт явные `subdomains`:
+  - `academic_education.higher_education`;
+  - `academic_education.college_admissions`;
+  - `personal_finance.banking_lending`;
+  - `parenting_family.family_finances`.
 
-## Предложения по контрактам (для C)
-1. `ScorecardResult.medianDebt` сейчас — долг выпускников по колледжу в целом (`latest.aid.median_debt.completers.overall`). У Scorecard есть и долг по программе: `debt.staff_grad_plus.all.eval_inst.median` для CIP 51.38, bachelor. Для шкалы «долг / первая зарплата» он точнее. Предлагаю поле `programDebt: number | null`; пока не отдаём.
-2. В `.env.example` стоит добавить необязательные переменные: `ADAPTION_PDF_FILE`, `EXTRACT_PER_IP` (24 за 10 мин), `EXTRACT_PER_DAY` (600), `NEGOTIATE_PER_IP` (12), `NEGOTIATE_PER_DAY` (300).
+  Коды брались из `GET /datasets/invent/domains`.
+- В ответе на запуск `constraints_status='failed'`: сервис не вынес ограничения из промпта. На генерацию это не влияет, а тип в каждой строке проверит `validate.py` в S9.
+- Дальше: `python pipeline/invent.py --status`, после `succeeded` — `--download` в `pipeline/data/invent_labels.jsonl`. Это уже S9, после 20:30.
+
+## Для C (вне зоны B)
+1. ~~`programDebt`~~ и ~~переменные лимитов в `.env.example`~~ сделаны в 99d2212.
+2. **`.env.example`:**
+   - заменить `ADAPTION_MODEL=qwen3.5-397b` на `ADAPTION_MODEL=gemma-4-31b-it`;
+   - добавить `# ADAPTION_REASONING_EFFORT=none` с комментарием «только для qwen-моделей».
+3. **`README.md:23` и `docs/SPEC.md`:** там модель извлечения — `qwen3.5-397b`. Теперь это `gemma-4-31b-it`, выбранная по замеру S1b (таблица выше подходит для README).
+4. **`.env.local` и Vercel:** `ADAPTION_MODEL=gemma-4-31b-it` (см. статус вверху).
 
 ## Для потока A (UI)
 - **Текстовый слой PDF** собирать так: `items.map(it => it.str + (it.hasEOL ? "\n" : "")).join("")`. С этим все evidence находятся (`scripts/letter-files.test.ts`).
@@ -68,5 +112,4 @@ SDK `adaption` 0.21.0 установлен в отдельный venv (PyPI из
 - **`/api/negotiate`** при превышении лимита отдаёт бесплатный шаблон (`mock: true`).
 
 ## Для всех
-- В свежем worktree `npm run verify` падает на `LayoutProps`, пока не выполнен `npx next typegen` (или `next dev`).
 - `pipeline/render_letters.py` работает без пакета playwright: он сам вызывает установленный Chrome или Edge в headless-режиме.

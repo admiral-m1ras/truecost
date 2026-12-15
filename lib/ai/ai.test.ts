@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizeMoney, unverifiedItems } from "@/lib/ai/extract";
+import { AdaptionJsonError, closeTruncatedJson, parseJsonContent } from "@/lib/ai/adaption";
 import { buildFacts, fillFacts, hasRawNumbers, templateLetter } from "@/lib/ai/negotiate";
 import { DEMO_ANALYSES } from "@/lib/engine/demoAnalysis";
 import { ExtractedOfferSchema } from "@/lib/contracts";
@@ -16,6 +17,24 @@ describe("normalizeMoney", () => {
     const offer = ExtractedOfferSchema.parse(normalizeMoney(raw));
     expect(offer.aidItems[0].amount).toBe(21000);
     expect(offer.stated.netCost).toBe(15500);
+  });
+});
+
+describe("parseJsonContent", () => {
+  it("recovers an answer that padded with whitespace until max_tokens (gemma under strict json_schema)", () => {
+    const full = JSON.stringify(whitmore, null, 2);
+    // Cut right after stated.netCost, as gemma did on whitmore.pdf, then pad.
+    const cut = full.slice(0, full.indexOf('"netCostLabel"')).replace(/,\s*$/, "") + "\n  " + " \n".repeat(400);
+    const offer = ExtractedOfferSchema.parse(normalizeMoney(parseJsonContent(cut)));
+    expect(offer.stated.netCost).toBe(whitmore.stated.netCost);
+    expect(offer.stated.netCostLabel).toBeNull();
+    expect(offer.aidItems).toHaveLength(whitmore.aidItems.length);
+  });
+
+  it("keeps braces inside strings and still rejects text that is not JSON", () => {
+    expect(parseJsonContent('```json\n{"a": "x } ] {", "b": [1, 2')).toEqual({ a: "x } ] {", b: [1, 2] });
+    expect(closeTruncatedJson('{"a": "open string')).toBeNull();
+    expect(() => parseJsonContent("Sorry, I cannot read this letter.")).toThrow(AdaptionJsonError);
   });
 });
 
