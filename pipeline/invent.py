@@ -44,6 +44,15 @@ like award/gift/aid/assistance that hide loans, state program names from many st
 and labels that mention eligibility or terms. Keep the type correct by federal definitions:
 anything that must be repaid is a loan type, work-study is work_study."""
 
+# Explicit taxonomy (codes from GET /datasets/invent/domains). Without it Invent infers the
+# domains from the prompt, and that inference can be unavailable (400).
+SUBDOMAINS = [
+    "academic_education.higher_education",
+    "academic_education.college_admissions",
+    "personal_finance.banking_lending",
+    "parenting_family.family_finances",
+]
+
 
 def client() -> Adaption:
     load_dotenv(".env.local")
@@ -63,6 +72,7 @@ def main() -> None:
     if args.estimate or args.launch:
         ds = c.datasets.invent(
             dataset_prompt=DATASET_PROMPT,
+            subdomains=SUBDOMAINS,
             rows=args.rows,
             name="truecost-aid-labels",
             estimate=args.estimate,
