@@ -8,6 +8,7 @@ import { COA_LABEL } from "@/lib/client/category";
 import { plural, usd, usdPerMonth, usdSigned } from "@/lib/client/format";
 import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, InfoIcon } from "./icons";
+import { NegotiatePanel } from "./NegotiatePanel";
 import { Badge, Button, Callout, Card, Skeleton, cn } from "./ui";
 
 const CompareChart = dynamic(() => import("./CompareChart"), {
@@ -356,6 +357,8 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
             </Card>
             <YearTable analyses={analyses} />
           </section>
+
+          {analyses.length > 1 && <NegotiatePanel analyses={analyses} comparison={comparison} />}
 
           <section className="mt-8 border-t border-line pt-8">
             <Assumptions />
