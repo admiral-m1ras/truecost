@@ -1,63 +1,368 @@
 /**
- * TrueCost engine. WRITTEN BY HAND by the team (hackathon rule: the project must
- * contain code created by the participants). AI may review, not generate.
- * Commit it under your own git name, in small commits.
+ * TrueCost engine: one extracted aid letter in, an honest analysis out.
  *
- * Rules: docs/rules.md (the single source). Spec: lib/engine/engine.spec.test.ts.
- * Remove `.skip` from a block once the function it covers is done, then run
- * `npx vitest run lib/engine`.
+ * Pure and deterministic: no I/O, no AI, no clock. Every number the UI, the appeal letter and the
+ * video show comes from here, so the model can only read a letter, never invent a figure.
+ * It runs in the browser, which is why each edit in Review recalculates at once.
  *
- * Suggested order: monthlyPayment + repaymentYears -> classifyItem -> analyzeOffer
- * (annual amounts, totals, COA, net price, understatement, four years, debt, flags)
- * -> compareOffers. Data you need: AID_TYPE_TABLE and SOURCES in ./aidTypes.ts,
- * PARENT_PLUS_ANNUAL_CAP in lib/contracts.ts.
+ * Rules: docs/rules.md (section numbers below). Spec: lib/engine/engine.spec.test.ts.
+ * Data: AID_TYPE_TABLE and SOURCES in ./aidTypes.ts. Written with AI assistance (see README).
  */
-import type {
-  AidItem,
-  Assumptions,
-  Category,
-  Comparison,
-  ExtractedOffer,
-  OfferAnalysis,
+import {
+  PARENT_PLUS_ANNUAL_CAP,
+  type AidItem,
+  type AidType,
+  type Assumptions,
+  type Category,
+  type ClassifiedItem,
+  type Comparison,
+  type ExtractedOffer,
+  type Flag,
+  type OfferAnalysis,
+  type Understatement,
 } from "@/lib/contracts";
+import { AID_TYPE_TABLE, SOURCES } from "@/lib/engine/aidTypes";
 
-export class NotImplementedError extends Error {
-  constructor(fn: string) {
-    super(`${fn} is not implemented yet (lib/engine is written by hand)`);
-  }
-}
+// ---------------------------------------------------------------------------------------------
+// Loans: payment and term (rules.md, section 8)
+// ---------------------------------------------------------------------------------------------
 
 /** Standard amortised monthly payment. aprPct = 6.52 means 6.52% a year. */
 export function monthlyPayment(principal: number, aprPct: number, years: number): number {
-  void principal;
-  void aprPct;
-  void years;
-  throw new NotImplementedError("monthlyPayment");
+  if (principal <= 0) return 0;
+  const monthlyRate = aprPct / 100 / 12;
+  const months = years * 12;
+  if (monthlyRate === 0) return principal / months;
+  return (principal * monthlyRate) / (1 - (1 + monthlyRate) ** -months);
 }
 
-/** Tiered Standard plan: the term for a balance (rules.md, section 8). */
+/** Tiered Standard plan: the first tier whose cap is above the balance; the last tier has no cap. */
 export function repaymentYears(balance: number, tiers: Assumptions["repaymentTiers"]): number {
-  void balance;
-  void tiers;
-  throw new NotImplementedError("repaymentYears");
+  const tier = tiers.find((t) => t.maxBalance === null || balance < t.maxBalance);
+  if (!tier) throw new Error("repaymentTiers must end with a tier whose maxBalance is null");
+  return tier.years;
 }
 
-/** rules.md, section 2. */
-export function classifyItem(item: AidItem): { category: Category; ruleId: string; needsReview: boolean } {
-  void item;
-  throw new NotImplementedError("classifyItem");
+// ---------------------------------------------------------------------------------------------
+// Classification of one aid line (rules.md, section 2)
+// ---------------------------------------------------------------------------------------------
+
+const typeInfo = (type: AidType) => AID_TYPE_TABLE.find((t) => t.type === type);
+const categoryOf = (type: AidType): Category => typeInfo(type)?.category ?? "unknown";
+const keywordsOf = (type: AidType): string[] => typeInfo(type)?.keywords ?? [];
+
+/**
+ * Decides what a line really is, from its label first and the model's guess last:
+ * 1. A label containing "loan" is a loan, whatever else it says ("Nursing Scholarship Loan").
+ * 2. Otherwise the longest keyword match in AID_TYPE_TABLE wins; disagreeing with the guess means
+ *    a human should look.
+ * 3. With no keyword, the guess decides and a human should look.
+ */
+export function classifyItem(item: AidItem): Pick<ClassifiedItem, "category" | "ruleId" | "needsReview"> {
+  const label = item.label.toLowerCase();
+
+  if (label.includes("loan")) {
+    const category: Category = keywordsOf("parent_plus").some((k) => label.includes(k))
+      ? "loan_parent"
+      : keywordsOf("private_loan").some((k) => label.includes(k))
+        ? "loan_private"
+        : "loan_student";
+    return { category, ruleId: "label-loan", needsReview: false };
+  }
+
+  let best: { type: AidType; length: number } | null = null;
+  for (const info of AID_TYPE_TABLE) {
+    for (const keyword of info.keywords) {
+      if (label.includes(keyword) && (!best || keyword.length > best.length)) {
+        best = { type: info.type, length: keyword.length };
+      }
+    }
+  }
+  if (best) {
+    const category = categoryOf(best.type);
+    return { category, ruleId: `kw:${best.type}`, needsReview: category !== categoryOf(item.typeGuess) };
+  }
+
+  return { category: categoryOf(item.typeGuess), ruleId: "guess", needsReview: true };
 }
 
-/** rules.md, sections 1 and 3-8. `id` is kept as is (file name or uuid). */
+// ---------------------------------------------------------------------------------------------
+// Cost of attendance (rules.md, section 3)
+// ---------------------------------------------------------------------------------------------
+
+/** The indirect cost lines a letter often leaves out, with how a flag names them. */
+const INDIRECT_LINES = {
+  housingFood: "housing and food",
+  books: "books",
+  transportation: "transportation",
+  personal: "personal costs",
+} as const;
+type IndirectLine = keyof typeof INDIRECT_LINES;
+
+interface CoaResult {
+  /** What the letter itself counts, per year. */
+  letter: number;
+  /** Typical amounts added for lines the letter leaves out, per year. */
+  imputed: number;
+  missing: IndirectLine[];
+}
+
+function costOfAttendance(offer: ExtractedOffer, assumptions: Assumptions): CoaResult {
+  const coa = offer.coa;
+  const perYear = coa.period === "term" ? offer.termsPerYear : 1;
+  const lines = [coa.tuitionFees, coa.housingFood, coa.books, coa.transportation, coa.personal, coa.other];
+  const letter = (coa.total ?? lines.reduce<number>((sum, v) => sum + (v ?? 0), 0)) * perYear;
+
+  // An "other" line may already hold the living costs, so impute only when it is absent.
+  const missing =
+    coa.other === null ? (Object.keys(INDIRECT_LINES) as IndirectLine[]).filter((line) => coa[line] === null) : [];
+  const imputed = missing.reduce((sum, line) => sum + assumptions.imputedIndirect[line], 0);
+  return { letter, imputed, missing };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Why the letter's number is low (rules.md, section 5)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * The letter's "you pay" figure is letter COA minus something. We find which sum of
+ * grants (G), work-study (E) and loans (L) explains it, to within $1, and split the gap.
+ */
+function explainUnderstatement(
+  stated: number,
+  letterCoa: number,
+  imputed: number,
+  netPrice: number,
+  sums: { G: number; E: number; L: number },
+): Understatement {
+  const { G, E, L } = sums;
+  const subtracted = letterCoa - stated;
+  const candidates = [
+    { value: G + E + L, loans: true, workStudy: true },
+    { value: G + L, loans: true, workStudy: false },
+    { value: G + E, loans: false, workStudy: true },
+    { value: G, loans: false, workStudy: false },
+  ];
+  const match = candidates.find((c) => Math.abs(c.value - subtracted) <= 1);
+  const loansSubtracted = match?.loans ? L : 0;
+  const workStudySubtracted = match?.workStudy ? E : 0;
+  const total = netPrice - stated;
+  return {
+    total,
+    indirectOmitted: imputed,
+    loansSubtracted,
+    workStudySubtracted,
+    unexplained: total - imputed - loansSubtracted - workStudySubtracted,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Flags (rules.md, section 6)
+// ---------------------------------------------------------------------------------------------
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+
+/** "a", "a and b", "a, b and c". */
+function listWords(words: string[]): string {
+  if (words.length <= 1) return words.join("");
+  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+}
+
+interface FlagInput {
+  items: ClassifiedItem[];
+  totals: Record<Category, number>;
+  coa: CoaResult;
+  understatement: Understatement | null;
+  statedTotalAid: number | null;
+}
+
+function buildFlags({ items, totals, coa, understatement, statedTotalAid }: FlagInput): Flag[] {
+  const G = totals.gift;
+  const E = totals.earned;
+  const L = totals.loan_student + totals.loan_parent + totals.loan_private;
+  const flags: Flag[] = [];
+  const add = (flag: Omit<Flag, "itemIndex"> & { itemIndex?: number }) =>
+    flags.push({ ...flag, itemIndex: flag.itemIndex ?? null });
+
+  // Loans count as "aid" if the letter subtracted them, or if its total aid already includes them.
+  const loansCountedAsAid =
+    (understatement?.loansSubtracted ?? 0) > 0 || (statedTotalAid !== null && statedTotalAid >= G + L - 1);
+  if (L > 0 && loansCountedAsAid) {
+    add({
+      code: "LOAN_IN_AWARD",
+      severity: "high",
+      title: `${usd(L)} of this "aid" is loans`,
+      detail: "The letter counts loans as aid. Loans must be repaid, with interest.",
+      amount: L,
+      source: SOURCES.gaoNetPrice,
+    });
+  }
+
+  if (totals.loan_parent > 0) {
+    add({
+      code: "PARENT_PLUS",
+      severity: "high",
+      title: `${usd(totals.loan_parent)} a year is a Parent PLUS loan`,
+      detail: "Your parents borrow this after a credit check and owe it themselves.",
+      amount: totals.loan_parent,
+      source: SOURCES.parentPlus,
+    });
+  }
+
+  if (totals.loan_parent > PARENT_PLUS_ANNUAL_CAP) {
+    add({
+      code: "PLUS_OVER_CAP",
+      severity: "info",
+      title: "Parent PLUS above the yearly cap",
+      detail: `New Parent PLUS loans are capped at ${usd(PARENT_PLUS_ANNUAL_CAP)} a year per student.`,
+      amount: totals.loan_parent,
+      source: SOURCES.parentPlus,
+    });
+  }
+
+  if (coa.missing.length > 0) {
+    add({
+      code: "MISSING_INDIRECT",
+      severity: "medium",
+      title: "Living costs are missing",
+      detail: `The letter leaves out ${listWords(coa.missing.map((line) => INDIRECT_LINES[line]))}. We added ${usd(coa.imputed)} of typical costs.`,
+      amount: coa.imputed,
+      source: SOURCES.costOfAttendance,
+    });
+  }
+
+  if (understatement && understatement.total >= 100) {
+    add({
+      code: "NET_UNDERSTATED",
+      severity: "high",
+      title: `The letter understates your cost by ${usd(understatement.total)}`,
+      detail: "Real net price is the full cost of attendance minus grants and scholarships only, as the GAO recommends.",
+      amount: understatement.total,
+      source: SOURCES.gaoNetPrice,
+    });
+  }
+
+  items.forEach((item, index) => {
+    if (item.category === "gift" && item.renewable === "no") {
+      add({
+        code: "ONE_TIME_GIFT",
+        severity: "medium",
+        title: `${item.label} is for the first year only`,
+        detail: `After year 1 you pay ${usd(item.annualAmount)} more each year.`,
+        amount: item.annualAmount,
+        itemIndex: index,
+        source: SOURCES.types,
+      });
+    }
+  });
+
+  items.forEach((item, index) => {
+    if (item.category === "gift" && item.condition) {
+      add({
+        code: "CONDITIONAL",
+        severity: "info",
+        title: `${item.label} has conditions`,
+        detail: `It renews only if: ${item.condition}.`,
+        amount: item.annualAmount,
+        itemIndex: index,
+        source: SOURCES.types,
+      });
+    }
+  });
+
+  if (E > 0) {
+    add({
+      code: "WORK_STUDY",
+      severity: (understatement?.workStudySubtracted ?? 0) > 0 ? "medium" : "info",
+      title: "Work-study is a paycheck, not a discount",
+      detail: `You earn ${usd(E)} by working, and the job is not guaranteed.`,
+      amount: E,
+      source: SOURCES.workStudy,
+    });
+  }
+
+  return flags;
+}
+
+// ---------------------------------------------------------------------------------------------
+// One offer (rules.md, sections 1, 3-8)
+// ---------------------------------------------------------------------------------------------
+
+/** `id` is kept as is (file name or uuid). */
 export function analyzeOffer(offer: ExtractedOffer, assumptions: Assumptions, id: string): OfferAnalysis {
-  void offer;
-  void assumptions;
-  void id;
-  throw new NotImplementedError("analyzeOffer");
+  // 1. Every amount per year: a per-term line is paid every term.
+  const items: ClassifiedItem[] = offer.aidItems.map((item) => ({
+    ...item,
+    ...classifyItem(item),
+    annualAmount: item.period === "term" ? item.amount * offer.termsPerYear : item.amount,
+  }));
+
+  const totals: Record<Category, number> = { gift: 0, earned: 0, loan_student: 0, loan_parent: 0, loan_private: 0, unknown: 0 };
+  for (const item of items) totals[item.category] += item.annualAmount;
+  const G = totals.gift;
+  const E = totals.earned;
+  const L = totals.loan_student + totals.loan_parent + totals.loan_private;
+
+  // 3-4. Full cost of attendance, and net price the GAO way: COA minus gifts only.
+  const coa = costOfAttendance(offer, assumptions);
+  const coaTotal = coa.letter + coa.imputed;
+  const netPriceGao = coaTotal - G;
+
+  // 5. How far the letter's own "you pay" is from it, and why.
+  const stated = offer.stated.netCost;
+  const understatement =
+    stated === null ? null : explainUnderstatement(stated, coa.letter, coa.imputed, netPriceGao, { G, E, L });
+
+  // 7. Four years: costs grow, gifts stay flat, a first-year-only gift counts once.
+  const growth = assumptions.tuitionGrowthPct / 100;
+  const netPriceByYear = Array.from({ length: assumptions.years }, (_, year) => {
+    const gifts = items
+      .filter((item) => item.category === "gift" && (year === 0 || item.renewable !== "no"))
+      .reduce((sum, item) => sum + item.annualAmount, 0);
+    return coaTotal * (1 + growth) ** year - gifts;
+  });
+
+  // 8. Debt is the principal borrowed over all years; the term follows the balance.
+  const studentDebt = (totals.loan_student + totals.loan_private) * assumptions.years;
+  const parentDebt = totals.loan_parent * assumptions.years;
+  const studentYears = repaymentYears(studentDebt, assumptions.repaymentTiers);
+  const parentYears = repaymentYears(parentDebt, assumptions.repaymentTiers);
+
+  return {
+    id,
+    school: offer.school,
+    items,
+    totals,
+    coa: { total: coaTotal, imputed: coa.missing.length > 0, missing: [...coa.missing] },
+    netPriceGao,
+    statedNetCost: stated,
+    understatement,
+    fourYear: {
+      netPriceByYear,
+      totalNetPrice: netPriceByYear.reduce((sum, v) => sum + v, 0),
+      studentDebt,
+      parentDebt,
+    },
+    monthly: {
+      student: monthlyPayment(studentDebt, assumptions.studentLoanAprPct, studentYears),
+      parent: monthlyPayment(parentDebt, assumptions.parentPlusAprPct, parentYears),
+      studentYears,
+      parentYears,
+    },
+    flags: buildFlags({ items, totals, coa, understatement, statedTotalAid: offer.stated.totalAid }),
+  };
 }
 
-/** rules.md, section 9. */
+// ---------------------------------------------------------------------------------------------
+// Several offers (rules.md, section 9)
+// ---------------------------------------------------------------------------------------------
+
+/** The cheapest offer over four years, and how much more each one costs than it. */
 export function compareOffers(analyses: OfferAnalysis[]): Comparison {
-  void analyses;
-  throw new NotImplementedError("compareOffers");
+  if (analyses.length === 0) throw new Error("compareOffers needs at least one analysis");
+  const cheapest = analyses.reduce((min, a) => (a.fourYear.totalNetPrice < min.fourYear.totalNetPrice ? a : min));
+  return {
+    cheapestId: cheapest.id,
+    deltas: Object.fromEntries(analyses.map((a) => [a.id, a.fourYear.totalNetPrice - cheapest.fourYear.totalNetPrice])),
+  };
 }

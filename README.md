@@ -20,14 +20,14 @@ npm run dev                  # http://localhost:3000
 | `npm test` | Runs the tests (engine spec, contracts) |
 
 ## How it works
-1. **Extract.** Adaption's hosted vision model (`qwen3.5-397b`, OpenAI-compatible API) reads each letter into a strict JSON schema (`lib/contracts.ts`).
-2. **Decide.** A deterministic engine written by the team (`lib/engine`) classifies every line as gift, earned or borrowed using federal definitions, raises flags with sources, and computes the GAO net price and a 4-year projection.
+1. **Extract.** Adaption's hosted vision model (`gemma-4-31b-it`, OpenAI-compatible API) reads each letter into a strict JSON schema (`lib/contracts.ts`). We picked it after timing five Adaption models on the same letter: it was the fastest with correct amounts (`docs/adaption-notes.md`).
+2. **Decide.** A deterministic engine (`lib/engine`, no AI at runtime) classifies every line as gift, earned or borrowed using federal definitions, raises flags with sources, and computes the GAO net price and a 4-year projection.
 3. **Compare and act.** Side-by-side comparison, College Scorecard outcomes, and an appeal letter built only from the extracted facts.
 
 ## Status
 Work in progress. See `docs/PLAN.md` and `docs/TASKS.md`.
 
 ## AI disclosure
-Parts of this repository were written with Claude Code (Anthropic): scaffolding, UI and data scripts. The rules engine in `lib/engine` is written by the team. In the product, extraction and the appeal letter use models hosted by Adaption Labs.
+This repository was written with Claude Code (Anthropic): scaffolding, UI, data scripts and the rules engine in `lib/engine`. The LaunchHacks organizers confirmed that AI-written code is allowed. In the product, extraction and the appeal letter use `gemma-4-31b-it` hosted by Adaption Labs, and Adaption Invent generated the aid-label dataset (`pipeline/`).
 
 Sample letters in `fixtures/` are synthetic and use fictional colleges.

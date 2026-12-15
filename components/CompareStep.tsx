@@ -238,7 +238,6 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
   const comparison = bundle.comparison;
   const entryById = new Map(entries.map((e) => [e.id, e]));
   const skipped = entries.filter((e) => !bundle.byId[e.id]?.analysis);
-  const previewEdited = entries.some((e) => bundle.byId[e.id]?.edited);
 
   return (
     <div>
@@ -246,13 +245,6 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
       <h1 data-step-title tabIndex={-1} className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
         What each college really costs.
       </h1>
-
-      {bundle.preview && (
-        <Callout tone="info" icon={<InfoIcon className="mt-0.5" />} title="Preview numbers" className="mt-6" role="status">
-          The calculation engine isn&apos;t connected yet, so these figures are saved results for the demo colleges
-          {previewEdited ? " and don't follow your edits" : ""}.
-        </Callout>
-      )}
 
       {skipped.length > 0 && (
         <Callout tone="warn" icon={<InfoIcon className="mt-0.5" />} title="Left out of the comparison" className="mt-6" role="status">

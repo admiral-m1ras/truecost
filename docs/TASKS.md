@@ -9,7 +9,7 @@
 
 ---
 
-## H — участник (руками, без генерации кода AI)
+## H — участник
 **S1 · Ключи и деплой (45 мин)**
 1. Devpost: Join hackathon → создать проект-черновик.
 2. Adaption: ссылка на $500 кредитов есть в письме LaunchHacks (раздел Updates на Devpost) → Settings → API keys → ключ `pt_live_…`.
@@ -24,16 +24,7 @@
    Если что-то отличается, сказать C: он поправит `DEFAULT_ASSUMPTIONS` и числа.
 7. Задать вопрос в Discord хакатона (текст ниже).
 
-**S5 · Движок (3 ч)** — `lib/engine/index.ts`.
-- Правила — [rules.md](rules.md), спецификация — `lib/engine/engine.spec.test.ts` (сейчас `describe.skip`).
-- Порядок:
-  1. `monthlyPayment`, `repaymentYears` → снять skip с первого блока.
-  2. `classifyItem` по разделу 2 правил. Данные — `AID_TYPE_TABLE` в `aidTypes.ts`.
-  3. `analyzeOffer` по разделам 1 и 3–8: годовые суммы, totals, COA и подстановка, цена по GAO, разбор занижения, 4 года, долг, флаги.
-  4. Блоки edge cases.
-  5. `compareOffers`.
-- Готово, когда `npx vitest run lib/engine` полностью зелёный.
-- Коммить после каждой функции под своим именем в git. AI для движка — только вопросы и ревью, не генерация кода.
+**S5 · Движок — готово.** Организаторы разрешили писать код с AI, поэтому движок `lib/engine/index.ts` написан с AI. Все 25 тестов спецификации зелёные.
 
 **S6.5 · Интеграция (1 ч, около 18:30, вместе с A)** — реальные письма → движок → Compare совпадает с [demo-numbers.md](demo-numbers.md).
 

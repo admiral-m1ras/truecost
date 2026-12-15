@@ -50,7 +50,7 @@
 | «Any CS/STEM-related project» | Веб-приложение с AI и данными | ✅ |
 | «Create a video … alongside a working code repository» | Видео 2–3 мин на YouTube плюс публичный GitHub | План: 01:30–03:30 |
 | «include version history» | Частые осмысленные коммиты с первого часа, без squash | С начала работы |
-| «must contain code created by you as well» | Движок правил, амортизацию и флаги пишет участник **руками**; AI — UI-каркас и скрипты | Распределить заранее |
+| «must contain code created by you as well» | Организаторы подтвердили участнику (15.12), что код можно писать с AI полностью. Движок написан с AI, авторство указано в AI disclosure | Закрыто |
 | «If you use … LLMs/AI, you must cite that source» | Раздел «AI disclosure» в Devpost и README: Claude Code, модели Adaption | При сабмите |
 | «created during the hackathon timeline» | Репозиторий создан 15.12, весь код новый | ✅ |
 | Max team 4 | — | — |
@@ -101,7 +101,7 @@
 ```mermaid
 flowchart LR
   U[Школьник: PDF / фото / скриншот] --> FE[Next.js + TS на Vercel]
-  FE -->|/api/extract| X[Adaption chat completions\nqwen3.5-397b vision\n+ JSON-схема]
+  FE -->|/api/extract| X[Adaption chat completions\ngemma-4-31b-it vision\n+ JSON-схема]
   X --> Z[zod-валидация\n+ экран проверки]
   Z --> R[Движок правил TS\nкатегории, флаги, GAO net price]
   R --> P[4-летняя проекция\n+ амортизация]
@@ -114,13 +114,13 @@ flowchart LR
   end
 ```
 - **Фронт и API.** Next.js App Router, Tailwind, shadcn/ui, Recharts. Route handlers ходят в Adaption REST.
-- **Движок правил** — чистые TS-функции с unit-тестами (vitest). Это «код, написанный руками».
+- **Движок правил** — чистые TS-функции с unit-тестами (vitest), без AI во время работы.
 - **Конвейер данных** — отдельная папка `pipeline/` на Python, в прод не деплоится; результаты кладём в `eval/results.json` и README.
 - **Приватность.** Файлы не сохраняются; в README — что именно уходит в модель.
 - **Проверяется в S1b (до 11:45):** работает ли chat completions из Node, соблюдается ли json_schema, принимаются ли изображения и PDF. Если REST из Node нет — тонкий FastAPI-прокси с Python SDK.
 
 ## AI-часть
-- **Модель извлечения:** `qwen3.5-397b` через Adaption (OpenAI-совместимый chat completions, текст и изображения). Фолбэк — `gemma-4-31b-it` (дешевле, тоже vision).
+- **Модель извлечения:** `gemma-4-31b-it` через Adaption (OpenAI-совместимый chat completions, текст и изображения), выбрана по замеру S1b: 6–10 с на письмо против 70 с у qwen. Фолбэк — `qwen3.5-397b` с `ADAPTION_REASONING_EFFORT=none`.
 - **Промпт:** роль «экстрактор, не советчик». Строгая JSON-схема из `lib/contracts.ts`: школа, учебный год, `termsPerYear`, COA по статьям, `aidItems[]` (label, amount, period year/term, typeGuess, renewable, condition, evidence), заявленные в письме суммы. Запрет на догадки: если поля нет — `null`.
 - **Гардрейлы:** классификация категории финально делается движком по словарю (Pell, FSEOG, Direct Subsidized/Unsubsidized, Parent PLUS, Federal Work-Study, institutional grant…), а не моделью. Неизвестный тип помечаем «нужна проверка» и не угадываем. `evidence` проверяется по тексту письма (txt или текстовый слой PDF); не найдена — строка помечена на экране проверки. Для фото текста нет, проверяет человек.
 - **Апелляция:** сервер считает все допустимые числа (`buildFacts`), модель пишет текст только с `{{плейсхолдерами}}`; если в тексте модели есть цифры — отдаём шаблон.
@@ -153,7 +153,7 @@ flowchart LR
 Актуальный план по часам, шаги и контрольные точки — в [PLAN.md](PLAN.md), разделы 4–5 (пересчитан после критики плана).
 
 ## Роли
-- **1 человек:** порядок как в таймлайне. Claude Code — UI и скрипты конвейера; движок правил — руками.
+- **1 человек:** порядок как в таймлайне. Claude Code — UI, скрипты конвейера и движок правил.
 - **2 человека:** A — фронт и UX, деплой, видео; B — `/api/extract`, движок, Scorecard, конвейер Adaption и eval.
 - **3–4 человека:** + C — данные и eval (seed, Invent, рендер, метрики); + D — продукт: тексты, демо-письма, видео, Devpost, питч цифр.
 - Зоны файлов: `app/` (A), `lib/engine/` + `app/api/` (B), `pipeline/` + `eval/` (C), `docs/` + `README.md` + медиа (D).
@@ -161,7 +161,7 @@ flowchart LR
 ## Сабмит на Devpost — чек-лист
 - Название, тэглайн: «See what college really costs — before you sign».
 - Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next — первым абзацем цифры GAO.
-- Built with: nextjs, typescript, tailwind, shadcn, recharts, python, adaption (invent, adaptive-data, responses-api), qwen, college-scorecard-api, playwright, vitest, zod, vercel.
+- Built with: nextjs, typescript, tailwind, shadcn, recharts, python, adaption (invent, adaptive-data, responses-api), gemma, college-scorecard-api, playwright, vitest, zod, vercel.
 - **AI disclosure:** какие части сгенерированы Claude Code, какие написаны вручную; какие модели используются в продукте.
 - Ссылки: GitHub (с историей коммитов), живой деплой, YouTube.
 - Галочки призов: **Best Use of Adaption**; Best Solo — если один; Best Beginner — если вся команда новички.

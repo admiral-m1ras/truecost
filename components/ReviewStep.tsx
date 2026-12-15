@@ -3,9 +3,9 @@
 import { validateEntry } from "@/lib/client/entries";
 import type { AnalysisBundle } from "@/lib/client/analyze";
 import type { OfferEntry } from "@/lib/client/types";
-import { ArrowLeftIcon, ArrowRightIcon, InfoIcon } from "./icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 import { OfferEditor } from "./OfferEditor";
-import { Button, Callout } from "./ui";
+import { Button } from "./ui";
 
 interface Props {
   entries: OfferEntry[];
@@ -19,7 +19,6 @@ interface Props {
 export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onContinue }: Props) {
   const issues = entries.map((e) => ({ entry: e, issues: validateEntry(e) }));
   const blocking = issues.filter((i) => !i.issues.ok);
-  const editedPreview = entries.some((e) => bundle.byId[e.id]?.edited);
 
   return (
     <div>
@@ -31,13 +30,6 @@ export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onCont
         Everything after this is calculated from the lines below, so a wrong amount here changes every result. Compare
         each one with your letter. Fix, add or remove lines.
       </p>
-
-      {editedPreview && (
-        <Callout tone="info" icon={<InfoIcon className="mt-0.5" />} title="Preview numbers" className="mt-6" role="status">
-          The calculation engine isn&apos;t connected yet, so results for the demo colleges come from saved examples. Your
-          edits won&apos;t change them until it is.
-        </Callout>
-      )}
 
       <div className="mt-8 space-y-6">
         {entries.map((entry, i) => (

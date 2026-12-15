@@ -1,7 +1,7 @@
 /**
  * Reference table of aid types: which category each belongs to, the words that
  * usually name it in a letter, and the official source to cite in a flag.
- * Data only. The matching logic lives in classify.ts (written by hand).
+ * Data only. The matching logic is classifyItem() in ./index.ts.
  */
 import type { AidType, Category, Source } from "@/lib/contracts";
 

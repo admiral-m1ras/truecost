@@ -2,12 +2,22 @@ import { describe, expect, it } from "vitest";
 import { normalizeMoney, unverifiedItems } from "@/lib/ai/extract";
 import { AdaptionJsonError, closeTruncatedJson, parseJsonContent } from "@/lib/ai/adaption";
 import { buildFacts, fillFacts, hasRawNumbers, templateLetter } from "@/lib/ai/negotiate";
-import { DEMO_ANALYSES } from "@/lib/engine/demoAnalysis";
+import { DEFAULT_ASSUMPTIONS, type ExtractedOffer } from "@/lib/contracts";
+import { analyzeOffer } from "@/lib/engine";
+import whitmoreOffer from "@/fixtures/offers/whitmore.json";
+import lakeviewOffer from "@/fixtures/offers/lakeview.json";
+import lakesideOffer from "@/fixtures/offers/lakeside.json";
 import { ExtractedOfferSchema } from "@/lib/contracts";
 import whitmore from "@/fixtures/offers/whitmore.json";
 import { readFileSync } from "node:fs";
 
-const [W, V, S] = ["whitmore", "lakeview", "lakeside"].map((id) => DEMO_ANALYSES.find((a) => a.id === id)!);
+const [W, V, S] = (
+  [
+    ["whitmore", whitmoreOffer],
+    ["lakeview", lakeviewOffer],
+    ["lakeside", lakesideOffer],
+  ] as const
+).map(([id, offer]) => analyzeOffer(offer as ExtractedOffer, DEFAULT_ASSUMPTIONS, id));
 
 describe("normalizeMoney", () => {
   it("turns '$21,000' strings into numbers so zod accepts them", () => {

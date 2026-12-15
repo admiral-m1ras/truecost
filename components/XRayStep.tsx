@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { AnalysisBundle } from "@/lib/client/analyze";
 import type { OfferEntry } from "@/lib/client/types";
-import { ArrowLeftIcon, ArrowRightIcon, InfoIcon } from "./icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 import { Button, Callout, Segmented } from "./ui";
 import { XRayCard } from "./XRayCard";
 
@@ -38,13 +38,6 @@ export function XRayStep({ entries, bundle, onBack, onContinue }: Props) {
           onChange={setPicked}
           options={entries.map((e) => ({ value: e.id, label: e.school || e.fileName }))}
         />
-      )}
-
-      {result?.source === "preview" && (
-        <Callout tone="info" icon={<InfoIcon className="mt-0.5" />} title="Preview numbers" className="mt-6" role="status">
-          The calculation engine isn&apos;t connected yet. These figures are the saved result for this demo college
-          {result.edited ? ", and they don't follow the edits you made in Review" : ""}.
-        </Callout>
       )}
 
       <div className="mt-6">

@@ -1,12 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DEMO_ANALYSES } from "@/lib/engine/demoAnalysis";
+import { DEFAULT_ASSUMPTIONS, type ExtractedOffer } from "@/lib/contracts";
+import { analyzeOffer } from "@/lib/engine";
+import whitmoreOffer from "@/fixtures/offers/whitmore.json";
+import lakeviewOffer from "@/fixtures/offers/lakeview.json";
+import lakesideOffer from "@/fixtures/offers/lakeside.json";
 import { buildFacts, negotiate, templateLetter } from "@/lib/ai/negotiate";
 import { chatText } from "@/lib/ai/adaption";
 
 vi.mock("@/lib/ai/adaption", () => ({ isMock: () => false, chatText: vi.fn() }));
 const model = vi.mocked(chatText);
 
-const [W, V, S] = ["whitmore", "lakeview", "lakeside"].map((id) => DEMO_ANALYSES.find((a) => a.id === id)!);
+const [W, V, S] = (
+  [
+    ["whitmore", whitmoreOffer],
+    ["lakeview", lakeviewOffer],
+    ["lakeside", lakesideOffer],
+  ] as const
+).map(([id, offer]) => analyzeOffer(offer as ExtractedOffer, DEFAULT_ASSUMPTIONS, id));
 const req = { target: W, competitors: [V, S], student: {} };
 
 const GOOD = `Dear {{target_school}} Financial Aid Office,

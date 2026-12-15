@@ -23,7 +23,7 @@ flowchart LR
     RV --> ENG --> XR
   end
   UP -->|POST /api/extract, 1 файл на запрос| EX[lib/ai/extract.ts]
-  EX -->|fetch /api/v1/chat/completions| AD[(Adaption: qwen3.5-397b vision, json_schema)]
+  EX -->|fetch /api/v1/chat/completions| AD[(Adaption: gemma-4-31b-it vision, json_schema)]
   EX -. MOCK_AI или нет ключа .-> FX[fixtures/offers/*.json]
   RV -->|GET /api/scorecard?q=| SC[lib/scorecard] --> CS[(College Scorecard)]
   SC -. нет ключа или данных .-> SCC[fixtures/scorecard/*.json по UNITID]
@@ -76,7 +76,7 @@ flowchart LR
 ## 3. Потоки и зоны файлов
 | Поток | Кто | Зона (пишет только здесь) |
 |---|---|---|
-| H — движок | **Участник руками** (правило хакатона) | `lib/engine/**`, кроме `demoAnalysis.ts` |
+| H — движок | Готов, написан с AI (организаторы разрешили) | `lib/engine/**` |
 | A — UI | Сессия Claude, Sonnet | `app/page.tsx`, `app/(views)/**`, `components/**`, `lib/client/**`, `app/globals.css` |
 | B — AI и данные | Сессия Claude: Opus для промптов, Sonnet для скриптов | `lib/ai/**`, `lib/scorecard/**`, `app/api/**`, `fixtures/**`, `scripts/**`, `pipeline/**`, `eval/**` |
 | C — координация | Эта сессия, Opus | `docs/**`, `README.md`, ревью; общие `lib/contracts.ts` и `package.json` |
@@ -145,7 +145,7 @@ S9 идёт после КТ-2 (20:30–23:30), S12 — в 23:30–01:00.
 
 | Где | Основной путь | Фолбэк 1 | Фолбэк 2 |
 |---|---|---|---|
-| Извлечение | qwen3.5-397b + json_schema | gemma-4-31b-it | Ручной ввод строк в Review |
+| Извлечение | gemma-4-31b-it + json_schema (выбрана на S1b) | qwen3.5-397b с reasoning_effort=none | Ручной ввод строк в Review |
 | PDF | pdfjs: JPEG-страницы + текст | Только текстовый слой | Часть `file`, если S1b подтвердил |
 | JSON невалидный | 1 ретрай с ошибкой zod | Частичный результат + `needsReview` | — |
 | Апелляция | Модель с плейсхолдерами | Шаблон (`templateLetter`) | — |
@@ -182,3 +182,9 @@ S9 идёт после КТ-2 (20:30–23:30), S12 — в 23:30–01:00.
 10. Worktree и порты на каждый поток. Участник коммитит движок под своим именем.
 11. Добавлены шаг интеграции S6.5 и черновой сабмит с грубым видео на КТ-2.
 12. Апелляция: числа считает сервер, модель пишет только текст с плейсхолдерами.
+
+## 8. Что изменилось вечером 15.12
+- **Движок.** Организаторы подтвердили участнику, что код можно писать с AI полностью. Движок `lib/engine/index.ts` написан с AI, все 25 тестов спецификации зелёные. Заглушки с сохранёнными числами (`demoAnalysis.ts`, `demoFallback.ts`, `fixtures/demo-analyses.json`) и плашка «Preview numbers» удалены, правки в Review сразу меняют расчёт.
+- **Модель.** На S1b выбрана `gemma-4-31b-it`: 6–10 с на письмо, суммы верные. `qwen3.5-397b` с рассуждениями тратит весь лимит ответа и отдаёт пустой ответ. PDF целиком (`file`) не принимает ни одна модель, поэтому отправляем текстовый слой.
+- **Извлечение вживую:** 9 из 9 файлов совпали с эталоном, в среднем 20,6 с.
+- **Invent** запущен: 1000 строк, 100 из 1500 кредитов.

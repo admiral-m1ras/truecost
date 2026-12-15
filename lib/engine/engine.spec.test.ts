@@ -1,6 +1,5 @@
 /**
- * Spec for the hand-written engine. Each block is skipped until its function exists:
- * change `describe.skip` to `describe` when you start on it.
+ * Spec for the engine (lib/engine/index.ts). The numbers are the ones in the demo and the video.
  * Rules: docs/rules.md. Expected numbers: docs/demo-numbers.md (computed by script, not by eye).
  */
 import { describe, expect, it } from "vitest";
@@ -15,7 +14,7 @@ const V = lakeview as ExtractedOffer;
 const S = lakeside as ExtractedOffer;
 const codes = (o: ExtractedOffer) => analyzeOffer(o, A, "x").flags.map((f) => f.code);
 
-describe.skip("monthlyPayment and repaymentYears", () => {
+describe("monthlyPayment and repaymentYears", () => {
   it("matches the standard amortisation formula", () => {
     expect(monthlyPayment(10000, 6, 10)).toBeCloseTo(111.02, 2);
   });
@@ -31,7 +30,7 @@ describe.skip("monthlyPayment and repaymentYears", () => {
   });
 });
 
-describe.skip("classifyItem", () => {
+describe("classifyItem", () => {
   const item = (label: string, typeGuess: AidItem["typeGuess"]): AidItem => ({
     label,
     typeGuess,
@@ -68,7 +67,7 @@ describe.skip("classifyItem", () => {
   });
 });
 
-describe.skip("analyzeOffer: Whitmore (cheapest on paper, most expensive in fact)", () => {
+describe("analyzeOffer: Whitmore (cheapest on paper, most expensive in fact)", () => {
   const a = () => analyzeOffer(W, A, "whitmore");
   it("keeps the id and splits the award", () => {
     expect(a().id).toBe("whitmore");
@@ -112,7 +111,7 @@ describe.skip("analyzeOffer: Whitmore (cheapest on paper, most expensive in fact
   });
 });
 
-describe.skip("analyzeOffer: Lakeview (honest letter)", () => {
+describe("analyzeOffer: Lakeview (honest letter)", () => {
   it("agrees with the letter and raises no flags", () => {
     const a = analyzeOffer(V, A, "lakeview");
     expect(a.coa).toEqual({ total: 28900, imputed: false, missing: [] });
@@ -124,7 +123,7 @@ describe.skip("analyzeOffer: Lakeview (honest letter)", () => {
   });
 });
 
-describe.skip("analyzeOffer: Lakeside (front-loaded grant)", () => {
+describe("analyzeOffer: Lakeside (front-loaded grant)", () => {
   it("drops the one-time grant after year 1", () => {
     const a = analyzeOffer(S, A, "lakeside");
     expect(a.coa).toEqual({ total: 65600, imputed: false, missing: [] });
@@ -145,7 +144,7 @@ describe.skip("analyzeOffer: Lakeside (front-loaded grant)", () => {
   });
 });
 
-describe.skip("analyzeOffer: edge cases", () => {
+describe("analyzeOffer: edge cases", () => {
   it("converts per-term amounts to a year", () => {
     const termly: ExtractedOffer = {
       ...V,
@@ -166,7 +165,7 @@ describe.skip("analyzeOffer: edge cases", () => {
   });
 });
 
-describe.skip("compareOffers", () => {
+describe("compareOffers", () => {
   it("finds the cheapest four-year option by id", () => {
     const r = compareOffers([analyzeOffer(W, A, "w"), analyzeOffer(V, A, "v"), analyzeOffer(S, A, "s")]);
     expect(r.cheapestId).toBe("v");
