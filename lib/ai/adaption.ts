@@ -7,7 +7,26 @@
 import "server-only";
 
 const BASE_URL = process.env.ADAPTION_BASE_URL ?? "https://api.prod.adaptionlabs.ai";
-export const DEFAULT_MODEL = process.env.ADAPTION_MODEL ?? "qwen3.5-397b";
+/** S1b gate (docs/adaption-notes.md): gemma-4-31b-it answers in 6-10 s; qwen3.5-397b thinks for ~70 s. */
+export const DEFAULT_MODEL = process.env.ADAPTION_MODEL ?? "gemma-4-31b-it";
+/** Optional reasoning_effort (none…max). "none" makes qwen models answer without a long think. */
+const REASONING_EFFORT = process.env.ADAPTION_REASONING_EFFORT || undefined;
+
+interface Completion {
+  model?: string;
+  choices?: { message?: { content?: string | null }; finish_reason?: string }[];
+}
+
+/** The answer text, or a clear error when a reasoning model spent the whole budget thinking. */
+function contentOf(json: Completion): string {
+  const choice = json.choices?.[0];
+  const content = choice?.message?.content;
+  if (content) return content;
+  throw new AdaptionError(
+    502,
+    `empty completion (finish_reason ${choice?.finish_reason ?? "none"}); a thinking model may have used max_tokens on reasoning: set ADAPTION_MODEL=gemma-4-31b-it or ADAPTION_REASONING_EFFORT=none`,
+  );
+}
 
 /** Mock mode: no key, or MOCK_AI=1. The demo and the tests must work without keys. */
 export function isMock(): boolean {
@@ -48,23 +67,43 @@ export class AdaptionJsonError extends Error {
   }
 }
 
-/** JSON from a completion that may wrap it in ```json fences or a <think> block. */
+/**
+ * Closes a JSON object cut off at max_tokens. Under strict json_schema gemma sometimes pads with
+ * whitespace instead of writing the last key, so everything before the padding is good.
+ */
+export function closeTruncatedJson(s: string): string | null {
+  const closers: string[] = [];
+  let inString = false;
+  let escaped = false;
+  for (const ch of s) {
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{") closers.push("}");
+    else if (ch === "[") closers.push("]");
+    else if (ch === "}" || ch === "]") closers.pop();
+  }
+  if (inString || !closers.length) return null;
+  return s.trimEnd().replace(/,$/, "") + closers.reverse().join("");
+}
+
+/** JSON from a completion that may wrap it in ```json fences or a <think> block, or be cut off. */
 export function parseJsonContent(content: string): unknown {
   const s = stripThinking(content).replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "");
-  try {
-    return JSON.parse(s);
-  } catch {
-    const start = s.indexOf("{");
-    const end = s.lastIndexOf("}");
-    if (start >= 0 && end > start) {
-      try {
-        return JSON.parse(s.slice(start, end + 1));
-      } catch {
-        /* fall through */
-      }
+  const start = s.indexOf("{");
+  const end = s.lastIndexOf("}");
+  const candidates = [s, start >= 0 && end > start ? s.slice(start, end + 1) : null, start >= 0 ? closeTruncatedJson(s.slice(start)) : null];
+  for (const c of candidates) {
+    if (!c) continue;
+    try {
+      return JSON.parse(c);
+    } catch {
+      /* next candidate */
     }
-    throw new AdaptionJsonError(content);
   }
+  throw new AdaptionJsonError(content);
 }
 
 /** One chat completion that must return JSON matching `schema`. Returns the parsed JSON (unvalidated). */
@@ -80,19 +119,16 @@ export async function chatJson(opts: ChatJsonOptions): Promise<{ data: unknown; 
       model,
       temperature: 0,
       max_tokens: opts.maxTokens ?? 4000,
+      ...(REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {}),
       messages: [{ role: "system", content: opts.system }, { role: "user", content: opts.parts }, ...(opts.followUp ?? [])],
-      response_format: {
-        type: "json_schema",
-        json_schema: { name: opts.schemaName, strict: true, schema: opts.schema },
-      },
+      // Strict schema: with json_object gemma-4-31b-it failed 6 of 6 pdf/png letters (S1b).
+      response_format: { type: "json_schema", json_schema: { name: opts.schemaName, strict: true, schema: opts.schema } },
     }),
     signal: opts.signal,
   });
   if (!res.ok) throw new AdaptionError(res.status, await res.text());
-  const json = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
-  const content = json.choices?.[0]?.message?.content;
-  if (!content) throw new AdaptionError(502, "empty completion");
-  return { data: parseJsonContent(content), model: json.model ?? model };
+  const json = (await res.json()) as Completion;
+  return { data: parseJsonContent(contentOf(json)), model: json.model ?? model };
 }
 
 /** Reasoning models may inline their thinking; it is never part of the answer. */
@@ -111,6 +147,7 @@ export async function chatText(
       model: opts.model ?? DEFAULT_MODEL,
       temperature: opts.temperature ?? 0.3,
       max_tokens: opts.maxTokens ?? 1500,
+      ...(REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {}),
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
@@ -119,6 +156,5 @@ export async function chatText(
     signal: opts.signal,
   });
   if (!res.ok) throw new AdaptionError(res.status, await res.text());
-  const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  return stripThinking(json.choices?.[0]?.message?.content ?? "");
+  return stripThinking(contentOf((await res.json()) as Completion));
 }
