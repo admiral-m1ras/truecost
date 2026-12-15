@@ -9,6 +9,7 @@ import { plural, usd, usdPerMonth, usdSigned } from "@/lib/client/format";
 import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, InfoIcon } from "./icons";
 import { NegotiatePanel } from "./NegotiatePanel";
+import { ScorecardBlock } from "./ScorecardBlock";
 import { Badge, Button, Callout, Card, Skeleton, cn } from "./ui";
 
 const CompareChart = dynamic(() => import("./CompareChart"), {
@@ -357,6 +358,8 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
             </Card>
             <YearTable analyses={analyses} />
           </section>
+
+          <ScorecardBlock entries={entries} analyses={analyses} onReview={onReview} />
 
           {analyses.length > 1 && <NegotiatePanel analyses={analyses} comparison={comparison} />}
 

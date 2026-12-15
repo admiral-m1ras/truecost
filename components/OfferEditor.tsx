@@ -6,6 +6,7 @@ import { AID_TYPE_LABEL, CATEGORY_META, COA_LABEL, type CoaKey } from "@/lib/cli
 import { blankItem, validateEntry } from "@/lib/client/entries";
 import { usd } from "@/lib/client/format";
 import type { OfferEntry, ReviewItem } from "@/lib/client/types";
+import { fictionalNameOf } from "@/lib/client/scorecard";
 import { useColleges } from "@/lib/client/useColleges";
 import { Field, MoneyInput, SelectInput, TextInput } from "./fields";
 import { AlertIcon, InfoIcon, PlusIcon, TrashIcon } from "./icons";
@@ -220,7 +221,8 @@ export function OfferEditor({ entry, index, analysis, onChange, onRemove }: Prop
                   const name = e.target.value;
                   setTyping(true);
                   const hit = suggestions.find((s) => s.name.toLowerCase() === name.trim().toLowerCase());
-                  setEntry({ school: name, unitid: hit?.unitid ?? null });
+                  // A demo stand-in keeps the fictional name the letter shows. Only its Scorecard id is taken over.
+                  setEntry({ school: (hit && fictionalNameOf(hit.name)) || name, unitid: hit?.unitid ?? null });
                 }}
               />
               <datalist id={listId}>
