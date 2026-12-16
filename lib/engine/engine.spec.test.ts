@@ -165,6 +165,33 @@ describe("analyzeOffer: edge cases", () => {
   });
 });
 
+describe("analyzeOffer: Parent PLUS limits ($20,000 a year, $65,000 in total)", () => {
+  const withPlus = (perYear: number): ExtractedOffer => ({
+    ...W,
+    aidItems: W.aidItems.map((i) => (i.typeGuess === "parent_plus" ? { ...i, amount: perYear } : i)),
+  });
+  const plusFlag = (o: ExtractedOffer) => analyzeOffer(o, A, "x").flags.find((f) => f.code === "PLUS_OVER_CAP");
+
+  it("caps the parents' debt at what they can borrow and counts the rest as a gap", () => {
+    const a = analyzeOffer(withPlus(25000), A, "x");
+    expect(a.fourYear.parentDebt).toBe(65000);
+    expect(a.monthly.parentYears).toBe(20);
+    const f = plusFlag(withPlus(25000));
+    expect(f?.amount).toBe(35000);
+    expect(f?.severity).toBe("medium");
+    expect(f?.title).toBe("Parent PLUS above the yearly cap");
+  });
+  it("catches the total cap even when every year is under $20,000", () => {
+    expect(analyzeOffer(withPlus(18000), A, "x").fourYear.parentDebt).toBe(65000);
+    expect(plusFlag(withPlus(18000))?.amount).toBe(7000);
+    expect(plusFlag(withPlus(18000))?.title).toBe("Parent PLUS would pass the $65,000 total cap");
+  });
+  it("raises nothing at exactly $65,000 over four years", () => {
+    expect(analyzeOffer(withPlus(16250), A, "x").fourYear.parentDebt).toBe(65000);
+    expect(plusFlag(withPlus(16250))).toBeUndefined();
+  });
+});
+
 describe("compareOffers", () => {
   it("finds the cheapest four-year option by id", () => {
     const r = compareOffers([analyzeOffer(W, A, "w"), analyzeOffer(V, A, "v"), analyzeOffer(S, A, "s")]);

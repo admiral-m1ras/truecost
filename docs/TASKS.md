@@ -16,12 +16,7 @@
 3. https://api.data.gov/signup → ключ для College Scorecard.
 4. Скопировать `.env.example` в `.env.local`, вписать ключи, затем `npm run check:keys`.
 5. Создать репозиторий на GitHub и запушить. Дальше vercel.com → Add New Project → импорт репозитория → Environment Variables (`ADAPTION_API_KEY`, `ADAPTION_MODEL`, `SCORECARD_API_KEY`) → Deploy. Проверить на прод-URL кнопку «Try with sample letters».
-6. Сверить на studentaid.gov:
-   - ставку Parent PLUS на 2026–27;
-   - пороги Tiered Standard;
-   - лимиты Parent PLUS.
-
-   Если что-то отличается, сказать C: он поправит `DEFAULT_ASSUMPTIONS` и числа.
+6. ✔ Сверено на studentaid.gov 16.12: ставки 6.52% и 9.07%, лимиты Parent PLUS $20,000 в год и $65,000 на ребёнка, пороги Tiered Standard 25k/50k/100k. Всё совпало с `DEFAULT_ASSUMPTIONS`, ссылки — в комментарии в `lib/contracts.ts`.
 7. Задать вопрос в Discord хакатона (текст ниже).
 
 **S5 · Движок — готово.** Организаторы разрешили писать код с AI, поэтому движок `lib/engine/index.ts` написан с AI. Все 25 тестов спецификации зелёные.

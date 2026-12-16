@@ -10,6 +10,7 @@
  */
 import {
   PARENT_PLUS_ANNUAL_CAP,
+  PARENT_PLUS_TOTAL_CAP,
   type AidItem,
   type AidType,
   type Assumptions,
@@ -157,6 +158,26 @@ function explainUnderstatement(
 }
 
 // ---------------------------------------------------------------------------------------------
+// Parent PLUS limits (rules.md, section 8)
+// ---------------------------------------------------------------------------------------------
+
+interface ParentPlusPlan {
+  /** What the letter asks the parents to borrow, per year and over all years. */
+  perYear: number;
+  wanted: number;
+  /** What they can legally borrow for a new student: $20,000 a year, $65,000 in total. */
+  allowed: number;
+  /** wanted - allowed: money that has to come from savings or a private loan. */
+  gap: number;
+}
+
+function parentPlusPlan(perYear: number, years: number): ParentPlusPlan {
+  const wanted = perYear * years;
+  const allowed = Math.min(Math.min(perYear, PARENT_PLUS_ANNUAL_CAP) * years, PARENT_PLUS_TOTAL_CAP);
+  return { perYear, wanted, allowed, gap: wanted - allowed };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Flags (rules.md, section 6)
 // ---------------------------------------------------------------------------------------------
 
@@ -174,9 +195,11 @@ interface FlagInput {
   coa: CoaResult;
   understatement: Understatement | null;
   statedTotalAid: number | null;
+  parentPlus: ParentPlusPlan;
+  years: number;
 }
 
-function buildFlags({ items, totals, coa, understatement, statedTotalAid }: FlagInput): Flag[] {
+function buildFlags({ items, totals, coa, understatement, statedTotalAid, parentPlus, years }: FlagInput): Flag[] {
   const G = totals.gift;
   const E = totals.earned;
   const L = totals.loan_student + totals.loan_parent + totals.loan_private;
@@ -209,13 +232,19 @@ function buildFlags({ items, totals, coa, understatement, statedTotalAid }: Flag
     });
   }
 
-  if (totals.loan_parent > PARENT_PLUS_ANNUAL_CAP) {
+  if (parentPlus.gap > 0) {
     add({
       code: "PLUS_OVER_CAP",
-      severity: "info",
-      title: "Parent PLUS above the yearly cap",
-      detail: `New Parent PLUS loans are capped at ${usd(PARENT_PLUS_ANNUAL_CAP)} a year per student.`,
-      amount: totals.loan_parent,
+      severity: "medium",
+      title:
+        parentPlus.perYear > PARENT_PLUS_ANNUAL_CAP
+          ? "Parent PLUS above the yearly cap"
+          : `Parent PLUS would pass the ${usd(PARENT_PLUS_TOTAL_CAP)} total cap`,
+      detail:
+        `New Parent PLUS loans allow at most ${usd(PARENT_PLUS_ANNUAL_CAP)} a year and ${usd(PARENT_PLUS_TOTAL_CAP)} in total per student. ` +
+        `At ${usd(parentPlus.perYear)} a year for ${years} years your parents would need ${usd(parentPlus.wanted)}, but they can borrow ${usd(parentPlus.allowed)}. ` +
+        `The other ${usd(parentPlus.gap)} would have to come from savings or a private loan.`,
+      amount: parentPlus.gap,
       source: SOURCES.parentPlus,
     });
   }
@@ -323,8 +352,10 @@ export function analyzeOffer(offer: ExtractedOffer, assumptions: Assumptions, id
   });
 
   // 8. Debt is the principal borrowed over all years; the term follows the balance.
+  // Parent PLUS stops at the legal limits; the rest is a gap the family has to fill (flag PLUS_OVER_CAP).
   const studentDebt = (totals.loan_student + totals.loan_private) * assumptions.years;
-  const parentDebt = totals.loan_parent * assumptions.years;
+  const parentPlus = parentPlusPlan(totals.loan_parent, assumptions.years);
+  const parentDebt = parentPlus.allowed;
   const studentYears = repaymentYears(studentDebt, assumptions.repaymentTiers);
   const parentYears = repaymentYears(parentDebt, assumptions.repaymentTiers);
 
@@ -349,7 +380,15 @@ export function analyzeOffer(offer: ExtractedOffer, assumptions: Assumptions, id
       studentYears,
       parentYears,
     },
-    flags: buildFlags({ items, totals, coa, understatement, statedTotalAid: offer.stated.totalAid }),
+    flags: buildFlags({
+      items,
+      totals,
+      coa,
+      understatement,
+      statedTotalAid: offer.stated.totalAid,
+      parentPlus,
+      years: assumptions.years,
+    }),
   };
 }
 

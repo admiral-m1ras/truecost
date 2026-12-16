@@ -154,9 +154,13 @@ export interface Comparison {
 }
 
 /**
- * Defaults. Undergrad Direct 6.52% for 2026-27; Parent PLUS = undergrad + 2.55 points.
- * Repayment tiers: OBBBA Tiered Standard plan (Parent PLUS taken after 2026-07-01 may only use it).
- * TODO(H): confirm the 2026-27 PLUS rate and the tier thresholds on studentaid.gov.
+ * Defaults, checked on studentaid.gov on 2026-12-16:
+ * - Rates for loans first disbursed 2026-07-01 to 2027-06-30: undergraduate Direct 6.52%, Direct PLUS for
+ *   parents 9.07% (https://studentaid.gov/understand-aid/types/loans/interest-rates).
+ * - Tiered Standard Plan, maximum repayment period by principal balance: under $25,000 10 years, under $50,000
+ *   15, under $100,000 20, otherwise 25. Parent PLUS taken after 2026-07-01 may only use this plan
+ *   (https://studentaid.gov/announcements-events/big-updates/definitions#tiered-standard).
+ * Not modelled: loan fees (1.057% Direct, 4.228% PLUS) and the $50 minimum monthly payment.
  */
 export const DEFAULT_ASSUMPTIONS: Assumptions = {
   years: 4,
@@ -172,8 +176,12 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   imputedIndirect: { housingFood: 14500, books: 1300, transportation: 1200, personal: 2000 },
 };
 
-/** Parent PLUS limits for loans first disbursed on or after 2026-07-01 (OBBBA). */
+/**
+ * Parent PLUS limit for academic years starting on or after 2026-07-01 (OBBBA): $20,000 a year per dependent
+ * student, $65,000 per child in total (https://studentaid.gov/understand-aid/types/loans/plus/parent).
+ */
 export const PARENT_PLUS_ANNUAL_CAP = 20000;
+export const PARENT_PLUS_TOTAL_CAP = 65000;
 
 // ---------- API payloads ----------
 

@@ -54,7 +54,7 @@
 |---|---|---|---|---|
 | LOAN_IN_AWARD | Кредиты есть, и (`loansSubtracted > 0` или `stated.totalAid ≥ G + L − 1`) | high | L | `SOURCES.gaoNetPrice` |
 | PARENT_PLUS | Есть строка `loan_parent` | high | сумма за год | `SOURCES.parentPlus` |
-| PLUS_OVER_CAP | `loan_parent` за год больше $20,000 (лимит OBBBA для кредитов с 01.07.2026) | info | сумма за год | `SOURCES.parentPlus` |
+| PLUS_OVER_CAP | Parent PLUS выходит за лимиты OBBBA для новых студентов с 01.07.2026: больше $20,000 в год или больше $65,000 за все годы | medium | разрыв: сколько семье искать сверх лимита за все годы | `SOURCES.parentPlus` |
 | MISSING_INDIRECT | `coa.imputed` | medium | `indirectOmitted` | `SOURCES.costOfAttendance` |
 | NET_UNDERSTATED | `understatement.total ≥ 100` | high | `total` | `SOURCES.gaoNetPrice` |
 | ONE_TIME_GIFT | Грант с `renewable = "no"` | medium | его сумма | `SOURCES.types` |
@@ -71,7 +71,8 @@
 - `netPriceByYear[i] = coa_i − гранты года i`, `totalNetPrice` — их сумма.
 
 ## 8. Долг и платёж
-- `studentDebt = (loan_student + loan_private) × years`, `parentDebt = loan_parent × years`.
+- `studentDebt = (loan_student + loan_private) × years`.
+- `parentDebt = min(min(loan_parent, 20000) × years, 65000)`: родители не могут занять больше лимита. Разница `loan_parent × years − parentDebt` — разрыв во флаге PLUS_OVER_CAP.
 - Это **основной долг**, без процентов во время учёбы и без роста федеральных лимитов на 2–4 курсах. Так и подписываем в UI.
 - Срок выплаты берём по плану Tiered Standard (OBBBA) из `assumptions.repaymentTiers` по сумме долга: < $25k — 10 лет, < $50k — 15, < $100k — 20, иначе 25. Новые Parent PLUS выплачиваются только по этому плану.
 - `monthly.student = monthlyPayment(studentDebt, studentLoanAprPct, studentYears)`, для родителя так же с `parentPlusAprPct`.
