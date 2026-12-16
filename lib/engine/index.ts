@@ -405,3 +405,39 @@ export function compareOffers(analyses: OfferAnalysis[]): Comparison {
     deltas: Object.fromEntries(analyses.map((a) => [a.id, a.fourYear.totalNetPrice - cheapest.fourYear.totalNetPrice])),
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// What to ask for (rules.md, section 10)
+// ---------------------------------------------------------------------------------------------
+
+/** Label of the line `withExtraGrant` adds. */
+export const WHAT_IF_LABEL = "Additional grant (what-if)";
+
+/**
+ * The same offer with `extraPerYear` more grant aid, renewable every year: the slider's "what if they add $X".
+ * Running it through analyzeOffer keeps one engine for every number on the page.
+ */
+export function withExtraGrant(offer: ExtractedOffer, extraPerYear: number): ExtractedOffer {
+  if (!(extraPerYear > 0)) return offer;
+  const line: AidItem = {
+    label: WHAT_IF_LABEL,
+    amount: extraPerYear,
+    period: "year",
+    typeGuess: "institutional_grant",
+    renewable: "yes",
+    condition: null,
+    evidence: "",
+  };
+  return { ...offer, aidItems: [...offer.aidItems, line] };
+}
+
+/**
+ * Extra grant aid per year that would make `target` cost no more than the cheapest offer over four years.
+ * A renewable grant lowers every year's net price by its full amount, so this is the four-year gap divided
+ * by the number of years, rounded up to the dollar. 0 for the cheapest offer.
+ */
+export function matchAsk(target: OfferAnalysis, comparison: Comparison): number {
+  const gap = comparison.deltas[target.id] ?? 0;
+  const years = target.fourYear.netPriceByYear.length;
+  return gap >= 1 && years > 0 ? Math.ceil(gap / years) : 0;
+}

@@ -19,7 +19,8 @@ Every spring, high school seniors compare financial aid letters to decide where 
 2. **Review.** TrueCost reads every line of every letter and shows the exact quote it came from, so you can check and fix it.
 3. **X-Ray.** Each line is sorted by federal definitions: green is a grant you keep, amber is work-study (a paycheck, not a discount), red is debt. Flags explain what's wrong, and each one cites its source (GAO, studentaid.gov).
 4. **Compare.** The real net price, cost of attendance minus grants only, as the GAO recommends. You also see a four-year projection, the debt at graduation, the monthly payment and how long it runs. College Scorecard data puts the program's graduate debt next to its first-year earnings.
-5. **Ask for more aid.** TrueCost drafts a polite appeal to the aid office that cites your competing offers. Every number in it is computed. The model is never allowed to write a digit.
+5. **What would change the answer?** Pick a college and drag a slider: "what if they add $X a year in grants". The same engine recomputes every four-year price live. A "match" point shows the exact amount that would make that college cost no more than the cheapest one: for Whitmore, **$38,761 a year**.
+6. **Ask for more aid.** TrueCost drafts a polite appeal to the aid office that cites your competing offers and asks for that exact amount. Every number in it is computed. The model is never allowed to write a digit.
 
 In the demo, Whitmore University's letter says **$15,500 a year**. TrueCost finds $18,500 of loans counted as aid, $13,000 of it Parent PLUS, and $19,000 of missing living costs. The real price is **$55,500 a year**. Over four years Whitmore costs **$237,149**, which is **$155,042 more** than the school that looked more expensive. It also leaves the parents **$52,000 of debt** at $470 a month for 20 years.
 

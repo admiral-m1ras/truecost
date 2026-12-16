@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { DEFAULT_ASSUMPTIONS, type Comparison, type OfferAnalysis } from "@/lib/contracts";
 import type { AnalysisBundle } from "@/lib/client/analyze";
 import { COA_LABEL } from "@/lib/client/category";
@@ -10,6 +10,7 @@ import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, InfoIcon } from "./icons";
 import { NegotiatePanel } from "./NegotiatePanel";
 import { ScorecardBlock } from "./ScorecardBlock";
+import { WhatIf } from "./WhatIf";
 import { Badge, Button, Callout, Card, CountUp, Skeleton, StepHeader, cn } from "./ui";
 
 const CompareChart = dynamic(() => import("./CompareChart"), {
@@ -239,6 +240,15 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
   const entryById = new Map(entries.map((e) => [e.id, e]));
   const skipped = entries.filter((e) => !bundle.byId[e.id]?.analysis);
 
+  // One college is "the one to work on" for What if and the appeal letter. By default, the one that
+  // costs the most over four years: it has the most to gain from more aid.
+  const priciest =
+    comparison && analyses.length > 0
+      ? analyses.reduce((m, a) => ((comparison.deltas[a.id] ?? 0) > (comparison.deltas[m.id] ?? 0) ? a : m), analyses[0])
+      : null;
+  const [picked, setPicked] = useState<string | null>(null);
+  const targetId = analyses.some((a) => a.id === picked) ? (picked as string) : (priciest?.id ?? "");
+
   return (
     <div>
       <StepHeader step={4} label="Compare" title="What each college really costs." />
@@ -339,6 +349,8 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
             ))}
           </div>
 
+          {analyses.length > 1 && <WhatIf entries={entries} bundle={bundle} targetId={targetId} onTargetChange={setPicked} />}
+
           <section className="mt-20" aria-labelledby="chart-title" data-reveal>
             <p className="kicker text-muted">Year by year</p>
             <h2 id="chart-title" className="display mt-3 text-4xl sm:text-5xl">
@@ -352,7 +364,7 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
 
           <ScorecardBlock entries={entries} analyses={analyses} onReview={onReview} />
 
-          {analyses.length > 1 && <NegotiatePanel analyses={analyses} comparison={comparison} />}
+          {analyses.length > 1 && <NegotiatePanel analyses={analyses} comparison={comparison} targetId={targetId} onTargetChange={setPicked} />}
 
           <section className="mt-20 border-t border-line pt-10">
             <Assumptions />

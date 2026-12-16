@@ -3,7 +3,7 @@
  * so every edit in Review recalculates instantly.
  */
 import { DEFAULT_ASSUMPTIONS, type Comparison, type OfferAnalysis } from "@/lib/contracts";
-import { analyzeOffer, compareOffers } from "@/lib/engine";
+import { analyzeOffer, compareOffers, withExtraGrant } from "@/lib/engine";
 import { toExtractedOffer } from "./entries";
 import type { OfferEntry } from "./types";
 
@@ -37,4 +37,21 @@ export function analyzeEntries(entries: OfferEntry[]): AnalysisBundle {
     list,
     comparison: list.length > 0 ? compareOffers(list) : null,
   };
+}
+
+/**
+ * "What if this college adds `extraPerYear` in grants": the same engine on the same letters, with one
+ * extra renewable grant on one of them. Null if that letter has no analysis.
+ */
+export function whatIf(
+  entries: OfferEntry[],
+  bundle: AnalysisBundle,
+  id: string,
+  extraPerYear: number,
+): { list: OfferAnalysis[]; comparison: Comparison } | null {
+  const entry = entries.find((e) => e.id === id);
+  if (!entry || !bundle.byId[id]?.analysis) return null;
+  const changed = analyzeOffer(withExtraGrant(toExtractedOffer(entry), extraPerYear), DEFAULT_ASSUMPTIONS, id);
+  const list = bundle.list.map((a) => (a.id === id ? changed : a));
+  return { list, comparison: compareOffers(list) };
 }

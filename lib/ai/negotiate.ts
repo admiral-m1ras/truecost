@@ -7,6 +7,7 @@
 import "server-only";
 import type { NegotiateRequest, NegotiateResponse, OfferAnalysis } from "@/lib/contracts";
 import { chatText, isMock } from "@/lib/ai/adaption";
+import { compareOffers, matchAsk } from "@/lib/engine";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
@@ -29,6 +30,8 @@ export function buildFacts(target: OfferAnalysis, competitors: OfferAnalysis[]):
   if (cheapest && cheapest.fourYear.totalNetPrice < target.fourYear.totalNetPrice) {
     facts.cheapest_school = cheapest.school;
     facts.four_year_gap = usd(target.fourYear.totalNetPrice - cheapest.fourYear.totalNetPrice);
+    const ask = matchAsk(target, compareOffers([target, ...competitors]));
+    if (ask > 0) facts.match_ask = usd(ask);
   }
   return facts;
 }
@@ -57,6 +60,7 @@ Thank you for my financial aid offer. {{target_school}} is one of my top choices
 My offer includes {{target_grants}} a year in grants and scholarships, which leaves a net price of {{target_net_price}} a year before loans.`;
 const TEMPLATE_RIVAL = `{{rival_school}} has offered me {{rival_grants}} a year in grants and scholarships, {{grant_gap}} more than your offer.`;
 const TEMPLATE_GAP = `Over four years, attending {{target_school}} would cost my family {{four_year_gap}} more than {{cheapest_school}}.`;
+const TEMPLATE_ASK = `Would it be possible to add about {{match_ask}} a year in grant aid? That would make {{target_school}} cost no more than {{cheapest_school}} over four years.`;
 const TEMPLATE_END = `I can send the competing offer and any documents you need. Is there any additional grant aid you could consider?
 
 Thank you for your time.
@@ -76,6 +80,7 @@ export function templateLetter(req: NegotiateRequest): NegotiateResponse {
   const blocks = [TEMPLATE_INTRO];
   if (facts.rival_school) blocks.push(TEMPLATE_RIVAL);
   if (facts.cheapest_school) blocks.push(TEMPLATE_GAP);
+  if (facts.match_ask) blocks.push(TEMPLATE_ASK);
   if (req.student.circumstance) blocks.push(`I would also like you to know about my situation: ${req.student.circumstance}`);
   blocks.push(TEMPLATE_END);
   const { text, used } = fillFacts(blocks.join("\n\n"), facts);
@@ -92,6 +97,7 @@ const FACT_MEANING: Record<string, string> = {
   grant_gap: "how much more grant aid per year the competing college offered",
   cheapest_school: "name of the college with the lowest four-year net price",
   four_year_gap: "how much more this college costs over four years than the cheapest one",
+  match_ask: "additional grant aid per year that would make this college cost no more than the cheapest one over four years: the amount to ask for",
   student_major: "the student's intended major",
   student_circumstance: "the student's special circumstance, in their own words",
 };
@@ -100,6 +106,7 @@ export const NEGOTIATE_SYSTEM_PROMPT = `You write a short email from a high scho
 Hard rules:
 - Never write a digit or an amount. Every school name, amount and figure must be a placeholder from the list, written exactly as {{id}}. Never invent other placeholders.
 - Only use facts from the list. Do not add details, dates or claims that are not there.
+- If {{match_ask}} is in the list, ask once, politely, whether about {{match_ask}} a year in additional grant aid would be possible, and say it would make the college cost no more than {{cheapest_school}} over four years.
 - Tone: grateful, specific, brief (150 to 250 words, 3 to 5 short paragraphs). Say the college is a top choice, give the facts, ask whether additional grant aid could be considered, offer to send the competing offer or documents.
 - No ultimatums or threats, no "unless", no demands. Ask for grants, not for more loans or work-study.
 - End with "Sincerely," and then "[Your name]" on its own line.

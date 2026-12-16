@@ -39,6 +39,19 @@ beforeEach(() => {
   warn.mockClear();
 });
 
+describe("buildFacts: the ask", () => {
+  it("asks for the four-year gap spread over four years, and the template uses it", () => {
+    const facts = buildFacts(W, [V, S]);
+    expect(facts.match_ask).toBe("$38,761");
+    const letter = templateLetter(req).letter;
+    expect(letter).toContain("about $38,761 a year in grant aid");
+    expect(templateLetter(req).factsUsed).toContain("match_ask");
+  });
+  it("has no ask for the cheapest college", () => {
+    expect(buildFacts(V, [W, S]).match_ask).toBeUndefined();
+  });
+});
+
 describe("negotiate with the model", () => {
   it("fills the model's placeholders with server facts", async () => {
     model.mockResolvedValue(GOOD);

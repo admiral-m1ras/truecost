@@ -205,6 +205,64 @@ body {
   animation: progress-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Range slider on dark panels (What if). --p is the thumb centre, set inline. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2rem;
+  background: transparent;
+  cursor: pointer;
+  --p: 0%;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-accent) var(--p), var(--color-night-line) var(--p));
+}
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-night-line);
+}
+.range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 6px solid var(--color-accent);
+  box-shadow: 0 0 0 6px rgb(229 72 28 / 0.18);
+  transition: transform 0.2s ease;
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 6px solid var(--color-accent);
+  box-shadow: 0 0 0 6px rgb(229 72 28 / 0.18);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--color-cream);
+}
+.range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--color-cream);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

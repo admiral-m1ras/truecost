@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { DEFAULT_ASSUMPTIONS as A, type AidItem, type ExtractedOffer, type FlagCode } from "@/lib/contracts";
-import { analyzeOffer, classifyItem, compareOffers, monthlyPayment, repaymentYears } from "@/lib/engine";
+import { analyzeOffer, classifyItem, compareOffers, matchAsk, monthlyPayment, repaymentYears, withExtraGrant } from "@/lib/engine";
 import whitmore from "@/fixtures/offers/whitmore.json";
 import lakeview from "@/fixtures/offers/lakeview.json";
 import lakeside from "@/fixtures/offers/lakeside.json";
@@ -199,5 +199,29 @@ describe("compareOffers", () => {
     expect(r.deltas.v).toBe(0);
     expect(r.deltas.s).toBeCloseTo(51339.11, 2);
     expect(r.deltas.w).toBeCloseTo(155042.41, 2);
+  });
+});
+
+describe("matchAsk and withExtraGrant (what to ask for)", () => {
+  const all = [analyzeOffer(W, A, "w"), analyzeOffer(V, A, "v"), analyzeOffer(S, A, "s")];
+  const c = compareOffers(all);
+  const lakeviewTotal = all[1].fourYear.totalNetPrice;
+
+  it("spreads the four-year gap over four years, rounded up", () => {
+    expect(matchAsk(all[0], c)).toBe(38761); // $155,042 / 4
+    expect(matchAsk(all[1], c)).toBe(0); // already the cheapest
+  });
+  it("with that much more grant aid Whitmore costs no more than Lakeview, and a dollar less is not enough", () => {
+    const ask = matchAsk(all[0], c);
+    expect(analyzeOffer(withExtraGrant(W, ask), A, "w").fourYear.totalNetPrice).toBeLessThanOrEqual(lakeviewTotal);
+    expect(analyzeOffer(withExtraGrant(W, ask - 1), A, "w").fourYear.totalNetPrice).toBeGreaterThan(lakeviewTotal);
+  });
+  it("adds a renewable gift every year and leaves the letter itself alone", () => {
+    const a = analyzeOffer(withExtraGrant(W, 5000), A, "w");
+    expect(a.totals.gift).toBe(all[0].totals.gift + 5000);
+    expect(a.netPriceGao).toBe(all[0].netPriceGao - 5000);
+    expect(a.fourYear.totalNetPrice).toBeCloseTo(all[0].fourYear.totalNetPrice - 20000, 6);
+    expect(W.aidItems).toHaveLength(all[0].items.length);
+    expect(withExtraGrant(W, 0)).toBe(W);
   });
 });

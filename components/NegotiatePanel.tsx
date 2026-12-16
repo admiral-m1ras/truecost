@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import type { Comparison, NegotiateResponse, OfferAnalysis } from "@/lib/contracts";
+import { usd } from "@/lib/client/format";
 import { copyText, downloadText, requestLetter } from "@/lib/client/negotiate";
+import { matchAsk } from "@/lib/engine";
 import { Field, SelectInput, TextInput } from "./fields";
 import { AlertIcon, CheckIcon, CopyIcon, DownloadIcon, InfoIcon } from "./icons";
 import { Badge, Button, Callout, Card } from "./ui";
@@ -10,13 +12,13 @@ import { Badge, Button, Callout, Card } from "./ui";
 interface Props {
   analyses: OfferAnalysis[];
   comparison: Comparison;
+  /** The college to write to, shared with What if. */
+  targetId: string;
+  onTargetChange: (id: string) => void;
 }
 
 /** Appeal letter for one college, built from the other offers. The server writes every number. */
-export function NegotiatePanel({ analyses, comparison }: Props) {
-  // Default to the college that costs the most over four years: the one with the most to gain from an appeal.
-  const priciest = analyses.reduce((m, a) => ((comparison.deltas[a.id] ?? 0) > (comparison.deltas[m.id] ?? 0) ? a : m), analyses[0]);
-  const [targetId, setTargetId] = useState(priciest.id);
+export function NegotiatePanel({ analyses, comparison, targetId, onTargetChange }: Props) {
   const [major, setMajor] = useState("");
   const [circumstance, setCircumstance] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,7 +27,9 @@ export function NegotiatePanel({ analyses, comparison }: Props) {
   const [letter, setLetter] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const target = analyses.find((a) => a.id === targetId) ?? priciest;
+  const target = analyses.find((a) => a.id === targetId) ?? analyses[0];
+  const ask = matchAsk(target, comparison);
+  const cheapest = analyses.find((a) => a.id === comparison.cheapestId);
   const fileBase = `appeal-${target.school.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
   async function draft() {
@@ -70,7 +74,7 @@ export function NegotiatePanel({ analyses, comparison }: Props) {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Write to">
             {({ id }) => (
-              <SelectInput id={id} value={targetId} onChange={(e) => setTargetId(e.target.value)}>
+              <SelectInput id={id} value={target.id} onChange={(e) => onTargetChange(e.target.value)}>
                 {analyses.map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.school}
@@ -88,6 +92,12 @@ export function NegotiatePanel({ analyses, comparison }: Props) {
             )}
           </Field>
         </div>
+        {ask > 0 && cheapest && (
+          <p className="mt-4 text-sm text-ink-2">
+            The letter will ask whether <span className="num font-semibold text-ink">{usd(ask)}</span> more a year in grants is possible: that
+            is what would make {target.school} cost no more than {cheapest.school} over four years.
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <Button onClick={draft} loading={loading} variant="accent">
             {loading ? "Drafting…" : result ? "Draft it again" : "Draft the appeal letter"}

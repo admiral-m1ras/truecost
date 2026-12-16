@@ -309,6 +309,75 @@ export function UploadStep({ letters, notice, onFiles, onRetry, onRemove, onClea
           </p>
         </aside>
       </div>
+
+      <WhyNotChatbot />
     </div>
+  );
+}
+
+/** eval/results.json, run of 15.12.2026: 60 synthetic letters, gemma-4-31b-it on Adaption for both columns. */
+const VERSUS = [
+  { label: "Exact net price", ours: "59", oursOf: "/ 60", theirs: "13", theirsOf: "/ 60", note: "To the dollar, by the GAO method." },
+  { label: "Average error", ours: "$53", oursOf: "", theirs: "$11,577", theirsOf: "", note: "Per letter, per year." },
+  {
+    label: "Loans hidden in \u201cyou pay\u201d caught",
+    ours: "25",
+    oursOf: "/ 26",
+    theirs: "0",
+    theirsOf: "/ 26",
+    note: "The model alone sees the loans, then repeats the letter\u2019s number anyway.",
+  },
+];
+
+function WhyNotChatbot() {
+  return (
+    <section aria-labelledby="versus-title" className="mt-24 border-t border-line pt-12 lg:mt-32" data-reveal>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div>
+          <p className="kicker text-muted">Why not just ask a chatbot?</p>
+          <h2 id="versus-title" className="display mt-3 text-4xl sm:text-5xl lg:text-6xl">
+            A chatbot repeats the letter&apos;s number. <em className="text-accent">That number is the problem.</em>
+          </h2>
+        </div>
+        <p className="self-end text-base text-ink-2">
+          We tested it on 60 aid letters with known answers: text, PDF and phone photos. Same model both times, Gemma&nbsp;4&nbsp;31B on
+          Adaption. Once with a single prompt, once inside TrueCost, where the model only reads the lines and a rules engine does the
+          math.
+        </p>
+      </div>
+
+      <dl className="mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-3">
+        {VERSUS.map((v) => (
+          <div key={v.label} className="flex flex-col bg-surface p-6 sm:p-8">
+            <dt className="kicker text-muted">{v.label}</dt>
+            <dd className="mt-6 flex flex-1 flex-col">
+              <span className="flex items-baseline gap-2">
+                <span className="display num text-6xl text-ink">{v.ours}</span>
+                {v.oursOf && <span className="num text-lg text-muted">{v.oursOf}</span>}
+                <span className="ml-auto rounded-full bg-ink px-3 py-1 text-xs font-medium text-cream">TrueCost</span>
+              </span>
+              <span className="mt-4 flex items-baseline gap-2 border-t border-line pt-4 text-muted">
+                <span className="display num text-4xl">{v.theirs}</span>
+                {v.theirsOf && <span className="num text-base">{v.theirsOf}</span>}
+                <span className="ml-auto rounded-full border border-line-strong px-3 py-1 text-xs font-medium">Model alone</span>
+              </span>
+              <span className="mt-4 text-sm text-ink-2">{v.note}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-sm text-muted">
+        Synthetic letters with exact answers, run on 15 December 2026.{" "}
+        <a
+          href="https://github.com/admiral-m1ras/truecost/blob/main/eval/README.md"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-medium text-ink underline underline-offset-4 hover:text-accent"
+        >
+          Method, data and the three misses
+        </a>
+        .
+      </p>
+    </section>
   );
 }
