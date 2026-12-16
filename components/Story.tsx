@@ -287,7 +287,7 @@ export function Story({ cards, onExit }: { cards: StoryCard[]; onExit: (to: Stor
       aria-modal="true"
       aria-label="Your results, one card at a time"
       tabIndex={-1}
-      className={cn("grain fixed inset-0 z-50 flex flex-col outline-none transition-colors duration-500", t.box)}
+      className={cn("grain fixed inset-0 z-50 flex flex-col outline-none", t.box)}
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-4 sm:px-8 sm:pt-6">
         <div className="flex gap-1.5" aria-hidden>
