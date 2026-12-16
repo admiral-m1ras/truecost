@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Copy each block into the matching Devpost field. Replace the three links at the bottom before submitting.
+Copy each block into the matching Devpost field. Add the video link at the bottom before submitting.
 
 ---
 
@@ -82,6 +82,6 @@ The one-prompt baseline *sees* the loans, but it repeats the letter's own "you p
 This project's code was written with Claude Code (Anthropic); the LaunchHacks organizers confirmed that AI-written code is allowed. In the product, `gemma-4-31b-it` hosted by Adaption Labs reads the letters and writes the appeal text. Adaption Invent generated the aid-label dataset. All numbers are computed by the deterministic engine in `lib/engine`.
 
 ## Links
-- Live demo: `<Vercel URL>`
-- Code: `<GitHub URL>`
+- Live demo: https://truecost-iota-steel.vercel.app
+- Code: https://github.com/admiral-m1ras/truecost
 - Video: `<YouTube URL>`

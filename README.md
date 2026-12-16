@@ -4,7 +4,9 @@
 
 > 91% of colleges understate the net price in their aid offers or leave it out entirely (GAO-23-104708, 2022).
 
-Built for LaunchHacks V (December 11–15, 2026).
+**Live demo: https://truecost-iota-steel.vercel.app** — press "Try with sample letters" to see three offers compared in one click, or upload your own letter.
+
+Built for LaunchHacks V (December 2026).
 
 ## Quick start
 ```bash
