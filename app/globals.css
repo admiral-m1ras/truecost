@@ -111,9 +111,12 @@ body {
 }
 
 /* Film grain for the night surface. */
-.grain {
-  position: relative;
-  isolation: isolate;
+/* In a layer, so a utility such as `fixed` or `absolute` on the same element still wins. */
+@layer components {
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
 }
 .grain::after {
   content: "";
@@ -203,6 +206,31 @@ body {
 
 .progress-indeterminate {
   animation: progress-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Story: the current card's progress bar, and bars that grow from the left. */
+.story-fill {
+  transform-origin: left;
+  animation-name: story-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: grow-x 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* Range slider on dark panels (What if). --p is the thumb centre, set inline. */

@@ -7,7 +7,7 @@ import type { AnalysisBundle } from "@/lib/client/analyze";
 import { COA_LABEL } from "@/lib/client/category";
 import { plural, usd, usdPerMonth, usdSigned } from "@/lib/client/format";
 import type { OfferEntry } from "@/lib/client/types";
-import { ArrowLeftIcon, InfoIcon } from "./icons";
+import { ArrowLeftIcon, ArrowRightIcon, InfoIcon } from "./icons";
 import { NegotiatePanel } from "./NegotiatePanel";
 import { ScorecardBlock } from "./ScorecardBlock";
 import { WhatIf } from "./WhatIf";
@@ -24,6 +24,8 @@ interface Props {
   onBack: () => void;
   onUpload: () => void;
   onReview: () => void;
+  /** Replays the short version of the results. */
+  onStory: () => void;
 }
 
 interface Row {
@@ -234,7 +236,7 @@ function YearTable({ analyses }: { analyses: OfferAnalysis[] }) {
   );
 }
 
-export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Props) {
+export function CompareStep({ entries, bundle, onBack, onUpload, onReview, onStory }: Props) {
   const analyses = bundle.list;
   const comparison = bundle.comparison;
   const entryById = new Map(entries.map((e) => [e.id, e]));
@@ -251,7 +253,13 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
 
   return (
     <div>
-      <StepHeader step={4} label="Compare" title="What each college really costs." />
+      <StepHeader step={4} label="Compare" title="What each college really costs.">
+        {analyses.length > 0 && comparison && (
+          <Button variant="secondary" onClick={onStory}>
+            Watch the short version <ArrowRightIcon />
+          </Button>
+        )}
+      </StepHeader>
 
       {skipped.length > 0 && (
         <Callout tone="warn" icon={<InfoIcon className="mt-0.5" />} title="Left out of the comparison" className="mt-6" role="status">

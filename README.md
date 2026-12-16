@@ -24,7 +24,8 @@ npm run dev                  # http://localhost:3000
 ## How it works
 1. **Extract.** Adaption's hosted vision model (`gemma-4-31b-it`, OpenAI-compatible API) reads each letter into a strict JSON schema (`lib/contracts.ts`). We picked it after timing five Adaption models on the same letter: it was the fastest with correct amounts (`docs/adaption-notes.md`).
 2. **Decide.** A deterministic engine (`lib/engine`, no AI at runtime) classifies every line as gift, earned or borrowed using federal definitions, raises flags with sources, and computes the GAO net price and a 4-year projection.
-3. **Compare and act.** Side-by-side comparison, College Scorecard outcomes, a what-if slider ("what if they add $X a year in grants", recomputed by the same engine) with the exact amount to ask for, and an appeal letter built only from the extracted facts.
+3. **Tell it short.** The results open as a story: one fact per full-screen card (the letter's number, the loans inside it, the real price, the four-year gap, the amount to ask for), built from the engine's numbers. Every table is still one tap away.
+4. **Compare and act.** Side-by-side comparison, College Scorecard outcomes, a what-if slider ("what if they add $X a year in grants", recomputed by the same engine) with the exact amount to ask for, and an appeal letter built only from the extracted facts.
 
 ## Does it work? Benchmark on 60 letters
 60 synthetic aid letters with exact ground truth (20 text, 20 PDF, 20 phone photos; 3 templates including a College Financing Plan). Same model for both columns: `gemma-4-31b-it` through Adaption.

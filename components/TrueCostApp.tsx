@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { analyzeEntries } from "@/lib/client/analyze";
+import { buildStory } from "@/lib/client/story";
 import { validateEntry } from "@/lib/client/entries";
 import type { Step } from "@/lib/client/types";
 import { doneEntries, useLetters } from "@/lib/client/useLetters";
 import { CompareStep } from "./CompareStep";
 import { ReviewStep } from "./ReviewStep";
 import { Stepper } from "./Stepper";
+import { Story, type StoryExit } from "./Story";
 import { UploadStep } from "./UploadStep";
 import { Wordmark } from "./ui";
 import { XRayStep } from "./XRayStep";
@@ -64,6 +66,8 @@ export default function TrueCostApp() {
   const entries = useMemo(() => doneEntries(letters), [letters]);
   const bundle = useMemo(() => analyzeEntries(entries), [entries]);
   const valid = entries.length > 0 && entries.every((e) => validateEntry(e).ok);
+  const [storyOpen, setStoryOpen] = useState(false);
+  const story = useMemo(() => (bundle.comparison ? buildStory(bundle.list, bundle.comparison) : []), [bundle]);
 
   const reachable: Record<Step, boolean> = {
     upload: true,
@@ -88,11 +92,27 @@ export default function TrueCostApp() {
       return;
     }
     window.scrollTo({ top: 0 });
-    document.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+    // While the story is open it keeps the focus; it hands it back when it closes.
+    if (!document.querySelector('[role="dialog"]')) document.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
   }, [step]);
+
+  function openStory() {
+    setStep("compare");
+    setStoryOpen(true);
+  }
+  function exitStory(to: StoryExit) {
+    setStoryOpen(false);
+    setStep(to === "xray" ? "xray" : "compare");
+    // After the screen behind the story has rendered: land on its title, or on the appeal panel.
+    setTimeout(() => {
+      document.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+      if (to === "negotiate") document.getElementById("negotiate-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
+      {storyOpen && valid && story.length > 0 && <Story cards={story} onExit={exitStory} />}
       <header className="sticky top-0 z-30 border-b border-line bg-paper">
         <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-8">
           <button type="button" onClick={() => setStep("upload")} className="shrink-0" aria-label="TrueCost, back to upload">
@@ -113,7 +133,7 @@ export default function TrueCostApp() {
             onClear={clear}
             onSamples={() => {
               loadSamples();
-              setStep("compare");
+              openStory();
             }}
             onContinue={() => setStep("review")}
           />
@@ -126,6 +146,7 @@ export default function TrueCostApp() {
             onRemove={remove}
             onBack={() => setStep("upload")}
             onContinue={() => setStep("xray")}
+            onResults={openStory}
           />
         )}
         {step === "xray" && (
@@ -138,6 +159,7 @@ export default function TrueCostApp() {
             onBack={() => setStep("xray")}
             onUpload={() => setStep("upload")}
             onReview={() => setStep("review")}
+            onStory={() => setStoryOpen(true)}
           />
         )}
       </main>

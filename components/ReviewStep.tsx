@@ -14,9 +14,11 @@ interface Props {
   onRemove: (id: string) => void;
   onBack: () => void;
   onContinue: () => void;
+  /** Opens the short version of the results (the story). */
+  onResults: () => void;
 }
 
-export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onContinue }: Props) {
+export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onContinue, onResults }: Props) {
   const issues = entries.map((e) => ({ entry: e, issues: validateEntry(e) }));
   const blocking = issues.filter((i) => !i.issues.ok);
 
@@ -44,8 +46,11 @@ export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onCont
         <Button variant="secondary" onClick={onBack}>
           <ArrowLeftIcon /> Back to upload
         </Button>
-        <Button onClick={onContinue} disabled={blocking.length > 0} variant="accent">
-          See the X-Ray <ArrowRightIcon />
+        <Button onClick={onResults} disabled={blocking.length > 0} variant="accent" size="lg">
+          Show my results <ArrowRightIcon />
+        </Button>
+        <Button onClick={onContinue} disabled={blocking.length > 0} variant="ghost">
+          Or see every line first
         </Button>
         {blocking.length > 0 && (
           <p className="text-sm text-debt" role="status">
