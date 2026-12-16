@@ -2,49 +2,64 @@
 
 /*
  * TrueCost design tokens.
- * Spacing: Tailwind's 4px scale only. Radius: one value (rounded-lg, 8px) for cards, controls and badges.
- * Depth: borders, no shadows. Colour is reserved for meaning: gift / earned / debt / info.
- * Type: Geist for everything, Geist Mono only for quotes from a letter.
+ * Spacing: Tailwind's 4px scale, used in steps of 8 (2, 4, 6, 8, 12, 16, 24...).
+ * Radius: containers use rounded-lg (16px); controls, badges and chips are pills (rounded-full).
+ * Depth: borders and one dark "night" surface for the moments that matter. No drop shadows.
+ * Colour: warm paper and ink. Vermilion is the one accent: it marks the real price and debt.
+ * Type: Instrument Serif for display, Geist for UI and body, Geist Mono for kickers and quotes.
  */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
-  --color-paper: #f6f5f1;
-  --color-surface: #ffffff;
-  --color-ink: #15191f;
-  --color-ink-2: #2f3640;
-  --color-muted: #566070;
-  --color-line: #e2dfd6;
-  --color-line-strong: #c4c0b3;
-  --color-focus: #2a56d6;
+  --radius-lg: 1rem;
 
-  --color-gift: #17734a;
-  --color-gift-bg: #e8f4ed;
-  --color-gift-line: #b9dcc7;
-  --color-earned: #8a5700;
-  --color-earned-bg: #fbf0d4;
-  --color-earned-line: #e8cf92;
-  --color-debt: #b42318;
-  --color-debt-bg: #fdecea;
-  --color-debt-line: #f0bdb7;
-  --color-info: #1f4e8c;
-  --color-info-bg: #e9f0fa;
-  --color-info-line: #bcd0ea;
-  --color-neutral-bg: #eceef0;
+  --color-paper: #f2eee6;
+  --color-surface: #fffdf9;
+  --color-ink: #15130f;
+  --color-ink-2: #3a3731;
+  --color-muted: #66625a;
+  --color-line: #e2dccf;
+  --color-line-strong: #c8bfae;
+  --color-focus: #d9431a;
 
-  --color-series-1: #1f4e8c;
-  --color-series-2: #c2571a;
-  --color-series-3: #1f7a7a;
-  --color-series-4: #6b5b3e;
+  --color-night: #13120f;
+  --color-night-2: #201e19;
+  --color-night-line: #34312a;
+  --color-cream: #f2eee6;
+  --color-cream-2: #b9b2a4;
+
+  --color-accent: #e5481c;
+  --color-accent-2: #c73a12;
+
+  --color-gift: #1d7448;
+  --color-gift-bg: #e3efe5;
+  --color-gift-line: #b5d6c0;
+  --color-earned: #8f5c00;
+  --color-earned-bg: #f6ead0;
+  --color-earned-line: #e3cb92;
+  --color-debt: #be3414;
+  --color-debt-bg: #fbe6dd;
+  --color-debt-line: #f0bba9;
+  --color-info: #2a4a78;
+  --color-info-bg: #e7ecf3;
+  --color-info-line: #c0cde0;
+  --color-neutral-bg: #ebe6dc;
+
+  --color-series-1: #e5481c;
+  --color-series-2: #15130f;
+  --color-series-3: #2f7a70;
+  --color-series-4: #b3842c;
 }
 
 :root {
   color-scheme: light;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -52,14 +67,14 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Screens move focus to their title for screen readers; the title isn't a control, so no ring. */
@@ -68,12 +83,112 @@ body {
 }
 
 ::selection {
-  background: #cfdcf7;
+  background: var(--color-accent);
+  color: #fff;
 }
 
 /* Money columns line up. */
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* Display type: the serif, tight. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+/* Small uppercase label above a title. */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Film grain for the night surface. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* The letter's number, struck through once it appears. */
+.strike {
+  position: relative;
+  white-space: nowrap;
+}
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  top: 54%;
+  height: 0.07em;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: strike 0.7s var(--ease-out) 0.9s forwards;
+}
+@keyframes strike {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Screen entrance: each step rises in, children can stagger with --d. */
+.enter {
+  animation: rise 0.8s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal: set data-reveal; the app adds data-shown when the block enters the viewport. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+[data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fact ticker. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Indeterminate progress: a short bar sliding across the track. */
@@ -96,6 +211,14 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee {
+    animation: none;
   }
 }

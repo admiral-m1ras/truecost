@@ -5,23 +5,24 @@ import { CATEGORY_META, COA_LABEL, SEVERITY_META, type CoaKey, type Tone } from 
 import { usd, usdSigned } from "@/lib/client/format";
 import type { OfferEntry } from "@/lib/client/types";
 import { AlertIcon, ExternalIcon } from "./icons";
-import { Badge, Callout, Card, cn } from "./ui";
+import type { ReactNode } from "react";
+import { Badge, Callout, Card, CountUp, cn } from "./ui";
 
-const TONE_EDGE: Record<Tone, string> = {
-  gift: "border-l-gift",
-  earned: "border-l-earned",
-  debt: "border-l-debt",
-  unknown: "border-l-line-strong",
-  neutral: "border-l-line-strong",
-  info: "border-l-info",
+const TONE_BAR: Record<Tone, string> = {
+  gift: "bg-gift",
+  earned: "bg-earned",
+  debt: "bg-debt",
+  unknown: "bg-line-strong",
+  neutral: "bg-line-strong",
+  info: "bg-info",
 };
 
-function Stat({ label, value, note, strong }: { label: string; value: string; note?: string; strong?: boolean }) {
+function Stat({ label, value, note, strong }: { label: string; value: ReactNode; note?: string; strong?: boolean }) {
   return (
-    <div className={cn("rounded-lg border p-4", strong ? "border-debt-line bg-debt-bg" : "border-line bg-surface")}>
-      <p className="text-sm text-ink-2">{label}</p>
-      <p className={cn("num mt-1 text-3xl font-semibold tracking-tight", strong && "text-debt")}>{value}</p>
-      {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+    <div className={cn("rounded-lg border p-6 sm:p-8", strong ? "grain border-night bg-night text-cream" : "border-line bg-surface")}>
+      <p className={cn("text-sm", strong ? "text-cream-2" : "text-ink-2")}>{label}</p>
+      <p className={cn("display mt-4 text-6xl sm:text-7xl", strong && "text-accent")}>{value}</p>
+      {note && <p className={cn("mt-4 text-sm", strong ? "text-cream-2" : "text-muted")}>{note}</p>}
     </div>
   );
 }
@@ -39,25 +40,25 @@ function Composition({ analysis, statedTotalAid }: { analysis: OfferAnalysis; st
   if (total === 0) return null;
   return (
     <section aria-labelledby={`${analysis.id}-mix`}>
-      <h3 id={`${analysis.id}-mix`} className="text-base font-semibold">
+      <h3 id={`${analysis.id}-mix`} className="display text-3xl">
         What the &ldquo;aid&rdquo; is made of
       </h3>
       <p className="mt-1 text-sm text-muted">
         Per year, from every line in the letter
         {statedTotalAid !== null && <> (the letter itself totals it at {usd(statedTotalAid)})</>}.
       </p>
-      <div className="mt-4 flex h-4 gap-0.5 overflow-hidden rounded-lg" role="img" aria-label={parts.map((p) => `${p.label} ${usd(p.value)}`).join(", ")}>
+      <div className="mt-6 flex h-10 gap-1 overflow-hidden rounded-lg" role="img" aria-label={parts.map((p) => `${p.label} ${usd(p.value)}`).join(", ")}>
         {parts.map((p) => (
           <div key={p.key} className={p.bar} style={{ width: `${(p.value / total) * 100}%` }} />
         ))}
       </div>
-      <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {parts.map((p) => (
           <div key={p.key} className="flex gap-2">
             <span className={cn("mt-1.5 size-3 shrink-0 rounded-sm", p.bar)} aria-hidden="true" />
             <div>
               <dt className="text-sm text-ink-2">{p.label}</dt>
-              <dd className="num text-lg font-semibold">{usd(p.value)}</dd>
+              <dd className="display num mt-1 text-4xl">{usd(p.value)}</dd>
               <dd className="text-xs text-muted">
                 {p.key === "loans" && (t.loan_parent > 0 || t.loan_student > 0)
                   ? [t.loan_student > 0 && `${usd(t.loan_student)} student`, t.loan_parent > 0 && `${usd(t.loan_parent)} parent`, t.loan_private > 0 && `${usd(t.loan_private)} private`]
@@ -85,7 +86,8 @@ function LineList({ items, termsPerYear }: { items: ClassifiedItem[]; termsPerYe
           item.period === "term" && `${usd(item.amount)} × ${termsPerYear} terms`,
         ].filter(Boolean);
         return (
-          <li key={`${item.label}-${i}`} className={cn("flex items-start gap-3 rounded-lg border border-l-4 border-line bg-surface p-3", TONE_EDGE[meta.tone])}>
+          <li key={`${item.label}-${i}`} className="flex items-stretch gap-4 rounded-lg border border-line bg-surface p-4">
+            <span className={cn("w-1 shrink-0 rounded-full", TONE_BAR[meta.tone])} aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-medium">{item.label}</p>
@@ -101,7 +103,7 @@ function LineList({ items, termsPerYear }: { items: ClassifiedItem[]; termsPerYe
               <p className="mt-1 text-sm text-muted">{meta.explain}</p>
               {notes.length > 0 && <p className="mt-1 text-xs text-ink-2">{notes.join(" · ")}</p>}
             </div>
-            <p className="num shrink-0 text-base font-semibold">{usd(item.annualAmount)}</p>
+            <p className="num shrink-0 font-mono text-base font-medium">{usd(item.annualAmount)}</p>
           </li>
         );
       })}
@@ -152,7 +154,7 @@ function Understatement({ analysis }: { analysis: OfferAnalysis }) {
               <p className="text-sm font-medium">{r.label}</p>
               <p className="num text-sm font-semibold">{usd(r.value)}</p>
             </div>
-            <div className="mt-1 h-2 overflow-hidden rounded-lg bg-line">
+            <div className="mt-2 h-2 overflow-hidden rounded-lg bg-line">
               <div className="h-full rounded-lg bg-debt" style={{ width: `${Math.min(100, (r.value / u.total) * 100)}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted">{r.note}</p>
@@ -187,7 +189,7 @@ function FlagItem({ flag, items }: { flag: Flag; items: ClassifiedItem[] }) {
             </a>
           </p>
         </div>
-        {flag.amount !== null && flag.amount > 0 && <p className="num shrink-0 text-base font-semibold">{usd(flag.amount)}</p>}
+        {flag.amount !== null && flag.amount > 0 && <p className="display num shrink-0 text-3xl">{usd(flag.amount)}</p>}
       </div>
     </li>
   );
@@ -201,22 +203,28 @@ export function XRayCard({ entry, analysis }: { entry: OfferEntry; analysis: Off
   const unknownCount = analysis.items.filter((i) => i.category === "unknown").length;
 
   return (
-    <Card className="p-4 sm:p-6">
+    <Card className="p-5 sm:p-10">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight">{analysis.school}</h2>
+        <h2 className="display text-4xl sm:text-5xl">{analysis.school}</h2>
         {entry.origin === "sample" && <Badge tone="neutral">Sample letter</Badge>}
         {entry.academicYear && <span className="text-sm text-muted">{entry.academicYear}</span>}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <Stat
           label="The letter says you pay"
-          value={analysis.statedNetCost === null ? "Not stated" : usd(analysis.statedNetCost)}
+          value={
+            analysis.statedNetCost === null ? (
+              "Not stated"
+            ) : (
+              <span className={cn(gap !== null && gap >= 100 && "strike text-muted")}>{usd(analysis.statedNetCost)}</span>
+            )
+          }
           note={entry.stated.netCostLabel ? `Its label: “${entry.stated.netCostLabel}”` : "per year"}
         />
         <Stat
           label="What you actually pay (GAO method)"
-          value={usd(analysis.netPriceGao)}
+          value={<CountUp value={analysis.netPriceGao} format={usd} delay={200} />}
           note={gap !== null && gap >= 1 ? `${usdSigned(gap)} a year more than the letter says` : "per year: cost of attendance minus gifts only"}
           strong={gap !== null && gap >= 100}
         />
@@ -229,12 +237,12 @@ export function XRayCard({ entry, analysis }: { entry: OfferEntry; analysis: Off
         </Callout>
       )}
 
-      <div className="mt-8">
+      <div className="mt-12">
         <Composition analysis={analysis} statedTotalAid={entry.stated.totalAid} />
       </div>
 
-      <section className="mt-8 border-t border-line pt-6" aria-labelledby={`${analysis.id}-lines`}>
-        <h3 id={`${analysis.id}-lines`} className="text-base font-semibold">
+      <section className="mt-12 border-t border-line pt-10" aria-labelledby={`${analysis.id}-lines`}>
+        <h3 id={`${analysis.id}-lines`} className="display text-3xl">
           Line by line
         </h3>
         <p className="mt-1 text-sm text-muted">Amounts are per academic year. Colour shows what each line really is.</p>
@@ -247,8 +255,8 @@ export function XRayCard({ entry, analysis }: { entry: OfferEntry; analysis: Off
         <LineList items={analysis.items} termsPerYear={entry.termsPerYear} />
       </section>
 
-      <section className="mt-8 border-t border-line pt-6" aria-labelledby={`${analysis.id}-gap`}>
-        <h3 id={`${analysis.id}-gap`} className="text-base font-semibold">
+      <section className="mt-12 border-t border-line pt-10" aria-labelledby={`${analysis.id}-gap`}>
+        <h3 id={`${analysis.id}-gap`} className="display text-3xl">
           Why the letter&apos;s number is low
         </h3>
         <Understatement analysis={analysis} />
@@ -262,8 +270,8 @@ export function XRayCard({ entry, analysis }: { entry: OfferEntry; analysis: Off
         </p>
       </section>
 
-      <section className="mt-8 border-t border-line pt-6" aria-labelledby={`${analysis.id}-flags`}>
-        <h3 id={`${analysis.id}-flags`} className="text-base font-semibold">
+      <section className="mt-12 border-t border-line pt-10" aria-labelledby={`${analysis.id}-flags`}>
+        <h3 id={`${analysis.id}-flags`} className="display text-3xl">
           Flags <span className="font-normal text-muted">· {analysis.flags.length}</span>
         </h3>
         {analysis.flags.length === 0 ? (

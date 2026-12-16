@@ -76,7 +76,7 @@ function CollegeCard({ analysis, result, standIn }: { analysis: OfferAnalysis; r
   return (
     <Card className={CARD_ROWS}>
       <div>
-        <h3 className="text-base font-semibold break-words">{analysis.school}</h3>
+        <h3 className="display text-2xl break-words">{analysis.school}</h3>
         <p className="mt-1 text-xs text-muted">
           {standIn
             ? `Scorecard data for ${result.name}, a stand-in for the fictional ${standIn.fictional}`
@@ -121,7 +121,7 @@ function CollegeCard({ analysis, result, standIn }: { analysis: OfferAnalysis; r
 function PlainCard({ school, children }: { school: string; children: ReactNode }) {
   return (
     <Card className="row-span-6 p-4">
-      <h3 className="text-base font-semibold break-words">{school}</h3>
+      <h3 className="display text-2xl break-words">{school}</h3>
       <div className="mt-2 text-sm text-ink-2">{children}</div>
     </Card>
   );
@@ -178,8 +178,9 @@ export function ScorecardBlock({ entries, analyses, onReview }: Props) {
   if (failed) return null;
 
   return (
-    <section aria-labelledby="scorecard-title" className="mt-8">
-      <h2 id="scorecard-title" className="text-xl font-semibold tracking-tight">
+    <section aria-labelledby="scorecard-title" className="mt-20" data-reveal>
+      <p className="kicker text-muted">Outcomes</p>
+      <h2 id="scorecard-title" className="display mt-3 text-4xl sm:text-5xl">
         Debt against a first salary
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-ink-2">

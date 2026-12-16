@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DEFAULT_ASSUMPTIONS, type Comparison, type OfferAnalysis } from "@/lib/contracts";
 import type { AnalysisBundle } from "@/lib/client/analyze";
 import { COA_LABEL } from "@/lib/client/category";
@@ -10,7 +10,7 @@ import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, InfoIcon } from "./icons";
 import { NegotiatePanel } from "./NegotiatePanel";
 import { ScorecardBlock } from "./ScorecardBlock";
-import { Badge, Button, Callout, Card, Skeleton, cn } from "./ui";
+import { Badge, Button, Callout, Card, CountUp, Skeleton, StepHeader, cn } from "./ui";
 
 const CompareChart = dynamic(() => import("./CompareChart"), {
   ssr: false,
@@ -76,7 +76,7 @@ const ROWS: Row[] = [
     label: "Four-year net price",
     hint: "costs rise 3% a year",
     hero: true,
-    cell: (a) => <span className="num text-xl font-semibold">{usd(a.fourYear.totalNetPrice)}</span>,
+    cell: (a) => <CountUp value={Math.round(a.fourYear.totalNetPrice)} format={usd} className="display text-4xl" />,
   },
   {
     key: "delta",
@@ -123,7 +123,7 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
 
   if (analyses.length < 2) {
     return (
-      <p className="text-xl font-semibold tracking-tight sm:text-2xl">
+      <p className="display text-3xl leading-[1.08] sm:text-4xl">
         With one letter there is nothing to compare yet. Add another to see which college really costs less.
       </p>
     );
@@ -131,13 +131,13 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
   if (byLetter && byLetter.id !== cheapest.id) {
     const extra = comparison.deltas[byLetter.id] ?? 0;
     return (
-      <p className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
+      <p className="display text-3xl leading-[1.08] sm:text-4xl lg:text-5xl">
         By the letters, {byLetter.school} looks cheapest at <span className="num">{usd(byLetter.statedNetCost ?? 0)}</span> a year. Over four
-        years it costs <span className="num text-debt">{usd(byLetter.fourYear.totalNetPrice)}</span>:{" "}
-        <span className="num text-debt">{usd(extra)}</span> more than {cheapest.school}
+        years it costs <span className="num text-accent">{usd(byLetter.fourYear.totalNetPrice)}</span>:{" "}
+        <span className="num text-accent">{usd(extra)}</span> more than {cheapest.school}
         {byLetter.fourYear.parentDebt > 0 && (
           <>
-            , and it leaves <span className="num text-debt">{usd(byLetter.fourYear.parentDebt)}</span> of Parent PLUS debt with your parents
+            , and it leaves <span className="num text-accent">{usd(byLetter.fourYear.parentDebt)}</span> of Parent PLUS debt with your parents
           </>
         )}
         .
@@ -148,7 +148,7 @@ function Headline({ analyses, comparison }: { analyses: OfferAnalysis[]; compari
     .filter((a) => a.id !== cheapest.id)
     .reduce((m, a) => ((comparison.deltas[a.id] ?? 0) < (comparison.deltas[m.id] ?? 0) ? a : m));
   return (
-    <p className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
+    <p className="display text-3xl leading-[1.08] sm:text-4xl lg:text-5xl">
       {cheapest.school} is the cheapest over four years at <span className="num">{usd(cheapest.fourYear.totalNetPrice)}</span>. The next,{" "}
       {runnerUp.school}, costs <span className="num">{usd(comparison.deltas[runnerUp.id] ?? 0)}</span> more.
     </p>
@@ -169,7 +169,7 @@ function Assumptions() {
   ];
   return (
     <section aria-labelledby="assumptions-title">
-      <h2 id="assumptions-title" className="text-base font-semibold">
+      <h2 id="assumptions-title" className="display text-3xl">
         What these numbers assume
       </h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-2">
@@ -241,10 +241,7 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
 
   return (
     <div>
-      <p className="text-sm font-medium text-muted">Step 4 of 4</p>
-      <h1 data-step-title tabIndex={-1} className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-        What each college really costs.
-      </h1>
+      <StepHeader step={4} label="Compare" title="What each college really costs." />
 
       {skipped.length > 0 && (
         <Callout tone="warn" icon={<InfoIcon className="mt-0.5" />} title="Left out of the comparison" className="mt-6" role="status">
@@ -271,12 +268,13 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
         </Card>
       ) : (
         <>
-          <Card className="mt-6 p-6" aria-live="polite">
+          <div className="grain enter mt-12 overflow-hidden rounded-[28px] bg-night p-8 text-cream sm:p-12" style={{ "--d": "150ms" } as CSSProperties} aria-live="polite">
+            <p className="kicker mb-6 text-cream-2">The finding</p>
             <Headline analyses={analyses} comparison={comparison} />
-          </Card>
+          </div>
 
           {/* md and up: one table, a column per college */}
-          <Card className="mt-6 hidden overflow-hidden md:block">
+          <Card className="mt-8 hidden overflow-hidden md:block" data-reveal>
             <table className="w-full table-fixed text-sm">
               <caption className="sr-only">Colleges compared side by side</caption>
               <colgroup>
@@ -287,10 +285,10 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
               </colgroup>
               <thead>
                 <tr className="border-b border-line align-bottom">
-                  <td className="p-4" />
+                  <td className="px-6 py-6" />
                   {analyses.map((a) => (
-                    <th key={a.id} scope="col" className="p-4 text-left align-bottom">
-                      <span className="block text-base font-semibold break-words">{a.school}</span>
+                    <th key={a.id} scope="col" className="px-4 py-6 text-left align-bottom">
+                      <span className="display block text-3xl break-words">{a.school}</span>
                       <span className="mt-1 flex flex-wrap gap-1">
                         {entryById.get(a.id)?.origin === "sample" && <Badge tone="neutral">Sample</Badge>}
                         {a.id === comparison.cheapestId && analyses.length > 1 && <Badge tone="gift">Cheapest over 4 years</Badge>}
@@ -302,12 +300,12 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
               <tbody className="divide-y divide-line">
                 {ROWS.map((row) => (
                   <tr key={row.key} className={cn(row.hero && "bg-paper")}>
-                    <th scope="row" className="p-4 text-left align-top font-medium">
+                    <th scope="row" className="px-6 py-4 text-left align-top font-medium">
                       {row.label}
                       {row.hint && <span className="block text-xs font-normal text-muted">{row.hint}</span>}
                     </th>
                     {analyses.map((a) => (
-                      <td key={a.id} className="p-4 align-top">
+                      <td key={a.id} className="px-4 py-4 align-top">
                         {row.cell(a, comparison)}
                       </td>
                     ))}
@@ -341,11 +339,12 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
             ))}
           </div>
 
-          <section className="mt-8" aria-labelledby="chart-title">
-            <h2 id="chart-title" className="text-xl font-semibold tracking-tight">
+          <section className="mt-20" aria-labelledby="chart-title" data-reveal>
+            <p className="kicker text-muted">Year by year</p>
+            <h2 id="chart-title" className="display mt-3 text-4xl sm:text-5xl">
               Net price over {plural(analyses[0].fourYear.netPriceByYear.length, "year")}
             </h2>
-            <Card className="mt-4 p-4 sm:p-6">
+            <Card className="mt-8 p-4 sm:p-8">
               <CompareChart analyses={analyses} />
             </Card>
             <YearTable analyses={analyses} />
@@ -355,13 +354,13 @@ export function CompareStep({ entries, bundle, onBack, onUpload, onReview }: Pro
 
           {analyses.length > 1 && <NegotiatePanel analyses={analyses} comparison={comparison} />}
 
-          <section className="mt-8 border-t border-line pt-8">
+          <section className="mt-20 border-t border-line pt-10">
             <Assumptions />
           </section>
         </>
       )}
 
-      <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+      <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line pt-8">
         <Button variant="secondary" onClick={onBack}>
           <ArrowLeftIcon /> Back to X-Ray
         </Button>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { AnalysisBundle } from "@/lib/client/analyze";
 import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
-import { Button, Callout, Segmented } from "./ui";
+import { Button, Callout, Segmented, StepHeader } from "./ui";
 import { XRayCard } from "./XRayCard";
 
 interface Props {
@@ -21,18 +21,14 @@ export function XRayStep({ entries, bundle, onBack, onContinue }: Props) {
 
   return (
     <div>
-      <p className="text-sm font-medium text-muted">Step 3 of 4</p>
-      <h1 data-step-title tabIndex={-1} className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-        X-Ray of each letter.
-      </h1>
-      <p className="mt-4 max-w-2xl text-base text-ink-2">
+      <StepHeader step={3} label="X-Ray" title="X-Ray of each letter.">
         Green is money you keep. Amber is a paycheck for work. Red is debt. Each flag says what we found and where the
         rule comes from.
-      </p>
+      </StepHeader>
 
       {entries.length > 1 && (
         <Segmented
-          className="mt-6"
+          className="mt-10"
           label="Choose a college"
           value={entry?.id ?? ""}
           onChange={setPicked}
@@ -50,11 +46,11 @@ export function XRayStep({ entries, bundle, onBack, onContinue }: Props) {
         )}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+      <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line pt-8">
         <Button variant="secondary" onClick={onBack}>
           <ArrowLeftIcon /> Back to review
         </Button>
-        <Button onClick={onContinue} disabled={bundle.list.length === 0}>
+        <Button onClick={onContinue} disabled={bundle.list.length === 0} variant="accent">
           Compare colleges <ArrowRightIcon />
         </Button>
       </div>

@@ -56,8 +56,9 @@ export function NegotiatePanel({ analyses, comparison }: Props) {
   }
 
   return (
-    <section aria-labelledby="negotiate-title" className="mt-8">
-      <h2 id="negotiate-title" className="text-xl font-semibold tracking-tight">
+    <section aria-labelledby="negotiate-title" className="mt-20" data-reveal>
+      <p className="kicker text-muted">Negotiate</p>
+      <h2 id="negotiate-title" className="display mt-3 text-4xl sm:text-5xl">
         Ask for more aid
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-ink-2">
@@ -88,7 +89,7 @@ export function NegotiatePanel({ analyses, comparison }: Props) {
           </Field>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-4">
-          <Button onClick={draft} loading={loading}>
+          <Button onClick={draft} loading={loading} variant="accent">
             {loading ? "Drafting…" : result ? "Draft it again" : "Draft the appeal letter"}
           </Button>
           <p className="text-sm text-muted">Public universities rarely change aid because of a competing offer. Private colleges are likelier to.</p>

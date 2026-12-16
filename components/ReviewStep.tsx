@@ -5,7 +5,7 @@ import type { AnalysisBundle } from "@/lib/client/analyze";
 import type { OfferEntry } from "@/lib/client/types";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 import { OfferEditor } from "./OfferEditor";
-import { Button } from "./ui";
+import { Button, StepHeader } from "./ui";
 
 interface Props {
   entries: OfferEntry[];
@@ -22,16 +22,12 @@ export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onCont
 
   return (
     <div>
-      <p className="text-sm font-medium text-muted">Step 2 of 4</p>
-      <h1 data-step-title tabIndex={-1} className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-        Check what we read.
-      </h1>
-      <p className="mt-4 max-w-2xl text-base text-ink-2">
+      <StepHeader step={2} label="Review" title="Check what we read.">
         Everything after this is calculated from the lines below, so a wrong amount here changes every result. Compare
         each one with your letter. Fix, add or remove lines.
-      </p>
+      </StepHeader>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-12 space-y-6">
         {entries.map((entry, i) => (
           <OfferEditor
             key={entry.id}
@@ -44,11 +40,11 @@ export function ReviewStep({ entries, bundle, onChange, onRemove, onBack, onCont
         ))}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+      <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line pt-8">
         <Button variant="secondary" onClick={onBack}>
           <ArrowLeftIcon /> Back to upload
         </Button>
-        <Button onClick={onContinue} disabled={blocking.length > 0}>
+        <Button onClick={onContinue} disabled={blocking.length > 0} variant="accent">
           See the X-Ray <ArrowRightIcon />
         </Button>
         {blocking.length > 0 && (

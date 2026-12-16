@@ -22,7 +22,7 @@ export function Stepper({
 }) {
   return (
     <nav aria-label="Progress">
-      <ol className="grid grid-cols-4 border-b border-line">
+      <ol className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
         {STEPS.map((s, i) => {
           const active = s.id === current;
           const enabled = reachable[s.id];
@@ -32,16 +32,17 @@ export function Stepper({
                 type="button"
                 disabled={!enabled}
                 aria-current={active ? "step" : undefined}
+                aria-label={`${i + 1} ${s.label}`}
                 onClick={() => onGo(s.id)}
                 className={cn(
-                  "-mb-px flex h-12 w-full items-center justify-center gap-2 border-b-2 text-sm transition-colors",
-                  active ? "border-ink font-semibold text-ink" : "border-transparent font-medium",
-                  !active && enabled && "text-muted hover:text-ink",
+                  "flex h-9 items-center gap-2 rounded-full px-3 text-sm transition-colors duration-200 sm:px-4",
+                  active ? "bg-ink text-cream" : "font-medium",
+                  !active && enabled && "text-ink-2 hover:bg-paper hover:text-ink",
                   !enabled && "cursor-not-allowed text-muted/50",
                 )}
               >
-                <span className="num hidden text-xs sm:inline">{i + 1}</span>
-                {s.label}
+                <span className={cn("num font-mono text-xs", active ? "text-accent" : "text-muted")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn(active ? "font-medium" : "hidden md:inline")}>{s.label}</span>
               </button>
             </li>
           );

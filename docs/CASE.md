@@ -3,7 +3,7 @@
 Источник: https://launchhacks-v.devpost.com/ (overview, rules, dates, updates), снято 15.12.2026 ~09:00 GMT+5.
 
 ## Сроки
-- Submissions: December 12 at 7:00AM GMT+5 → **December 16 at 7:00AM GMT+5** (= Dec 15, 6:00pm PST).
+- Submissions: December 12 at 7:00AM GMT+5 → December 16 → **December 17 at 7:00AM GMT+5**.
 - Judging: December 17 – December 24, 2026. Winners announced: December 24 at 10:00PM GMT+5.
 - Участников: 1542. Online, Public.
 

@@ -22,6 +22,19 @@ function itemsFrom(id: string, offer: ExtractedOffer, unverified: ReadonlySet<nu
   return offer.aidItems.map((item, i) => ({ ...item, key: `${id}-${i}`, unverified: unverified.has(i), added: false }));
 }
 
+const SMALL_WORDS = new Set(["of", "and", "the", "at", "in", "for", "on"]);
+
+/** Letters often print the college in capitals ("LAKESIDE COLLEGE"); show it as a name. */
+export function tidySchoolName(name: string): string {
+  const s = name.trim();
+  if (s !== s.toUpperCase() || !/\b(COLLEGE|UNIVERSITY|INSTITUTE|ACADEMY|SCHOOL)\b/.test(s)) return s;
+  return s
+    .toLowerCase()
+    .split(/(\s+|-)/)
+    .map((w, i) => (i > 0 && SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join("");
+}
+
 export function entryFromResult(id: string, result: ExtractResult): OfferEntry {
   const { offer } = result;
   return {
@@ -32,7 +45,7 @@ export function entryFromResult(id: string, result: ExtractResult): OfferEntry {
     model: result.model,
     hasTextLayer: result.unverifiedItems !== null,
     unitid: null,
-    school: offer.school,
+    school: tidySchoolName(offer.school),
     academicYear: offer.academicYear,
     termsPerYear: offer.termsPerYear,
     coa: { ...offer.coa },
