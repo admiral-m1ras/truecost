@@ -86,4 +86,4 @@ This project's code was written with Claude Code (Anthropic); the LaunchHacks or
 ## Links
 - Live demo: https://truecost-iota-steel.vercel.app
 - Code: https://github.com/admiral-m1ras/truecost
-- Video: `<YouTube URL>`
+- Video: https://youtu.be/P8nDry9m364

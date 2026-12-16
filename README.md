@@ -6,6 +6,8 @@
 
 **Live demo: https://truecost-iota-steel.vercel.app** — press "Try with sample letters" to see three offers compared in one click, or upload your own letter.
 
+**Demo video (1:42): https://youtu.be/P8nDry9m364**
+
 Built for LaunchHacks V (December 2026).
 
 ![The results play as a story: one fact per card, from "Whitmore looks cheapest: $15,500" to "Ask Whitmore for $38,761 more a year"](docs/media/story-cards.png)
