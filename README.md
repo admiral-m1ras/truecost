@@ -8,6 +8,8 @@
 
 Built for LaunchHacks V (December 2026).
 
+![The results play as a story: one fact per card, from "Whitmore looks cheapest: $15,500" to "Ask Whitmore for $38,761 more a year"](docs/media/story-cards.png)
+
 ## Quick start
 ```bash
 npm install
@@ -43,7 +45,7 @@ npm run dev                  # http://localhost:3000
 - Cost: 0.037 Adaption credits for the whole run, about 0.0006 per letter. Method, misses and how to rerun: [`eval/README.md`](eval/README.md) (`npm run eval`).
 
 ## Status
-Work in progress. See `docs/PLAN.md` and `docs/TASKS.md`.
+Shipped for LaunchHacks V: the full flow (upload, review, X-Ray, story, compare, what-if, appeal) is live at https://truecost-iota-steel.vercel.app. Next steps: real (non-synthetic) letters in the benchmark, and a model fine-tuned on Adaption for line classification.
 
 ## AI disclosure
 This repository was written with Claude Code (Anthropic): scaffolding, UI, data scripts and the rules engine in `lib/engine`. The LaunchHacks organizers confirmed that AI-written code is allowed. In the product, extraction and the appeal letter use `gemma-4-31b-it` hosted by Adaption Labs, and Adaption Invent generated the aid-label dataset (`pipeline/`).

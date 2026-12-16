@@ -29,8 +29,10 @@ function contentOf(json: Completion): string {
 }
 
 /** Mock mode: no key, or MOCK_AI=1. The demo and the tests must work without keys. */
+/** Placeholder keys such as "pt_live_xxx" count as no key, so a copied .env.example still runs the demo. */
 export function isMock(): boolean {
-  return process.env.MOCK_AI === "1" || !process.env.ADAPTION_API_KEY;
+  const key = process.env.ADAPTION_API_KEY?.trim() ?? "";
+  return process.env.MOCK_AI === "1" || key === "" || /^(pt_live_)?x+$/i.test(key) || key.includes("...") || key.includes("…");
 }
 
 export type ContentPart =
