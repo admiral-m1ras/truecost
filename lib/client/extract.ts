@@ -13,8 +13,11 @@ import { preparePdf } from "./pdf";
 export type FileKind = "pdf" | "image" | "text";
 export const MAX_FILES = 4;
 const MAX_RAW_BYTES = 25 * 1024 * 1024;
-const MAX_TEXT_BYTES = 1024 * 1024;
+/** Matches the server's MAX_TEXT_CHARS (app/api/extract/route.ts). */
+const MAX_TEXT_BYTES = 60_000;
 const REQUEST_TIMEOUT_MS = 125_000;
+/** Shorter than this, a PDF's text layer is a scan's stray words, not the letter. */
+const MIN_PDF_TEXT = 200;
 
 export const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.txt,application/pdf,image/png,image/jpeg,image/webp,text/plain";
 
@@ -80,8 +83,10 @@ export async function extractFile(
       form.append("pages", await compressImage(file), "page-1.jpg");
     } else {
       const { pages, text } = await preparePdf(file);
-      pages.forEach((page, i) => form.append("pages", page, `page-${i + 1}.jpg`));
-      if (text) form.append("text", text);
+      // A PDF with a real text layer is read from its text alone (the path the benchmark measured: $0 error on
+      // 20 PDFs). Page images go only for scans, where there is no text to read.
+      if (text && text.trim().length >= MIN_PDF_TEXT) form.append("text", text);
+      else pages.forEach((page, i) => form.append("pages", page, `page-${i + 1}.jpg`));
     }
   } catch (e) {
     if (e instanceof UserError) return { ok: false, fileName: file.name, message: e.message };

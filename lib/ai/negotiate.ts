@@ -8,12 +8,37 @@ import "server-only";
 import type { NegotiateRequest, NegotiateResponse, OfferAnalysis } from "@/lib/contracts";
 import { chatText, isMock } from "@/lib/ai/adaption";
 import { compareOffers, matchAsk } from "@/lib/engine";
+import * as z from "zod";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export type Facts = Record<string, string>;
 
 /** Every number the letter is allowed to mention, already formatted. */
+const money = z.number().finite();
+/** The parts of an analysis the letter reads. The rest passes through untouched. */
+const offerShape = z.looseObject({
+  id: z.string().min(1).max(100),
+  school: z.string().trim().min(1).max(200),
+  netPriceGao: money,
+  totals: z.looseObject({ gift: money }),
+  fourYear: z.looseObject({ totalNetPrice: money, netPriceByYear: z.array(money).min(1).max(8) }),
+});
+const requestShape = z.object({
+  target: offerShape,
+  competitors: z.array(offerShape).max(10),
+  student: z
+    .object({ major: z.string().optional(), circumstance: z.string().optional() })
+    .optional()
+    .transform((s) => ({ major: s?.major?.trim().slice(0, 80) || undefined, circumstance: s?.circumstance?.trim().slice(0, 600) || undefined })),
+});
+
+/** Validates a request body from the public route; null if it is not a usable request. */
+export function parseNegotiateRequest(body: unknown): NegotiateRequest | null {
+  const r = requestShape.safeParse(body);
+  return r.success ? (r.data as unknown as NegotiateRequest) : null;
+}
+
 export function buildFacts(target: OfferAnalysis, competitors: OfferAnalysis[]): Facts {
   const facts: Facts = {
     target_school: target.school,
@@ -51,7 +76,11 @@ export function fillFacts(text: string, facts: Facts): { text: string; used: str
 }
 
 /** True if the model wrote a digit outside placeholders (it must not invent numbers). */
-export const hasRawNumbers = (text: string) => /\d/.test(text.replace(/\{\{\w+\}\}/g, ""));
+/** Digits or spelled-out amounts ("fifty thousand dollars", "ten percent") outside the placeholders. */
+export const hasRawNumbers = (text: string) => {
+  const prose = text.replace(/\{\{\w+\}\}/g, "");
+  return /\d/.test(prose) || /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|percent)\b/i.test(prose);
+};
 
 const TEMPLATE_INTRO = `Dear {{target_school}} Financial Aid Office,
 
@@ -68,12 +97,15 @@ Thank you for your time.
 Sincerely,
 [Your name]`;
 
-const QUESTIONS = [
-  "Which of my grants renew every year, and what conditions apply?",
-  "Does the cost of attendance include housing, books, transportation and personal expenses?",
-  "Will an outside scholarship reduce my grants or my loans first?",
-  "Is the Parent PLUS loan required to enroll, or optional?",
-];
+/** Questions for the aid office; the Parent PLUS one only when the offer has a Parent PLUS loan. */
+function questionsFor(target: OfferAnalysis): string[] {
+  return [
+    "Which of my grants renew every year, and what conditions apply?",
+    "Does the cost of attendance include housing, books, transportation and personal expenses?",
+    "Will an outside scholarship reduce my grants or my loans first?",
+    ...(target.totals?.loan_parent > 0 ? ["Is the Parent PLUS loan required to enroll, or optional?"] : []),
+  ];
+}
 
 export function templateLetter(req: NegotiateRequest): NegotiateResponse {
   const facts = buildFacts(req.target, req.competitors);
@@ -84,7 +116,7 @@ export function templateLetter(req: NegotiateRequest): NegotiateResponse {
   if (req.student.circumstance) blocks.push(`I would also like you to know about my situation: ${req.student.circumstance}`);
   blocks.push(TEMPLATE_END);
   const { text, used } = fillFacts(blocks.join("\n\n"), facts);
-  return { letter: text, questions: QUESTIONS, factsUsed: used, mock: true };
+  return { letter: text, questions: questionsFor(req.target), factsUsed: used, mock: true };
 }
 
 /** What each fact means, for the model. The model sees ids and meanings, never the values. */
@@ -159,5 +191,5 @@ export async function negotiate(req: NegotiateRequest): Promise<NegotiateRespons
     return templateLetter(req);
   }
   const { text: letter, used } = fillFacts(text, facts);
-  return { letter, questions: QUESTIONS, factsUsed: used, mock: false };
+  return { letter, questions: questionsFor(req.target), factsUsed: used, mock: false };
 }

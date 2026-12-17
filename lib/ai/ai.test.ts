@@ -75,6 +75,8 @@ describe("appeal letter", () => {
   it("rejects model text that writes numbers itself", () => {
     expect(hasRawNumbers("You offered {{target_grants}}.")).toBe(false);
     expect(hasRawNumbers("You offered $5.5k.")).toBe(true);
+    expect(hasRawNumbers("an extra fifty thousand dollars")).toBe(true);
+    expect(hasRawNumbers("over four years, we hope you can help")).toBe(false);
   });
   it("marks placeholders it cannot fill", () => {
     expect(fillFacts("{{nope}}", {}).missing).toEqual(["nope"]);

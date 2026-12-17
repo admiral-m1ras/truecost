@@ -5,9 +5,13 @@
  * Without SCORECARD_API_KEY the demo schools come from fixtures/scorecard (source: "cache").
  */
 import { getSchool, searchSchools } from "@/lib/scorecard";
+import { clientIp, scorecardLimiter } from "@/lib/ai/rateLimit";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
+  // Each new query spends the shared api.data.gov quota (about 1,000 calls an hour).
+  const gate = scorecardLimiter.take(clientIp(request));
+  if (!gate.ok) return Response.json({ error: gate.message }, { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } });
   const q = params.get("q");
   if (q !== null) return Response.json(await searchSchools(q));
 

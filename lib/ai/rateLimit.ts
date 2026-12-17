@@ -23,7 +23,7 @@ export function createLimiter(perIp: number, perDay: number): Limiter {
       if (recent.length >= perIp) {
         const retryAfterSec = Math.ceil((recent[0] + WINDOW_MS - now) / 1000);
         hits.set(ip, recent);
-        return { ok: false, retryAfterSec, message: `Too many letters from this device. Try again in ${Math.ceil(retryAfterSec / 60)} min.` };
+        return { ok: false, retryAfterSec, message: `Too many requests from this device. Try again in ${Math.ceil(retryAfterSec / 60)} min.` };
       }
       recent.push(now);
       hits.set(ip, recent);
@@ -47,3 +47,5 @@ const envInt = (name: string, fallback: number) => {
 
 export const extractLimiter = createLimiter(envInt("EXTRACT_PER_IP", 24), envInt("EXTRACT_PER_DAY", 600));
 export const negotiateLimiter = createLimiter(envInt("NEGOTIATE_PER_IP", 12), envInt("NEGOTIATE_PER_DAY", 300));
+/** College search types as you go, so the per-IP window is wider; the day cap keeps us under api.data.gov's quota. */
+export const scorecardLimiter = createLimiter(envInt("SCORECARD_PER_IP", 120), envInt("SCORECARD_PER_DAY", 20_000));
