@@ -9,7 +9,7 @@
 
 ## 2. Категория строки (`classifyItem`)
 Порядок проверки важен.
-1. **Если в названии есть слово `loan`, строка — кредит**, даже если там же стоят слова scholarship или grant (пример: «Nursing Scholarship Loan»). Какой кредит:
+1. **Если в названии есть слово `loan` или `loans` (целым словом: «Sloan Scholarship» — не кредит; «No-Loan Grant», «Loan Replacement Grant», «Loan-Free Scholarship» — гранты), строка — кредит**, даже если там же стоят слова scholarship или grant (пример: «Nursing Scholarship Loan»). Какой кредит:
    - слова Parent PLUS → `loan_parent`;
    - слова частного кредита (`private_loan` в `aidTypes.ts`) → `loan_private`;
    - иначе → `loan_student`.
@@ -31,8 +31,9 @@
 - Если `coa.period = "term"`, умножаем на `termsPerYear`.
 - **Подстановка (флаг MISSING_INDIRECT).** Касается строк `housingFood`, `books`, `transportation` и `personal`. В тексте флага пиши названия строк по-человечески (`COA_LABEL` в `lib/client/category.ts`), а не ключи.
   - Подставляем каждую пустую из них из `assumptions.imputedIndirect`, **только если строка `other` тоже пуста**: непустая `other` может их покрывать.
+  - **Если письмо напечатало только итог `coa.total`, а все строки пусты, ничего не подставляем:** итог уже включает расходы на жизнь.
   - Тогда `coa.imputed = true`, а `coa.missing` перечисляет подставленные строки в этом порядке.
-  - Для реального колледжа жильё подставляет Scorecard (`roomBoard`, S7).
+  - Подставляем всегда `DEFAULT_ASSUMPTIONS`; Scorecard `roomBoard` пока не используется (следующий шаг).
 - `coa.total = letterCoa + сумма подставленных`.
 
 ## 4. Цена по GAO
@@ -41,6 +42,7 @@
 
 ## 5. Разбор занижения (`understatement`)
 Если в письме нет «вы платите» (`stated.netCost = null`), `understatement = null`. Иначе:
+- Если `coa.period = "term"`, напечатанные `stated.netCost` и `stated.totalAid` тоже за семестр: умножаем их на `termsPerYear`.
 - `total = netPriceGao − stated.netCost`.
 - `indirectOmitted = coa.total − letterCoa` — подставленные расходы.
 - Сколько письмо вычло из своей стоимости: `X = letterCoa − stated.netCost`. Пусть G — гранты, E — work-study, L — все кредиты (студента, родителя, частные). Сравниваем X по порядку с G+E+L, G+L, G+E, G с допуском ±$1:
@@ -52,7 +54,7 @@
 ## 6. Флаги
 | Код | Когда | Важность | Сумма | Источник |
 |---|---|---|---|---|
-| LOAN_IN_AWARD | Кредиты есть, и (`loansSubtracted > 0` или `stated.totalAid ≥ G + L − 1`) | high | L | `SOURCES.gaoNetPrice` |
+| LOAN_IN_AWARD | Кредиты есть, и `loansSubtracted > 0`; а если «вы платите» не напечатано — `stated.totalAid > G + E + 1` или `stated.totalAid = G + L ± 1` | high | L | `SOURCES.gaoNetPrice` |
 | PARENT_PLUS | Есть строка `loan_parent` | high | сумма за год | `SOURCES.parentPlus` |
 | PLUS_OVER_CAP | Parent PLUS выходит за лимиты OBBBA для новых студентов с 01.07.2026: больше $20,000 в год или больше $65,000 за все годы | medium | разрыв: сколько семье искать сверх лимита за все годы | `SOURCES.parentPlus` |
 | MISSING_INDIRECT | `coa.imputed` | medium | `indirectOmitted` | `SOURCES.costOfAttendance` |

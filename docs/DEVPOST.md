@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Copy each block into the matching Devpost field. Add the video link at the bottom before submitting.
+Copy each block into the matching Devpost field.
 
 ---
 
@@ -26,7 +26,7 @@ Every spring, high school seniors compare financial aid letters to decide where 
 In the demo, Whitmore University's letter says **$15,500 a year**. TrueCost finds $18,500 of loans counted as aid, $13,000 of it Parent PLUS, and $19,000 of missing living costs. The real price is **$55,500 a year**. Over four years Whitmore costs **$237,149**, which is **$155,042 more** than the school that looked more expensive. It also leaves the parents **$52,000 of debt** at $470 a month for 20 years.
 
 ## How we built it
-- **Reading (AI).** A Next.js 16 server route sends each letter to **`gemma-4-31b-it` hosted on Adaption** through its OpenAI-compatible chat completions API, with a strict JSON schema. PDFs go as their text layer, photos as images. A zod check catches bad JSON, and the model then retries once with its own answer and the error. We also check that each line's quoted evidence really appears in the letter's text, and highlight the lines where it doesn't.
+- **Reading (AI).** A Next.js 16 server route sends each letter to **`gemma-4-31b-it` hosted on Adaption** through its OpenAI-compatible chat completions API, with a strict JSON schema. A PDF goes as its text layer (as page images only when it is a scan), photos as images. A zod check catches bad JSON, and the model then retries once with its own answer and the error. We also check that each line's quoted evidence really appears in the letter's text and shows that line's amount, and highlight the lines where it doesn't.
 - **Deciding (no AI).** A deterministic TypeScript engine (`lib/engine`) does all the math:
   - it classifies every line by keyword rules;
   - it fills in missing indirect costs;
@@ -34,37 +34,37 @@ In the demo, Whitmore University's letter says **$15,500 a year**. TrueCost find
   - it projects four years with cost growth and first-year-only grants;
   - it computes debt and payments with the 2026 federal loan rules: the new Parent PLUS cap and the Tiered Standard repayment plan.
 
-  A 25-case spec pins the demo numbers.
+  45 engine tests, including a spec that pins every demo number.
 - **Data.** The College Scorecard API (U.S. Department of Education) gives program-level graduate debt and first-year earnings. **Adaption Invent** generated 1,000 aid-line examples (label → type). After validation we kept 287 clean pairs and used them to extend the engine's keyword table.
 - **Benchmark.** A Python generator writes 60 letters from numbers first, so the truth is exact: 20 text, 20 PDF and 20 phone photos, in 3 layouts including a College Financing Plan. We compare TrueCost with the same model given one prompt.
 - **Stack.** Next.js, React, TypeScript, Tailwind, zod, Recharts, pdf.js, Vitest, Python, the Adaption API and Invent, the College Scorecard API.
 
 ## How we used Adaption
 - **Extraction runs on an Adaption-hosted model.** We timed five Adaption models on the same letter and picked `gemma-4-31b-it`: 6–10 s with correct amounts, against about 70 s for a reasoning model.
-- **Invent built our training data.** 1,000 generated aid-line labels. With them, keyword classification of aid lines rose from **89.2% to 97.3%** on the benchmark letters, and from 83.9% to 86.7% on held-out Invent labels.
+- **Invent gave the rules a labelled dataset.** 1,000 generated aid-line labels, 287 clean after validation. Keywords learned from them automatically raised keyword classification of aid lines from **89.8% to 97.9%** on the benchmark letters, and from 85.3% to 88.1% on held-out Invent labels.
 - **The appeal letter is written by the Adaption model with placeholders only.** The server fills in the numbers and rejects any draft that contains a digit.
-- **The whole 60-letter benchmark cost 0.037 Adaption credits**, about 0.0006 per letter.
+- **The whole 60-letter benchmark cost 0.035 Adaption credits**, about 0.0005 per letter.
 
 ## Does it work?
 | 60 test letters (20 text, 20 PDF, 20 photos) | TrueCost | Same model, one prompt |
 |---|---|---|
-| Net price exact to $1 | **59 / 60** | 13 / 60 |
-| Mean error of the net price | **$53** | $11,577 |
-| "You pay" that quietly subtracts loans: caught | **25 / 26** | 0 / 26 |
-| Parent PLUS loan found | 20 / 21 | 21 / 21 |
+| Net price exact to $1 | **60 / 60** | 13 / 60 |
+| Mean error of the net price | **$0** | $11,063 |
+| "You pay" that quietly subtracts loans: caught | **26 / 26** | 1 / 26 |
+| Parent PLUS loan found | 21 / 21 | 21 / 21 |
 
-The one-prompt baseline *sees* the loans, but it repeats the letter's own "you pay" anyway. Separating reading from rules is what fixes the number. All our errors on the net price come from photos: $0 on text and PDF, $158 on photos.
+The one-prompt baseline *sees* the loans, but it repeats the letter's own "you pay" anyway. Separating reading from rules is what fixes the number. Our first run (15.12) scored 59/60 with three misses, which we fixed and explain in `eval/README.md`. The letters are synthetic, so a perfect score means these layouts are handled, not that real letters never trip it.
 
 ## Challenges we ran into
 - **A reasoning model spent its whole answer budget on thinking** and returned empty JSON. We measured five models and switched to one that doesn't need to think to read a table.
 - **Under a strict schema, the model sometimes stopped before the last key** and padded with spaces until the token limit. We repair truncated JSON and lowered the limit. Mismatched PDF and photo reads went from 5 of 6 to 0.
-- **No hosted model accepted a raw PDF**, so the server and the browser send its text layer instead.
+- **No hosted model accepted a raw PDF**, so we send its text layer instead, and page images only for scans.
 - **Invent's raw output was noisy**: 287 of 1,000 rows survived validation. We built a validator before trusting it.
 - **Aid letters can't be shared publicly**, so we generate letters with known truth. We'd rather publish an honest number on synthetic letters than a pretty one on three hand-picked ones.
 
 ## Accomplishments that we're proud of
-- The model only reads. Every number a family sees comes from rules with a cited source, and the appeal letter can't invent a figure.
-- A measured result against a fair baseline on the same model, not a claim.
+- The model only reads. Every number a family sees comes from rules with a cited source, and the appeal letter can't write a number of its own: drafts with digits or spelled-out amounts are rejected.
+- A measured result against a one-prompt baseline on the same model, not a claim.
 - The whole flow works end to end: upload, review, X-Ray, compare and appeal. It runs on phones too, with no horizontal scrolling at 375 px.
 
 ## What we learned
@@ -73,7 +73,7 @@ The one-prompt baseline *sees* the loans, but it repeats the letter's own "you p
 
 ## What's next
 - Test on real letters donated with consent and redacted, and publish the accuracy on them.
-- Support the U.S. Department of Education's College Financing Plan layout directly, and add Spanish.
+- Test on real College Financing Plans and award letters shared by families, and add Spanish.
 - A counselor mode for high school and nonprofit advisers who review dozens of offers each spring.
 - Retry with backoff on rate limits, and streaming extraction to cut latency.
 

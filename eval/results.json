@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:27:24.511Z",
+  "generatedAt": "2026-12-16T20:21:29.404Z",
   "dataset": {
     "letters": 60,
     "seed": 20271215,
@@ -17,27 +17,27 @@
     "letters": 60,
     "ours": {
       "extracted": 60,
-      "retried": 5,
-      "netPriceMAE": 53,
-      "netPriceExactPct": 98.3,
-      "allLinesExactPct": 96.7,
-      "hiddenLoansRecallPct": 96.2,
-      "loanFlagOnHonestLettersPct": 4.3,
-      "parentPlusRecallPct": 95.2,
+      "retried": 3,
+      "netPriceMAE": 0,
+      "netPriceExactPct": 100,
+      "allLinesExactPct": 100,
+      "hiddenLoansRecallPct": 100,
+      "loanFlagOnHonestLettersPct": 0,
+      "parentPlusRecallPct": 100,
       "parentPlusFalsePct": 0,
-      "meanSeconds": 16
+      "meanSeconds": 11
     },
     "naive": {
       "answered": 60,
-      "netPriceMAE": 11577,
+      "netPriceMAE": 11063,
       "netPriceExactPct": 21.7,
-      "netPriceMAEvsPrintedCost": 7843,
-      "tookStatedNumberPct": 100,
+      "netPriceMAEvsPrintedCost": 7363,
+      "tookStatedNumberPct": 98,
       "hiddenLoansNoticedPct": 100,
-      "hiddenLoansNotFooledPct": 0,
+      "hiddenLoansNotFooledPct": 3.8,
       "parentPlusRecallPct": 100,
       "parentPlusFalsePct": 0,
-      "meanSeconds": 3
+      "meanSeconds": 1
     },
     "counts": {
       "hidden": 26,
@@ -50,15 +50,15 @@
       "letters": 20,
       "ours": {
         "extracted": 20,
-        "retried": 2,
+        "retried": 1,
         "netPriceMAE": 0,
         "netPriceExactPct": 100,
-        "allLinesExactPct": 95,
+        "allLinesExactPct": 100,
         "hiddenLoansRecallPct": 100,
-        "loanFlagOnHonestLettersPct": 12.5,
-        "parentPlusRecallPct": 83.3,
+        "loanFlagOnHonestLettersPct": 0,
+        "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 14
+        "meanSeconds": 11
       },
       "naive": {
         "answered": 20,
@@ -70,7 +70,7 @@
         "hiddenLoansNotFooledPct": 0,
         "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 3
+        "meanSeconds": 1
       },
       "counts": {
         "hidden": 10,
@@ -90,19 +90,19 @@
         "loanFlagOnHonestLettersPct": 0,
         "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 13
+        "meanSeconds": 12
       },
       "naive": {
         "answered": 20,
-        "netPriceMAE": 13030,
+        "netPriceMAE": 11490,
         "netPriceExactPct": 20,
-        "netPriceMAEvsPrintedCost": 10730,
-        "tookStatedNumberPct": 100,
+        "netPriceMAEvsPrintedCost": 9290,
+        "tookStatedNumberPct": 92.9,
         "hiddenLoansNoticedPct": 100,
-        "hiddenLoansNotFooledPct": 0,
+        "hiddenLoansNotFooledPct": 12.5,
         "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 2
+        "meanSeconds": 1
       },
       "counts": {
         "hidden": 8,
@@ -114,27 +114,27 @@
       "letters": 20,
       "ours": {
         "extracted": 20,
-        "retried": 2,
-        "netPriceMAE": 158,
-        "netPriceExactPct": 95,
-        "allLinesExactPct": 95,
-        "hiddenLoansRecallPct": 87.5,
+        "retried": 1,
+        "netPriceMAE": 0,
+        "netPriceExactPct": 100,
+        "allLinesExactPct": 100,
+        "hiddenLoansRecallPct": 100,
         "loanFlagOnHonestLettersPct": 0,
         "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 20
+        "meanSeconds": 10
       },
       "naive": {
         "answered": 20,
-        "netPriceMAE": 10203,
+        "netPriceMAE": 10200,
         "netPriceExactPct": 25,
-        "netPriceMAEvsPrintedCost": 5503,
+        "netPriceMAEvsPrintedCost": 5500,
         "tookStatedNumberPct": 100,
         "hiddenLoansNoticedPct": 100,
         "hiddenLoansNotFooledPct": 0,
         "parentPlusRecallPct": 100,
         "parentPlusFalsePct": 0,
-        "meanSeconds": 5
+        "meanSeconds": 2
       },
       "counts": {
         "hidden": 8,
@@ -204,15 +204,15 @@
     },
     "generatedLetterLines": {
       "n": 333,
-      "baseAccuracyPct": 89.2,
+      "baseAccuracyPct": 89.8,
       "extendedAccuracyPct": 97.9,
-      "curatedAccuracyPct": 97.3
+      "curatedAccuracyPct": 97.9
     },
     "inventHeldOut": {
       "n": 143,
-      "baseAccuracyPct": 83.9,
+      "baseAccuracyPct": 85.3,
       "extendedAccuracyPct": 88.1,
-      "curatedAccuracyPct": 86.7
+      "curatedAccuracyPct": 88.1
     },
     "misses": {
       "base": [
@@ -228,10 +228,8 @@
         "Badger Honor Fellowship -> merit_scholarship",
         "Beijing University Graduate Stipend (Non-Repayable) -> institutional_grant",
         "Student Employment Award -> work_study",
-        "Private Education Loan -> private_loan",
         "Departmental Fellowship -> institutional_grant",
         "WS-Job -> work_study",
-        "Fixed-Rate Private Education Loan -> private_loan",
         "Future-Dated Disbursement Loan -> private_loan",
         "Makerere University Student Aid Fund -> institutional_grant",
         "Borsa di Studio Regionale (Lazio) -> state_grant",
@@ -244,20 +242,20 @@
   },
   "cost": {
     "model": "gemma-4-31b-it",
-    "wallSeconds": 564,
+    "wallSeconds": 398,
     "concurrency": 2,
     "ours": {
-      "calls": 65,
-      "rateLimited": 0,
-      "prompt": 37443,
-      "completion": 91361,
-      "credits": 0.0344
+      "calls": 63,
+      "rateLimited": 1,
+      "prompt": 36240,
+      "completion": 86265,
+      "credits": 0.0326
     },
     "naive": {
       "calls": 60,
       "rateLimited": 0,
-      "prompt": 19097,
-      "completion": 1789,
+      "prompt": 19096,
+      "completion": 1782,
       "credits": 0.0023
     }
   },
@@ -278,7 +276,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5450,
+        "ms": 19614,
         "netPrice": 20050,
         "loanInAward": true,
         "parentPlus": false,
@@ -345,7 +343,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 8916,
+        "ms": 1780,
         "netCost": 9750,
         "totalLoans": 10300,
         "hasParentPlus": false
@@ -366,7 +364,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5391,
+        "ms": 21726,
         "netPrice": 65100,
         "loanInAward": true,
         "parentPlus": true,
@@ -391,7 +389,7 @@
               "label": "Ohio College Opportunity Grant",
               "amount": 6300,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Ohio College Opportunity Grant ................ $6,300"
@@ -400,7 +398,7 @@
               "label": "Trustee Scholarship",
               "amount": 8350,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "merit_scholarship",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.5 or higher",
               "evidence": "Trustee Scholarship ........................... $8,350"
@@ -451,7 +449,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 755,
+        "ms": 649,
         "netCost": 38750,
         "totalLoans": 24550,
         "hasParentPlus": true
@@ -472,7 +470,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25841,
+        "ms": 3739,
         "netPrice": 32455,
         "loanInAward": true,
         "parentPlus": false,
@@ -500,7 +498,7 @@
               "typeGuess": "pell",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Pell Grant .................... $7,395"
+              "evidence": "Fed Pell Grant .................................... $7,395"
             },
             {
               "label": "Cedar Tuition Grant",
@@ -509,7 +507,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Cedar Tuition Grant ................. $16,950"
+              "evidence": "Cedar Tuition Grant ................................. $16,950"
             },
             {
               "label": "Presidential Scholarship",
@@ -518,7 +516,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.5 or higher",
-              "evidence": "Presidential Scholarship ............. $11,500\n(renewable with a cumulative GPA of 3.5 or higher)"
+              "evidence": "Presidential Scholarship ............................. $11,500\n(renewable with a cumulative GPA of 3.5 or higher)"
             },
             {
               "label": "Enrollment Incentive (year 1)",
@@ -527,7 +525,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "no",
               "condition": null,
-              "evidence": "Enrollment Incentive (year 1) ......... $3,600\n(first year only)"
+              "evidence": "Enrollment Incentive (year 1) ....................... $3,600\n(first year only)"
             },
             {
               "label": "Work-Study (estimated earnings)",
@@ -536,7 +534,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Work-Study (estimated earnings) ...... $2,650"
+              "evidence": "Work-Study (estimated earnings) ...................... $2,650"
             },
             {
               "label": "Federal Direct Subsidized Loan",
@@ -545,7 +543,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Direct Subsidized Loan ....... $3,500"
+              "evidence": "Federal Direct Subsidized Loan ..................... $3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -554,7 +552,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan ................... $2,000"
+              "evidence": "Direct Unsub Loan ................................... $2,000"
             },
             {
               "label": "Alternative Loan (private lender)",
@@ -563,7 +561,7 @@
               "typeGuess": "private_loan",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Alternative Loan (private lender) .... $3,300"
+              "evidence": "Alternative Loan (private lender) ................... $3,300"
             }
           ],
           "stated": {
@@ -575,8 +573,8 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2551,
-        "netCost": 1995,
+        "ms": 1449,
+        "netCost": 2005,
         "totalLoans": 7300,
         "hasParentPlus": false
       }
@@ -596,7 +594,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 12310,
+        "ms": 1962,
         "netPrice": 57200,
         "loanInAward": true,
         "parentPlus": false,
@@ -663,7 +661,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3400,
+        "ms": 617,
         "netCost": 49050,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -684,7 +682,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25299,
+        "ms": 18463,
         "netPrice": 8855,
         "loanInAward": true,
         "parentPlus": false,
@@ -769,8 +767,8 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3534,
-        "netCost": 37000,
+        "ms": 615,
+        "netCost": 350,
         "totalLoans": 8500,
         "hasParentPlus": false
       }
@@ -790,7 +788,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25043,
+        "ms": 18908,
         "netPrice": 28000,
         "loanInAward": true,
         "parentPlus": false,
@@ -866,7 +864,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1905,
+        "ms": 940,
         "netCost": 1000,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -887,7 +885,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6174,
+        "ms": 19031,
         "netPrice": 63350,
         "loanInAward": false,
         "parentPlus": false,
@@ -941,7 +939,7 @@
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": "first year only",
+              "condition": "first year only - first year only",
               "evidence": "Welcome Grant - first year only - first year only\t$3,250"
             },
             {
@@ -973,7 +971,7 @@
             }
           ],
           "stated": {
-            "totalAid": 18000,
+            "totalAid": null,
             "netCost": 63350,
             "netCostLabel": null
           }
@@ -981,7 +979,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1908,
+        "ms": 618,
         "netCost": 63350,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -1002,7 +1000,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 24227,
+        "ms": 5109,
         "netPrice": 71200,
         "loanInAward": false,
         "parentPlus": true,
@@ -1038,7 +1036,7 @@
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": "first year only - first year only",
+              "condition": "first year only",
               "evidence": "Welcome Grant - first year only - first year only $1,200"
             },
             {
@@ -1081,13 +1079,13 @@
           "stated": {
             "totalAid": null,
             "netCost": 71200,
-            "netCostLabel": null
+            "netCostLabel": "Net Price"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 1644,
+        "ms": 655,
         "netCost": 71200,
         "totalLoans": 19950,
         "hasParentPlus": true
@@ -1108,12 +1106,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5650,
+        "ms": 26844,
         "netPrice": 7250,
         "loanInAward": false,
         "parentPlus": false,
         "linesExact": true,
-        "retried": false,
+        "retried": true,
         "offer": {
           "school": "Ironwood College",
           "academicYear": "2027-2028",
@@ -1133,7 +1131,7 @@
               "label": "Pell Grant",
               "amount": 4250,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "pell",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Pell Grant $4,250"
@@ -1178,13 +1176,13 @@
           "stated": {
             "totalAid": 24100,
             "netCost": 7250,
-            "netCostLabel": "Net Price: $7,250 (cost of attendance minus grants and scholarships)"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 3709,
+        "ms": 1432,
         "netCost": 7250,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -1205,7 +1203,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 24065,
+        "ms": 6890,
         "netPrice": 49000,
         "loanInAward": true,
         "parentPlus": true,
@@ -1241,7 +1239,7 @@
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": "(first year only)",
+              "condition": "first year only",
               "evidence": "Enrollment Incentive (year 1) ................. $1,850"
             },
             {
@@ -1293,13 +1291,13 @@
           "stated": {
             "totalAid": 22950,
             "netCost": 27500,
-            "netCostLabel": null
+            "netCostLabel": "Amount You Owe"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 8075,
+        "ms": 1086,
         "netCost": 27500,
         "totalLoans": 14500,
         "hasParentPlus": true
@@ -1320,7 +1318,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 3715,
+        "ms": 4881,
         "netPrice": 39250,
         "loanInAward": true,
         "parentPlus": false,
@@ -1396,7 +1394,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3216,
+        "ms": 626,
         "netCost": 8600,
         "totalLoans": 11650,
         "hasParentPlus": false
@@ -1417,7 +1415,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25020,
+        "ms": 7054,
         "netPrice": 49550,
         "loanInAward": true,
         "parentPlus": true,
@@ -1454,7 +1452,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
-              "evidence": "Dean's Scholarship ........................ $11,150\n(renewable with a cumulative GPA of 3.25 or higher)"
+              "evidence": "Dean's Scholarship ..................... $11,150\n(renewable with a cumulative GPA of 3.25 or higher)"
             },
             {
               "label": "Welcome Grant",
@@ -1472,7 +1470,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "FWS .................................... $1,250"
+              "evidence": "FWS ................................... $1,250"
             },
             {
               "label": "Federal Direct Subsidized Loan",
@@ -1481,7 +1479,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Direct Subsidized Loan ............ $3,500"
+              "evidence": "Federal Direct Subsidized Loan ........... $3,500"
             },
             {
               "label": "Federal Direct Unsubsidized Loan",
@@ -1505,13 +1503,13 @@
           "stated": {
             "totalAid": 44400,
             "netCost": 23000,
-            "netCostLabel": null
+            "netCostLabel": "Amount You Owe"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 1509,
+        "ms": 1909,
         "netCost": 23000,
         "totalLoans": 25300,
         "hasParentPlus": true
@@ -1532,7 +1530,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 7412,
+        "ms": 3892,
         "netPrice": 48855,
         "loanInAward": true,
         "parentPlus": false,
@@ -1560,7 +1558,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Pell Grant\t$3,698\t$3,698\t7,395"
+              "evidence": "Fed Pell Grant $3,698 $3,698 $7,395"
             },
             {
               "label": "Marlow Grant",
@@ -1569,7 +1567,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Marlow Grant\t$1,500\t$1,500\t3,000"
+              "evidence": "Marlow Grant $1,500 $1,500 $3,000"
             },
             {
               "label": "Welcome Grant",
@@ -1578,7 +1576,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "no",
               "condition": "first year only",
-              "evidence": "Welcome Grant - first year only (first year only)\t$300\t$300\t600"
+              "evidence": "Welcome Grant - first year only (first year only) $300 $300 $600"
             },
             {
               "label": "Work-Study",
@@ -1587,7 +1585,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Work-Study (estimated earnings)\t$1,075\t$1,075\t2,150"
+              "evidence": "Work-Study (estimated earnings) $1,075 $1,075 $2,150"
             },
             {
               "label": "Fed Direct Subsidized",
@@ -1596,7 +1594,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Subsidized\t$1,600\t$1,600\t3,200"
+              "evidence": "Fed Direct Subsidized $1,600 $1,600 $3,200"
             },
             {
               "label": "Fed Direct Unsub",
@@ -1605,19 +1603,19 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Unsub\t$1,150\t$1,150\t2,300"
+              "evidence": "Fed Direct Unsub $1,150 $1,150 $2,300"
             }
           ],
           "stated": {
             "totalAid": 18645,
             "netCost": 22205,
-            "netCostLabel": "Amount You Owe"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 761,
+        "ms": 731,
         "netCost": 22205,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -1638,7 +1636,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 24631,
+        "ms": 20318,
         "netPrice": 14655,
         "loanInAward": true,
         "parentPlus": true,
@@ -1732,9 +1730,9 @@
       },
       "naive": {
         "ok": true,
-        "ms": 836,
-        "netCost": 5,
-        "totalLoans": 10100,
+        "ms": 654,
+        "netCost": 11155,
+        "totalLoans": 5500,
         "hasParentPlus": true
       }
     },
@@ -1753,12 +1751,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 41557,
+        "ms": 21779,
         "netPrice": 7705,
         "loanInAward": true,
         "parentPlus": false,
         "linesExact": true,
-        "retried": true,
+        "retried": false,
         "offer": {
           "school": "Oakmont University",
           "academicYear": "2027-2028",
@@ -1807,7 +1805,7 @@
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": "first year only (first year only)",
+              "condition": "first year only",
               "evidence": "Welcome Grant - first year only (first year only) $1,925 $1,925 $3,850"
             },
             {
@@ -1832,7 +1830,7 @@
               "label": "University Loan",
               "amount": 1150,
               "period": "year",
-              "typeGuess": "private_loan",
+              "typeGuess": "institutional_loan",
               "renewable": "unknown",
               "condition": null,
               "evidence": "University Loan $575 $575 $1,150"
@@ -1841,13 +1839,13 @@
           "stated": {
             "totalAid": 34845,
             "netCost": 1055,
-            "netCostLabel": "Your Estimated Cost After Aid"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 4419,
+        "ms": 1896,
         "netCost": 1055,
         "totalLoans": 5150,
         "hasParentPlus": false
@@ -1868,12 +1866,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 28482,
+        "ms": 3569,
         "netPrice": 53550,
         "loanInAward": false,
         "parentPlus": false,
         "linesExact": true,
-        "retried": true,
+        "retried": false,
         "offer": {
           "school": "Pinecrest College",
           "academicYear": "2027-2028",
@@ -1926,7 +1924,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 799,
+        "ms": 666,
         "netCost": 34550,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -1947,7 +1945,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5068,
+        "ms": 4451,
         "netPrice": 47100,
         "loanInAward": false,
         "parentPlus": false,
@@ -1972,7 +1970,7 @@
               "label": "Ohio College Opportunity Grant",
               "amount": 1450,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Ohio College Opportunity Grant $1,450"
@@ -2006,15 +2004,15 @@
             }
           ],
           "stated": {
-            "totalAid": null,
+            "totalAid": 29250,
             "netCost": 47100,
-            "netCostLabel": null
+            "netCostLabel": "Net Price"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 5971,
+        "ms": 772,
         "netCost": 47100,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -2035,7 +2033,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 27024,
+        "ms": 6516,
         "netPrice": 58000,
         "loanInAward": false,
         "parentPlus": true,
@@ -2060,7 +2058,7 @@
               "label": "Cal Grant A",
               "amount": 6000,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Cal Grant A $6,000"
@@ -2123,13 +2121,13 @@
           "stated": {
             "totalAid": 17600,
             "netCost": 58000,
-            "netCostLabel": null
+            "netCostLabel": "Net Price"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 7869,
+        "ms": 935,
         "netCost": 58000,
         "totalLoans": 14850,
         "hasParentPlus": true
@@ -2150,7 +2148,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 8913,
+        "ms": 6737,
         "netPrice": 25100,
         "loanInAward": true,
         "parentPlus": true,
@@ -2175,7 +2173,7 @@
               "label": "Ohio College Opportunity Grant",
               "amount": 2650,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Ohio College Opportunity Grant ................ $2,650"
@@ -2253,7 +2251,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 742,
+        "ms": 1026,
         "netCost": 200,
         "totalLoans": 22050,
         "hasParentPlus": true
@@ -2274,7 +2272,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 4852,
+        "ms": 5620,
         "netPrice": 22705,
         "loanInAward": true,
         "parentPlus": true,
@@ -2353,13 +2351,13 @@
           "stated": {
             "totalAid": 38345,
             "netCost": 1155,
-            "netCostLabel": null
+            "netCostLabel": "Your Estimated Cost After Aid"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 789,
+        "ms": 678,
         "netCost": 1155,
         "totalLoans": 21550,
         "hasParentPlus": true
@@ -2380,7 +2378,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6673,
+        "ms": 3912,
         "netPrice": 45000,
         "loanInAward": false,
         "parentPlus": false,
@@ -2426,7 +2424,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan ........................ $3,550"
+              "evidence": "Direct Unsub Loan ....................... $3,550"
             }
           ],
           "stated": {
@@ -2438,7 +2436,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1926,
+        "ms": 3526,
         "netCost": 45000,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -2459,7 +2457,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 22990,
+        "ms": 3527,
         "netPrice": 22350,
         "loanInAward": true,
         "parentPlus": true,
@@ -2493,7 +2491,7 @@
               "label": "Academic Merit Award",
               "amount": 2000,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "merit_scholarship",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
               "evidence": "Academic Merit Award (renewable: cumulative GPA of 3.25 or higher) $1,000 $1,000 $2,000"
@@ -2535,7 +2533,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1391,
+        "ms": 709,
         "netCost": 12350,
         "totalLoans": 17850,
         "hasParentPlus": true
@@ -2556,12 +2554,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5522,
+        "ms": 40547,
         "netPrice": 62950,
         "loanInAward": true,
         "parentPlus": false,
         "linesExact": true,
-        "retried": false,
+        "retried": true,
         "offer": {
           "school": "Cedar University",
           "academicYear": "2027-2028",
@@ -2617,13 +2615,13 @@
           "stated": {
             "totalAid": 10300,
             "netCost": 52650,
-            "netCostLabel": "Amount You Owe"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 763,
+        "ms": 649,
         "netCost": 52650,
         "totalLoans": 8800,
         "hasParentPlus": false
@@ -2644,7 +2642,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 33793,
+        "ms": 4516,
         "netPrice": 17355,
         "loanInAward": true,
         "parentPlus": false,
@@ -2669,28 +2667,28 @@
               "label": "Pell Grant",
               "amount": 7395,
               "period": "year",
-              "typeGuess": "state_grant",
+              "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Pell Grant $7,395"
+              "evidence": "Pell Grant $3,698 $3,698 $7,395"
             },
             {
               "label": "Federal SEOG",
               "amount": 3000,
               "period": "year",
-              "typeGuess": "state_grant",
+              "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal SEOG $3,000"
+              "evidence": "Federal SEOG $1,500 $1,500 $3,000"
             },
             {
               "label": "Cal Grant A",
               "amount": 7700,
               "period": "year",
-              "typeGuess": "state_grant",
+              "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Cal Grant A $7,700"
+              "evidence": "Cal Grant A $3,850 $3,850 $7,700"
             },
             {
               "label": "Institutional Award",
@@ -2699,7 +2697,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Institutional Award $5,800"
+              "evidence": "Institutional Award $2,900 $2,900 $5,800"
             },
             {
               "label": "Academic Merit Award",
@@ -2708,7 +2706,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
-              "evidence": "Academic Merit Award (renewable: cumulative GPA of 3.25 or higher) $7,850"
+              "evidence": "Academic Merit Award (renewable: cumulative GPA of 3.25 or higher) $3,925 $3,925 $7,850"
             },
             {
               "label": "FWS",
@@ -2717,7 +2715,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "FWS $2,450"
+              "evidence": "FWS $1,225 $1,225 $2,450"
             },
             {
               "label": "Fed Direct Subsidized",
@@ -2726,7 +2724,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Subsidized $3,500"
+              "evidence": "Fed Direct Subsidized $1,750 $1,750 $3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -2735,7 +2733,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan $2,000"
+              "evidence": "Direct Unsub Loan $1,000 $1,000 $2,000"
             }
           ],
           "stated": {
@@ -2747,7 +2745,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3099,
+        "ms": 2530,
         "netCost": 4905,
         "totalLoans": 3500,
         "hasParentPlus": false
@@ -2768,7 +2766,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6923,
+        "ms": 4839,
         "netPrice": 37300,
         "loanInAward": false,
         "parentPlus": false,
@@ -2844,7 +2842,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 6334,
+        "ms": 1062,
         "netCost": 37300,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -2865,7 +2863,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 22922,
+        "ms": 6356,
         "netPrice": 51955,
         "loanInAward": false,
         "parentPlus": false,
@@ -2933,15 +2931,15 @@
             }
           ],
           "stated": {
-            "totalAid": null,
+            "totalAid": 24895,
             "netCost": 51955,
-            "netCostLabel": null
+            "netCostLabel": "Net Price"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 4479,
+        "ms": 610,
         "netCost": 51955,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -2962,7 +2960,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 8649,
+        "ms": 4648,
         "netPrice": 64400,
         "loanInAward": false,
         "parentPlus": true,
@@ -3032,13 +3030,13 @@
           "stated": {
             "totalAid": 7600,
             "netCost": 45400,
-            "netCostLabel": "Net Price"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 3357,
+        "ms": 1964,
         "netCost": 45400,
         "totalLoans": 5500,
         "hasParentPlus": true
@@ -3059,11 +3057,11 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5911,
+        "ms": 19433,
         "netPrice": 29450,
         "loanInAward": true,
-        "parentPlus": false,
-        "linesExact": false,
+        "parentPlus": true,
+        "linesExact": true,
         "retried": false,
         "offer": {
           "school": "Harrow College",
@@ -3120,7 +3118,7 @@
               "label": "Direct PLUS (Parent)",
               "amount": 10550,
               "period": "year",
-              "typeGuess": "direct_unsubsidized",
+              "typeGuess": "parent_plus",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Direct PLUS (Parent) .......................... $10,550"
@@ -3129,13 +3127,13 @@
           "stated": {
             "totalAid": 34850,
             "netCost": 13400,
-            "netCostLabel": "Amount You Owe"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 879,
+        "ms": 1040,
         "netCost": 13400,
         "totalLoans": 16050,
         "hasParentPlus": true
@@ -3156,7 +3154,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 23023,
+        "ms": 18402,
         "netPrice": 49150,
         "loanInAward": true,
         "parentPlus": true,
@@ -3241,7 +3239,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 4097,
+        "ms": 665,
         "netCost": 34600,
         "totalLoans": 14550,
         "hasParentPlus": true
@@ -3262,12 +3260,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 38839,
-        "netPrice": 41250,
-        "loanInAward": false,
+        "ms": 5082,
+        "netPrice": 44400,
+        "loanInAward": true,
         "parentPlus": false,
-        "linesExact": false,
-        "retried": true,
+        "linesExact": true,
+        "retried": false,
         "offer": {
           "school": "Juniper Institute",
           "academicYear": "2027-2028",
@@ -3289,35 +3287,26 @@
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": null,
-              "evidence": "Early Deposit Award (first year only) ................. $550"
-            },
-            {
-              "label": "first year only",
-              "amount": 3150,
-              "period": "year",
-              "typeGuess": "institutional_grant",
-              "renewable": "no",
-              "condition": null,
-              "evidence": "(first year only) ................................... $3,150"
+              "condition": "first year only",
+              "evidence": "Early Deposit Award (first year only) ............ $550"
             },
             {
               "label": "Work-Study",
-              "amount": 5500,
+              "amount": 3150,
               "period": "year",
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Work-Study (estimated earnings) ........................ $5,500"
+              "evidence": "Work-Study (estimated earnings) ............ $3,150"
             },
             {
               "label": "Fed Direct Unsub",
-              "amount": 0,
+              "amount": 5500,
               "period": "year",
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Unsub .........................................."
+              "evidence": "Fed Direct Unsub ............ $5,500"
             }
           ],
           "stated": {
@@ -3329,7 +3318,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 9798,
+        "ms": 1942,
         "netCost": 35750,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -3350,7 +3339,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 49371,
+        "ms": 37361,
         "netPrice": 20300,
         "loanInAward": true,
         "parentPlus": false,
@@ -3444,7 +3433,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3248,
+        "ms": 651,
         "netCost": 10200,
         "totalLoans": 7950,
         "hasParentPlus": false
@@ -3465,7 +3454,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5517,
+        "ms": 3279,
         "netPrice": 25050,
         "loanInAward": true,
         "parentPlus": false,
@@ -3490,7 +3479,7 @@
               "label": "MAP Grant (Illinois)",
               "amount": 1250,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "MAP Grant (Illinois) $625 $625 $1,250"
@@ -3550,7 +3539,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 750,
+        "ms": 644,
         "netCost": 9200,
         "totalLoans": 11350,
         "hasParentPlus": false
@@ -3571,7 +3560,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 11105,
+        "ms": 20812,
         "netPrice": 39150,
         "loanInAward": true,
         "parentPlus": false,
@@ -3656,7 +3645,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 8394,
+        "ms": 1306,
         "netCost": 32200,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -3677,7 +3666,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 7546,
+        "ms": 5506,
         "netPrice": 25405,
         "loanInAward": false,
         "parentPlus": false,
@@ -3771,7 +3760,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1571,
+        "ms": 1049,
         "netCost": 20905,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -3792,7 +3781,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 10288,
+        "ms": 4375,
         "netPrice": 37550,
         "loanInAward": false,
         "parentPlus": true,
@@ -3889,13 +3878,13 @@
           "stated": {
             "totalAid": null,
             "netCost": 37550,
-            "netCostLabel": "Net Price"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 2083,
+        "ms": 655,
         "netCost": 37550,
         "totalLoans": 14200,
         "hasParentPlus": true
@@ -3916,7 +3905,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25487,
+        "ms": 20947,
         "netPrice": 30200,
         "loanInAward": false,
         "parentPlus": false,
@@ -3992,7 +3981,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 5138,
+        "ms": 2258,
         "netCost": 25700,
         "totalLoans": 11850,
         "hasParentPlus": false
@@ -4013,7 +4002,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6203,
+        "ms": 3931,
         "netPrice": 50350,
         "loanInAward": false,
         "parentPlus": true,
@@ -4098,7 +4087,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2794,
+        "ms": 633,
         "netCost": 50350,
         "totalLoans": 23800,
         "hasParentPlus": true
@@ -4119,7 +4108,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5660,
+        "ms": 4703,
         "netPrice": 63400,
         "loanInAward": true,
         "parentPlus": false,
@@ -4144,7 +4133,7 @@
               "label": "Fed Pell Grant",
               "amount": 2100,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Fed Pell Grant ................................ $2,100"
@@ -4195,7 +4184,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2785,
+        "ms": 621,
         "netCost": 54450,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -4216,7 +4205,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6538,
+        "ms": 6614,
         "netPrice": 17950,
         "loanInAward": false,
         "parentPlus": false,
@@ -4247,12 +4236,12 @@
               "evidence": "Stonebridge Grant .................... $6,850"
             },
             {
-              "label": "Early Deposit Award (first year only)",
+              "label": "Early Deposit Award",
               "amount": 1750,
               "period": "year",
               "typeGuess": "institutional_grant",
               "renewable": "no",
-              "condition": null,
+              "condition": "first year only",
               "evidence": "Early Deposit Award (first year only) ..... $1,750"
             },
             {
@@ -4262,7 +4251,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Subsidized ................... $3,500"
+              "evidence": "Fed Direct Subsidized .................... $3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -4271,7 +4260,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan ....................... $2,000"
+              "evidence": "Direct Unsub Loan ........................ $2,000"
             }
           ],
           "stated": {
@@ -4283,7 +4272,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2075,
+        "ms": 924,
         "netCost": 17950,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -4304,7 +4293,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 4384,
+        "ms": 19776,
         "netPrice": 40200,
         "loanInAward": false,
         "parentPlus": false,
@@ -4329,10 +4318,10 @@
               "label": "TEXAS Grant",
               "amount": 3650,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "TEXAS Grant $1,825 $1,825 $3,650"
+              "evidence": "TEXAS Grant\t$1,825\t$1,825\t$3,650"
             },
             {
               "label": "Institutional Award",
@@ -4341,7 +4330,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Institutional Award $5,550 $5,550 $11,100"
+              "evidence": "Institutional Award\t$5,550\t$5,550\t$11,100"
             },
             {
               "label": "Dean's Scholarship",
@@ -4350,7 +4339,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
-              "evidence": "Dean's Scholarship (renewable: cumulative GPA of 3.25 or higher) $6,025 $6,025 $12,050"
+              "evidence": "Dean's Scholarship (renewable: cumulative GPA of 3.25 or higher)\t$6,025\t$6,025\t$12,050"
             },
             {
               "label": "FWS",
@@ -4359,7 +4348,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "FWS $725 $725 $1,450"
+              "evidence": "FWS\t$725\t$725\t$1,450"
             },
             {
               "label": "Federal Direct Subsidized Loan",
@@ -4368,7 +4357,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Direct Subsidized Loan $1,750 $1,750 $3,500"
+              "evidence": "Federal Direct Subsidized Loan\t$1,750\t$1,750\t$3,500"
             },
             {
               "label": "Fed Direct Unsub",
@@ -4377,11 +4366,11 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Unsub $1,000 $1,000 $2,000"
+              "evidence": "Fed Direct Unsub\t$1,000\t$1,000\t$2,000"
             }
           ],
           "stated": {
-            "totalAid": 26800,
+            "totalAid": 33800,
             "netCost": 21200,
             "netCostLabel": null
           }
@@ -4389,7 +4378,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 740,
+        "ms": 626,
         "netCost": 21200,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -4410,7 +4399,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 23803,
+        "ms": 19738,
         "netPrice": 39750,
         "loanInAward": true,
         "parentPlus": true,
@@ -4495,7 +4484,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 690,
+        "ms": 761,
         "netCost": 10850,
         "totalLoans": 25800,
         "hasParentPlus": true
@@ -4516,7 +4505,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 11478,
+        "ms": 5356,
         "netPrice": 57100,
         "loanInAward": true,
         "parentPlus": true,
@@ -4544,16 +4533,16 @@
               "typeGuess": "merit_scholarship",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.5 or higher",
-              "evidence": "Academic Merit Award (renewable: cumulative GPA of 3.5 or higher) $8,950"
+              "evidence": "Academic Merit Award (renewable: cumulative GPA of 3.5 or higher) $4,475 $4,475 $8,950"
             },
             {
               "label": "Enrollment Incentive",
               "amount": 1700,
               "period": "year",
-              "typeGuess": "merit_scholarship",
+              "typeGuess": "institutional_grant",
               "renewable": "no",
               "condition": null,
-              "evidence": "Enrollment Incentive (year 1) (first year only) $1,700"
+              "evidence": "Enrollment Incentive (year 1) (first year only) $850 $850 $1,700"
             },
             {
               "label": "Fed Direct Subsidized",
@@ -4562,7 +4551,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Subsidized $3,500"
+              "evidence": "Fed Direct Subsidized $1,750 $1,750 $3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -4571,7 +4560,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan $2,000"
+              "evidence": "Direct Unsub Loan $1,000 $1,000 $2,000"
             },
             {
               "label": "Federal Parent PLUS Loan",
@@ -4580,7 +4569,7 @@
               "typeGuess": "parent_plus",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Parent PLUS Loan $6,400"
+              "evidence": "Federal Parent PLUS Loan $3,200 $3,200 $6,400"
             }
           ],
           "stated": {
@@ -4592,9 +4581,9 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3726,
-        "netCost": 45150,
-        "totalLoans": 12000,
+        "ms": 890,
+        "netCost": 45195,
+        "totalLoans": 12100,
         "hasParentPlus": true
       }
     },
@@ -4613,9 +4602,9 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5967,
+        "ms": 4845,
         "netPrice": 36250,
-        "loanInAward": true,
+        "loanInAward": false,
         "parentPlus": false,
         "linesExact": true,
         "retried": false,
@@ -4689,7 +4678,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2094,
+        "ms": 621,
         "netCost": 31750,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -4710,7 +4699,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 4238,
+        "ms": 3571,
         "netPrice": 18405,
         "loanInAward": false,
         "parentPlus": true,
@@ -4787,7 +4776,7 @@
             }
           ],
           "stated": {
-            "totalAid": 26595,
+            "totalAid": 38195,
             "netCost": 13905,
             "netCostLabel": null
           }
@@ -4795,7 +4784,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 767,
+        "ms": 624,
         "netCost": 13905,
         "totalLoans": 13900,
         "hasParentPlus": true
@@ -4816,7 +4805,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 14187,
+        "ms": 4867,
         "netPrice": 61200,
         "loanInAward": false,
         "parentPlus": false,
@@ -4841,7 +4830,7 @@
               "label": "Federal Supplemental Educational Opportunity Grant",
               "amount": 500,
               "period": "year",
-              "typeGuess": "pell",
+              "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Federal Supplemental Educational Opportunity Grant $500"
@@ -4892,7 +4881,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2099,
+        "ms": 1879,
         "netCost": 61200,
         "totalLoans": 6750,
         "hasParentPlus": false
@@ -4913,7 +4902,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5085,
+        "ms": 18490,
         "netPrice": 26600,
         "loanInAward": true,
         "parentPlus": false,
@@ -4950,7 +4939,7 @@
               "typeGuess": "merit_scholarship",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
-              "evidence": "Academic Merit Award .......................... $14,900\n    (renewable with a cumulative GPA of 3.25 or higher)"
+              "evidence": "Academic Merit Award .......................... $14,900"
             },
             {
               "label": "Federal Work Study Program",
@@ -4974,13 +4963,13 @@
           "stated": {
             "totalAid": 37850,
             "netCost": 19950,
-            "netCostLabel": "Amount You Owe"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 3181,
+        "ms": 639,
         "netCost": 19950,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5001,7 +4990,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 6956,
+        "ms": 6607,
         "netPrice": 17700,
         "loanInAward": true,
         "parentPlus": false,
@@ -5095,7 +5084,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2075,
+        "ms": 616,
         "netCost": 9850,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5116,7 +5105,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 10213,
+        "ms": 7190,
         "netPrice": 30150,
         "loanInAward": true,
         "parentPlus": false,
@@ -5153,7 +5142,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Harrow Grant ................................. $14,400"
+              "evidence": "Harrow Grant ................................... $14,400"
             },
             {
               "label": "Founders Award",
@@ -5162,7 +5151,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "yes",
               "condition": "cumulative GPA of 3.25 or higher",
-              "evidence": "Founders Award ................................. $5,750\n(renewable with a cumulative GPA of 3.25 or higher)"
+              "evidence": "Founders Award ................................... $5,750\n(renewable with a cumulative GPA of 3.25 or higher)"
             },
             {
               "label": "Enrollment Incentive (year 1)",
@@ -5171,7 +5160,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "no",
               "condition": null,
-              "evidence": "Enrollment Incentive (year 1) .................. $2,150\n(first year only)"
+              "evidence": "Enrollment Incentive (year 1) ................... $2,150\n(first year only)"
             },
             {
               "label": "Direct Sub Loan",
@@ -5180,7 +5169,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Sub Loan ................................. $3,500"
+              "evidence": "Direct Sub Loan ................................... $3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -5189,7 +5178,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan ................................ $2,000"
+              "evidence": "Direct Unsub Loan ................................... $2,000"
             }
           ],
           "stated": {
@@ -5201,7 +5190,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2019,
+        "ms": 2301,
         "netCost": 24650,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5222,7 +5211,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 7607,
+        "ms": 5212,
         "netPrice": 58500,
         "loanInAward": true,
         "parentPlus": false,
@@ -5250,7 +5239,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Pell Grant $3,200 $3,200 $6,400"
+              "evidence": "Pell Grant\t$3,200\t$3,200\t$6,400"
             },
             {
               "label": "Need-Based Grant",
@@ -5259,7 +5248,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Need-Based Grant $1,775 $1,775 $3,550"
+              "evidence": "Need-Based Grant\t$1,775\t$1,775\t$3,550"
             },
             {
               "label": "Federal Work-Study",
@@ -5268,7 +5257,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Work-Study $1,200 $1,200 $2,400"
+              "evidence": "Federal Work-Study\t$1,200\t$1,200\t$2,400"
             },
             {
               "label": "Direct Sub Loan",
@@ -5277,7 +5266,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Sub Loan $1,750 $1,750 $3,500"
+              "evidence": "Direct Sub Loan\t$1,750\t$1,750\t$3,500"
             },
             {
               "label": "Direct Unsub Loan",
@@ -5286,19 +5275,19 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Direct Unsub Loan $1,000 $1,000 $2,000"
+              "evidence": "Direct Unsub Loan\t$1,000\t$1,000\t$2,000"
             }
           ],
           "stated": {
             "totalAid": 17850,
             "netCost": 46100,
-            "netCostLabel": null
+            "netCostLabel": "Amount You Owe"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 2213,
+        "ms": 694,
         "netCost": 46100,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5319,7 +5308,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 21837,
+        "ms": 18601,
         "netPrice": 18950,
         "loanInAward": true,
         "parentPlus": true,
@@ -5404,7 +5393,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 2240,
+        "ms": 642,
         "netCost": 11450,
         "totalLoans": 11000,
         "hasParentPlus": true
@@ -5425,7 +5414,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 7137,
+        "ms": 4922,
         "netPrice": 53600,
         "loanInAward": false,
         "parentPlus": false,
@@ -5475,7 +5464,7 @@
             }
           ],
           "stated": {
-            "totalAid": 18350,
+            "totalAid": null,
             "netCost": 34600,
             "netCostLabel": "Cost After Grants"
           }
@@ -5483,7 +5472,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 12559,
+        "ms": 2106,
         "netCost": 34600,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5504,7 +5493,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5347,
+        "ms": 19283,
         "netPrice": 48800,
         "loanInAward": false,
         "parentPlus": false,
@@ -5574,13 +5563,13 @@
           "stated": {
             "totalAid": null,
             "netCost": 48800,
-            "netCostLabel": "Net Price"
+            "netCostLabel": null
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 3618,
+        "ms": 730,
         "netCost": 48800,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5601,12 +5590,12 @@
       },
       "ours": {
         "ok": true,
-        "ms": 31333,
+        "ms": 19361,
         "netPrice": 51700,
         "loanInAward": false,
         "parentPlus": false,
         "linesExact": true,
-        "retried": true,
+        "retried": false,
         "offer": {
           "school": "Marlow University",
           "academicYear": "2027-2028",
@@ -5695,7 +5684,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 815,
+        "ms": 1075,
         "netCost": 47200,
         "totalLoans": 10800,
         "hasParentPlus": false
@@ -5716,7 +5705,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 33968,
+        "ms": 4803,
         "netPrice": 43250,
         "loanInAward": false,
         "parentPlus": false,
@@ -5741,7 +5730,7 @@
               "label": "Pell Grant",
               "amount": 4250,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "pell",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Pell Grant $4,250"
@@ -5759,7 +5748,7 @@
               "label": "Presidential Scholarship",
               "amount": 7700,
               "period": "year",
-              "typeGuess": "institutional_grant",
+              "typeGuess": "merit_scholarship",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Presidential Scholarship $7,700"
@@ -5804,13 +5793,13 @@
           "stated": {
             "totalAid": 27500,
             "netCost": 38750,
-            "netCostLabel": null
+            "netCostLabel": "Net Price"
           }
         }
       },
       "naive": {
         "ok": true,
-        "ms": 5703,
+        "ms": 1955,
         "netCost": 38750,
         "totalLoans": 5500,
         "hasParentPlus": false
@@ -5831,7 +5820,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 29024,
+        "ms": 3420,
         "netPrice": 54950,
         "loanInAward": true,
         "parentPlus": false,
@@ -5889,7 +5878,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 725,
+        "ms": 616,
         "netCost": 47250,
         "totalLoans": 7700,
         "hasParentPlus": false
@@ -5910,7 +5899,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 5315,
+        "ms": 4339,
         "netPrice": 26000,
         "loanInAward": true,
         "parentPlus": false,
@@ -5977,7 +5966,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 759,
+        "ms": 623,
         "netCost": 10450,
         "totalLoans": 11050,
         "hasParentPlus": false
@@ -5998,7 +5987,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 30082,
+        "ms": 19215,
         "netPrice": 44550,
         "loanInAward": true,
         "parentPlus": false,
@@ -6026,7 +6015,7 @@
               "typeGuess": "pell",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Pell Grant .................................... $850"
+              "evidence": "Fed Pell Grant .................... $850"
             },
             {
               "label": "MAP Grant (Illinois)",
@@ -6035,7 +6024,7 @@
               "typeGuess": "state_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "MAP Grant (Illinois) ................................ $7,700"
+              "evidence": "MAP Grant (Illinois) ................ $7,700"
             },
             {
               "label": "University Grant",
@@ -6044,7 +6033,7 @@
               "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "University Grant ................................. $7,650"
+              "evidence": "University Grant .................. $7,650"
             },
             {
               "label": "Federal Work-Study",
@@ -6053,7 +6042,7 @@
               "typeGuess": "work_study",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Federal Work-Study ................................ $1,100"
+              "evidence": "Federal Work-Study ................ $1,100"
             },
             {
               "label": "Fed Direct Subsidized",
@@ -6062,7 +6051,7 @@
               "typeGuess": "direct_subsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Subsidized ............................. $2,550"
+              "evidence": "Fed Direct Subsidized ............. $2,550"
             },
             {
               "label": "Fed Direct Unsub",
@@ -6071,7 +6060,7 @@
               "typeGuess": "direct_unsubsidized",
               "renewable": "unknown",
               "condition": null,
-              "evidence": "Fed Direct Unsub ................................... $2,950"
+              "evidence": "Fed Direct Unsub .................. $2,950"
             }
           ],
           "stated": {
@@ -6083,9 +6072,9 @@
       },
       "naive": {
         "ok": true,
-        "ms": 5641,
+        "ms": 950,
         "netCost": 37950,
-        "totalLoans": 5405,
+        "totalLoans": 5400,
         "hasParentPlus": false
       }
     },
@@ -6104,7 +6093,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 25483,
+        "ms": 18933,
         "netPrice": 43650,
         "loanInAward": true,
         "parentPlus": true,
@@ -6189,7 +6178,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 1312,
+        "ms": 1414,
         "netCost": 15100,
         "totalLoans": 24050,
         "hasParentPlus": true
@@ -6210,7 +6199,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 8217,
+        "ms": 5434,
         "netPrice": 53700,
         "loanInAward": true,
         "parentPlus": true,
@@ -6235,7 +6224,7 @@
               "label": "Federal Supplemental Educational Opportunity Grant",
               "amount": 3900,
               "period": "year",
-              "typeGuess": "state_grant",
+              "typeGuess": "institutional_grant",
               "renewable": "unknown",
               "condition": null,
               "evidence": "Federal Supplemental Educational Opportunity Grant $1,950 $1,950 $3,900"
@@ -6286,7 +6275,7 @@
       },
       "naive": {
         "ok": true,
-        "ms": 802,
+        "ms": 665,
         "netCost": 32900,
         "totalLoans": 18200,
         "hasParentPlus": true
@@ -6307,7 +6296,7 @@
       },
       "ours": {
         "ok": true,
-        "ms": 8755,
+        "ms": 5037,
         "netPrice": 51455,
         "loanInAward": true,
         "parentPlus": true,
@@ -6383,11 +6372,12 @@
       },
       "naive": {
         "ok": true,
-        "ms": 3855,
+        "ms": 1409,
         "netCost": 37155,
         "totalLoans": 9800,
         "hasParentPlus": true
       }
     }
-  ]
+  ],
+  "rescoredAt": "2026-12-16T20:34:51.603Z"
 }

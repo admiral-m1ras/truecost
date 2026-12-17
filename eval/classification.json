@@ -59,15 +59,15 @@
   },
   "generatedLetterLines": {
     "n": 333,
-    "baseAccuracyPct": 89.2,
+    "baseAccuracyPct": 89.8,
     "extendedAccuracyPct": 97.9,
-    "curatedAccuracyPct": 97.3
+    "curatedAccuracyPct": 97.9
   },
   "inventHeldOut": {
     "n": 143,
-    "baseAccuracyPct": 83.9,
+    "baseAccuracyPct": 85.3,
     "extendedAccuracyPct": 88.1,
-    "curatedAccuracyPct": 86.7
+    "curatedAccuracyPct": 88.1
   },
   "misses": {
     "base": [
@@ -83,10 +83,8 @@
       "Badger Honor Fellowship -> merit_scholarship",
       "Beijing University Graduate Stipend (Non-Repayable) -> institutional_grant",
       "Student Employment Award -> work_study",
-      "Private Education Loan -> private_loan",
       "Departmental Fellowship -> institutional_grant",
       "WS-Job -> work_study",
-      "Fixed-Rate Private Education Loan -> private_loan",
       "Future-Dated Disbursement Loan -> private_loan",
       "Makerere University Student Aid Fund -> institutional_grant",
       "Borsa di Studio Regionale (Lazio) -> state_grant",

@@ -29,7 +29,9 @@ import {
 } from "@/lib/contracts";
 
 const run = process.env.npm_lifecycle_event === "eval";
-const live = run && !!process.env.ADAPTION_API_KEY && process.env.MOCK_AI !== "1";
+/** EVAL_RESCORE=1: no model calls; re-score the saved extractions in eval/results.json with the current engine. */
+const rescore = run && process.env.EVAL_RESCORE === "1";
+const live = run && !rescore && !!process.env.ADAPTION_API_KEY && process.env.MOCK_AI !== "1";
 /** Adaption has a per-user inference rate limit (429, "retry after 60 seconds"); 4 at once hit it. */
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 2);
 /** Credits per 1M tokens, in / out (docs/ADAPTION.md). */
@@ -182,7 +184,7 @@ interface Row {
   naive: { ok: boolean; ms: number; error?: string } & Partial<Naive>;
 }
 
-async function scoreLetter(l: Letter): Promise<{ ours: () => Promise<Row["ours"]>; naive: () => Promise<Row["naive"]>; truth: Row["truth"]; truthA: OfferAnalysis }> {
+function truthFor(l: Letter): { truth: Row["truth"]; truthA: OfferAnalysis } {
   const truthOffer = truthOf(l);
   const truthA = analyzeOffer(truthOffer, DEFAULT_ASSUMPTIONS, l.id);
   const truth = {
@@ -193,6 +195,11 @@ async function scoreLetter(l: Letter): Promise<{ ours: () => Promise<Row["ours"]
     parentPlus: truthOffer.aidItems.some((i) => i.typeGuess === "parent_plus"),
     loans: LOAN_CATS.reduce((s, c) => s + truthA.totals[c], 0),
   };
+  return { truth, truthA };
+}
+
+async function scoreLetter(l: Letter): Promise<{ ours: () => Promise<Row["ours"]>; naive: () => Promise<Row["naive"]>; truth: Row["truth"]; truthA: OfferAnalysis }> {
+  const { truth, truthA } = truthFor(l);
   const ours = async (): Promise<Row["ours"]> => {
     let t = Date.now();
     try {
@@ -279,7 +286,7 @@ const categoryOfType = (t: AidType): Category => AID_TYPE_TABLE.find((i) => i.ty
 function classifyWith(table: AidTypeInfo[], label: string, typeGuess: AidType): Category {
   const l = label.toLowerCase();
   const kw = (t: AidType) => table.find((i) => i.type === t)?.keywords ?? [];
-  if (l.includes("loan")) {
+  if (/\bloans?\b/.test(l)) {
     return kw("parent_plus").some((k) => l.includes(k)) ? "loan_parent" : kw("private_loan").some((k) => l.includes(k)) ? "loan_private" : "loan_student";
   }
   let best: { type: AidType; length: number } | null = null;
@@ -302,7 +309,7 @@ function learnKeywords(train: { label: string; type: AidType }[]): Record<string
       byGram.set(g, m);
     }
   }
-  const base = new Set(AID_TYPE_TABLE.flatMap((i) => i.keywords));
+  const base = new Set(baseTable().flatMap((i) => i.keywords));
   const learned: Record<string, string[]> = {};
   for (const [g, m] of byGram) {
     const total = [...m.values()].reduce((s, x) => s + x, 0);
@@ -312,7 +319,15 @@ function learnKeywords(train: { label: string; type: AidType }[]): Record<string
   return learned;
 }
 
-/** Proposed additions to AID_TYPE_TABLE, picked from the learned keywords. */
+/** The shipped table without the curated keywords: what the rules knew before Invent. */
+function baseTable(): AidTypeInfo[] {
+  return AID_TYPE_TABLE.map((i) => ({ ...i, keywords: i.keywords.filter((k) => !(CURATED[i.type] ?? []).includes(k)) }));
+}
+
+/**
+ * The keywords shipped in AID_TYPE_TABLE on top of the base: "unsub", "seog" and "trustee" were learned from
+ * Invent labels; the others were written by hand after the first run's misses (benchmark letters L28, L30, L43).
+ */
 const CURATED: Record<string, string[]> = {
   direct_unsubsidized: ["unsub"],
   fseog: ["seog"],
@@ -329,7 +344,9 @@ function classification(truthItems: AidItem[]) {
   const train = invent.filter((_, i) => i % 2 === 0);
   const test = invent.filter((_, i) => i % 2 === 1);
   const learned = learnKeywords(train);
-  const extend = (extra: Record<string, string[]>) => AID_TYPE_TABLE.map((i) => ({ ...i, keywords: [...i.keywords, ...(extra[i.type] ?? [])] }));
+  // "Base" is the shipped table without the curated Invent keywords, so rerunning this keeps measuring the same thing.
+  const base = baseTable();
+  const extend = (extra: Record<string, string[]>) => base.map((i) => ({ ...i, keywords: [...i.keywords, ...(extra[i.type] ?? [])] }));
   const extended = extend(learned);
   // The learned words a human would ship: multi-word or unambiguous ones ("study", "private" alone are not).
   const curated = extend(CURATED);
@@ -349,18 +366,18 @@ function classification(truthItems: AidItem[]) {
     curatedKeywords: CURATED,
     generatedLetterLines: {
       n: lettersSet.length,
-      baseAccuracyPct: score(AID_TYPE_TABLE, lettersSet),
+      baseAccuracyPct: score(base, lettersSet),
       extendedAccuracyPct: score(extended, lettersSet),
       curatedAccuracyPct: score(curated, lettersSet),
     },
     inventHeldOut: {
       n: test.length,
-      baseAccuracyPct: score(AID_TYPE_TABLE, test),
+      baseAccuracyPct: score(base, test),
       extendedAccuracyPct: score(extended, test),
       curatedAccuracyPct: score(curated, test),
     },
     misses: {
-      base: test.filter((x) => classifyWith(AID_TYPE_TABLE, x.label, "other") !== categoryOfType(x.type)).slice(0, 25).map((x) => `${x.label} -> ${x.type}`),
+      base: test.filter((x) => classifyWith(base, x.label, "other") !== categoryOfType(x.type)).slice(0, 25).map((x) => `${x.label} -> ${x.type}`),
     },
   };
 }
@@ -373,6 +390,22 @@ describe.runIf(run)("S9 benchmark", () => {
     const c = classification(items);
     console.log(JSON.stringify({ ...c, misses: undefined }, null, 1));
     writeFileSync("eval/classification.json", JSON.stringify(c, null, 2) + "\n");
+  });
+
+  it.runIf(rescore)("re-scores the saved extractions with the current engine (no model calls)", () => {
+    const saved = JSON.parse(readFileSync("eval/results.json", "utf8"));
+    const byId = new Map(letters().map((l) => [l.id, l]));
+    const rows: Row[] = saved.rows.map((r: Row) => {
+      const { truth, truthA } = truthFor(byId.get(r.id)!);
+      if (!r.ours.ok || !r.ours.offer) return { ...r, truth };
+      const a = analyzeOffer(r.ours.offer, DEFAULT_ASSUMPTIONS, r.id);
+      const ours = { ...r.ours, netPrice: a.netPriceGao, loanInAward: has(a, "LOAN_IN_AWARD"), parentPlus: has(a, "PARENT_PLUS"), linesExact: lineKey(a) === lineKey(truthA) };
+      return { ...r, truth, ours };
+    });
+    const byKind = Object.fromEntries((["txt", "pdf", "photo"] as Kind[]).map((k) => [k, metrics(rows.filter((r) => r.kind === k))]));
+    const out = { ...saved, rescoredAt: new Date().toISOString(), all: metrics(rows), byKind, classification: JSON.parse(readFileSync("eval/classification.json", "utf8")), rows };
+    writeFileSync("eval/results.json", JSON.stringify(out, null, 2) + "\n");
+    console.log(JSON.stringify(out.all, null, 1));
   });
 
   it.runIf(live)(
