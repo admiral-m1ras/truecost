@@ -30,7 +30,8 @@ export function NegotiatePanel({ analyses, comparison, targetId, onTargetChange 
   const target = analyses.find((a) => a.id === targetId) ?? analyses[0];
   const ask = matchAsk(target, comparison);
   const cheapest = analyses.find((a) => a.id === comparison.cheapestId);
-  const fileBase = `appeal-${target.school.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+  const letterSchool = (result && analyses.find((a) => a.id === result.forId)?.school) ?? target.school;
+  const fileBase = `appeal-${letterSchool.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
   async function draft() {
     setLoading(true);
@@ -99,7 +100,7 @@ export function NegotiatePanel({ analyses, comparison, targetId, onTargetChange 
           </p>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-4">
-          <Button onClick={draft} loading={loading} variant="accent">
+          <Button id="negotiate-draft" onClick={draft} loading={loading} variant="accent">
             {loading ? "Drafting…" : result ? "Draft it again" : "Draft the appeal letter"}
           </Button>
           <p className="text-sm text-muted">Public universities rarely change aid because of a competing offer. Private colleges are likelier to.</p>

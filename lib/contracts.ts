@@ -69,7 +69,7 @@ export type ExtractedOffer = z.infer<typeof ExtractedOfferSchema>;
 /** JSON Schema for `response_format: { type: "json_schema" }` (all keys required, no extras). */
 export const ExtractedOfferJsonSchema = z.toJSONSchema(ExtractedOfferSchema);
 
-// ---------- What the engine computes (lib/engine, written by hand) ----------
+// ---------- What the engine computes (lib/engine, plain TypeScript, no AI) ----------
 
 export const CATEGORIES = ["gift", "earned", "loan_student", "loan_parent", "loan_private", "unknown"] as const;
 export type Category = (typeof CATEGORIES)[number];

@@ -88,8 +88,13 @@ export function normalizeMoney(raw: unknown): unknown {
   for (const k of ["totalAid", "netCost"]) if (o.stated) o.stated[k] = toNumber(o.stated[k]);
   // The last key of the schema; a model cut off at max_tokens drops it first.
   if (o.stated && o.stated.netCostLabel === undefined) o.stated.netCostLabel = null;
-  for (const item of o.aidItems ?? []) item.amount = toNumber(item.amount);
-  o.termsPerYear = toNumber(o.termsPerYear) ?? 2;
+  // Some letters print aid as deductions ("-$5,000"); the line is still worth $5,000.
+  for (const item of o.aidItems ?? []) {
+    item.amount = toNumber(item.amount);
+    if (typeof item.amount === "number" && item.amount < 0) item.amount = Math.abs(item.amount);
+  }
+  // Semesters or quarters only: anything else (0, 4, 2.5) would silently rescale every per-term amount.
+  o.termsPerYear = toNumber(o.termsPerYear) === 3 ? 3 : 2;
   return o;
 }
 
@@ -99,7 +104,13 @@ const squash = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 export function unverifiedItems(offer: ExtractedOffer, text: string | null): number[] | null {
   if (!text) return null;
   const hay = squash(text);
-  return offer.aidItems.flatMap((item, i) => (hay.includes(squash(item.evidence)) ? [] : [i]));
+  // No quote at all is not proof: an empty string is "in" every text.
+  return offer.aidItems.flatMap((item, i) => {
+    const quote = squash(item.evidence);
+    // The quote must be in the letter, and the line's amount must be in the quote ("$4,950" or "4950").
+    const amountInQuote = item.evidence.replace(/[$,\s]/g, "").includes(String(Math.round(item.amount)));
+    return quote !== "" && hay.includes(quote) && amountInQuote ? [] : [i];
+  });
 }
 
 export async function extractOffer(input: ExtractInput): Promise<ExtractResult> {
@@ -148,9 +159,18 @@ export async function extractOffer(input: ExtractInput): Promise<ExtractResult> 
   return done(input.name, parsed.data, second.model, started, text);
 }
 
+/** At least one cost, aid line or stated total: otherwise the model read something that is not an aid letter. */
+export function looksLikeAidLetter(offer: ExtractedOffer): boolean {
+  const costs = Object.entries(offer.coa).some(([k, v]) => k !== "period" && typeof v === "number" && v > 0);
+  return costs || offer.aidItems.length > 0 || offer.stated.netCost !== null || offer.stated.totalAid !== null;
+}
+
 /** An error whose message is meant for the user (the route passes it through). */
 export class UserFacingError extends Error {}
 
 function done(fileName: string, offer: ExtractedOffer, model: string, started: number, text: string | null): ExtractResult {
+  if (!looksLikeAidLetter(offer)) {
+    throw new UserFacingError("This doesn't look like an aid letter: we found no costs and no aid in it. Send the financial aid award letter itself.");
+  }
   return { fileName, offer, model, ms: Date.now() - started, mock: false, unverifiedItems: unverifiedItems(offer, text) };
 }

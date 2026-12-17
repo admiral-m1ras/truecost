@@ -122,10 +122,18 @@ function Understatement({ analysis }: { analysis: OfferAnalysis }) {
       </Callout>
     );
   }
-  if (u.total < 1) {
+  if (Math.abs(u.total) < 1) {
     return (
       <Callout tone="success" title="This letter's number holds up" className="mt-4">
         It says you pay {usd(stated)}, which matches the real net price of {usd(analysis.netPriceGao)} a year.
+      </Callout>
+    );
+  }
+  if (u.total < 0) {
+    return (
+      <Callout tone="info" title="This letter's number is on the safe side" className="mt-4">
+        It says you pay {usd(stated)}, more than the real net price of {usd(analysis.netPriceGao)} a year. It may count
+        costs we don&apos;t, such as fees or a meal plan upgrade.
       </Callout>
     );
   }

@@ -11,6 +11,8 @@ import { uid } from "./ids";
 import { sampleLetters } from "./samples";
 import type { Letter, OfferEntry } from "./types";
 
+const PARALLEL_READS = 2;
+
 const STORAGE_KEY = "truecost:letters:v1";
 
 function looksLikeEntry(value: unknown): value is OfferEntry {
@@ -41,6 +43,19 @@ export function useLetters() {
   const [letters, setLetters] = useState<Letter[]>(restore);
   const [notice, setNotice] = useState<string | null>(null);
   const files = useRef(new Map<string, { file: File; kind: FileKind }>());
+  // At most two letters are read at once: Adaption answers 429 to more parallel requests from one key.
+  const busy = useRef(0);
+  const waiting = useRef<(() => void)[]>([]);
+  async function withSlot<T>(job: () => Promise<T>): Promise<T> {
+    if (busy.current >= PARALLEL_READS) await new Promise<void>((go) => waiting.current.push(go));
+    busy.current += 1;
+    try {
+      return await job();
+    } finally {
+      busy.current -= 1;
+      waiting.current.shift()?.();
+    }
+  }
 
   useEffect(() => {
     try {
@@ -60,7 +75,7 @@ export function useLetters() {
     if (!source) return;
     patch(id, { status: "preparing", message: undefined, retryable: undefined });
     try {
-      const res = await extractFile(source.file, source.kind, (stage) => patch(id, { status: stage }));
+      const res = await withSlot(() => extractFile(source.file, source.kind, (stage) => patch(id, { status: stage })));
       if (res.ok) {
         files.current.delete(id);
         patch(id, { status: "done", message: undefined, entry: entryFromResult(id, res.result) });
@@ -77,26 +92,42 @@ export function useLetters() {
     const rows: Letter[] = [];
     const started: string[] = [];
     let skipped = 0;
+    const duplicates: string[] = [];
+    const seen = new Set(letters.filter((l) => l.status !== "error").map((l) => `${l.fileName}|${l.fileSize}`));
     for (const file of incoming) {
       const id = uid();
       const verdict = classifyFile(file);
-      if ("error" in verdict) {
+      const key = `${file.name}|${file.size}`;
+      if (seen.has(key)) {
+        duplicates.push(file.name);
+      } else if ("error" in verdict) {
         rows.push({ id, fileName: file.name, fileSize: file.size, status: "error", message: verdict.error });
       } else if (slots <= 0) {
         skipped += 1;
       } else {
         slots -= 1;
+        seen.add(key);
         files.current.set(id, { file, kind: verdict.kind });
         rows.push({ id, fileName: file.name, fileSize: file.size, status: "preparing" });
         started.push(id);
       }
     }
-    setNotice(skipped > 0 ? `You can compare up to ${MAX_FILES} letters. ${plural(skipped, "file")} wasn't added.` : null);
+    const notes = [
+      skipped > 0 ? `You can compare up to ${MAX_FILES} letters. ${plural(skipped, "file")} ${skipped === 1 ? "wasn't" : "weren't"} added.` : "",
+      duplicates.length ? `${duplicates.join(", ")} ${duplicates.length === 1 ? "is" : "are"} already added.` : "",
+    ].filter(Boolean);
+    setNotice(notes.length ? notes.join(" ") : null);
     setLetters((prev) => [...prev, ...rows]);
     for (const id of started) void run(id);
   }
 
   function retry(id: string) {
+    // A failed letter doesn't hold a slot, so the others may have filled all of them meanwhile.
+    const active = letters.filter((l) => l.status !== "error" && l.id !== id).length;
+    if (active >= MAX_FILES) {
+      setNotice(`You can compare up to ${MAX_FILES} letters. Remove one to retry this file.`);
+      return;
+    }
     void run(id);
   }
 

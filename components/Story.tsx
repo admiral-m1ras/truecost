@@ -64,8 +64,8 @@ function Body({ card, onExit }: { card: StoryCard; onExit: (to: StoryExit) => vo
             they don&apos;t {hl("say")}.
           </Title>
           <ul className="enter mt-8 flex flex-wrap gap-2" style={d(500)}>
-            {card.schools.map((s) => (
-              <li key={s} className="rounded-full border px-4 py-1.5 text-sm" style={{ borderColor: "color-mix(in srgb, currentColor 30%, transparent)" }}>
+            {card.schools.map((s, n) => (
+              <li key={`${n}-${s}`} className="rounded-full border px-4 py-1.5 text-sm" style={{ borderColor: "color-mix(in srgb, currentColor 30%, transparent)" }}>
                 {s}
               </li>
             ))}
@@ -250,7 +250,15 @@ export function Story({ cards, onExit }: { cards: StoryCard[]; onExit: (to: Stor
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const onControl = (e.target as HTMLElement | null)?.closest?.("button, a");
-      if (e.key === "Escape") onExit("compare");
+      if (e.key === "Tab") {
+        // aria-modal: Tab cycles through the story's own buttons, never the page hidden behind it.
+        const own = [...(dialog.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]") ?? [])];
+        if (!own.length) return;
+        const at = own.indexOf(document.activeElement as HTMLElement);
+        const to = e.shiftKey ? (at <= 0 ? own.length - 1 : at - 1) : at === -1 || at === own.length - 1 ? 0 : at + 1;
+        e.preventDefault();
+        own[to].focus();
+      } else if (e.key === "Escape") onExit("compare");
       else if (e.key === "ArrowRight" || (e.key === " " && !onControl)) {
         e.preventDefault();
         next();

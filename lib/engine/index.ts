@@ -54,7 +54,8 @@ const keywordsOf = (type: AidType): string[] => typeInfo(type)?.keywords ?? [];
 
 /**
  * Decides what a line really is, from its label first and the model's guess last:
- * 1. A label containing "loan" is a loan, whatever else it says ("Nursing Scholarship Loan").
+ * 1. A label with the word "loan" is a loan, whatever else it says ("Nursing Scholarship Loan").
+ *    A whole word: "Sloan Scholarship" is not a loan.
  * 2. Otherwise the longest keyword match in AID_TYPE_TABLE wins; disagreeing with the guess means
  *    a human should look.
  * 3. With no keyword, the guess decides and a human should look.
@@ -62,7 +63,9 @@ const keywordsOf = (type: AidType): string[] => typeInfo(type)?.keywords ?? [];
 export function classifyItem(item: AidItem): Pick<ClassifiedItem, "category" | "ruleId" | "needsReview"> {
   const label = item.label.toLowerCase();
 
-  if (label.includes("loan")) {
+  // "No-Loan Grant", "Loan Replacement Grant", "Loan-Free Scholarship": gifts that replace loans, not loans.
+  const replacesLoans = /\bno[- ]loans?\b|\bloans?[- ](replacement|free)\b/.test(label);
+  if (/\bloans?\b/.test(label) && !replacesLoans) {
     const category: Category = keywordsOf("parent_plus").some((k) => label.includes(k))
       ? "loan_parent"
       : keywordsOf("private_loan").some((k) => label.includes(k))
@@ -114,9 +117,13 @@ function costOfAttendance(offer: ExtractedOffer, assumptions: Assumptions): CoaR
   const lines = [coa.tuitionFees, coa.housingFood, coa.books, coa.transportation, coa.personal, coa.other];
   const letter = (coa.total ?? lines.reduce<number>((sum, v) => sum + (v ?? 0), 0)) * perYear;
 
-  // An "other" line may already hold the living costs, so impute only when it is absent.
+  // An "other" line may already hold the living costs, so impute only when it is absent. A letter that prints
+  // only a total, with no lines at all, has already counted them: nothing to add.
+  const onlyTotal = coa.total !== null && lines.every((v) => v === null);
   const missing =
-    coa.other === null ? (Object.keys(INDIRECT_LINES) as IndirectLine[]).filter((line) => coa[line] === null) : [];
+    coa.other === null && !onlyTotal
+      ? (Object.keys(INDIRECT_LINES) as IndirectLine[]).filter((line) => coa[line] === null)
+      : [];
   const imputed = missing.reduce((sum, line) => sum + assumptions.imputedIndirect[line], 0);
   return { letter, imputed, missing };
 }
@@ -207,9 +214,14 @@ function buildFlags({ items, totals, coa, understatement, statedTotalAid, parent
   const add = (flag: Omit<Flag, "itemIndex"> & { itemIndex?: number }) =>
     flags.push({ ...flag, itemIndex: flag.itemIndex ?? null });
 
-  // Loans count as "aid" if the letter subtracted them, or if its total aid already includes them.
-  const loansCountedAsAid =
-    (understatement?.loansSubtracted ?? 0) > 0 || (statedTotalAid !== null && statedTotalAid >= G + L - 1);
+  // Loans count as "aid" if the letter's "you pay" subtracted them. A letter with no "you pay" is judged by its
+  // total aid instead: more than grants and work-study together, or exactly grants plus loans. When there is a
+  // "you pay", total aid is not used: a letter can sum grants and loans in a separate line and still price honestly.
+  const totalHasLoans =
+    understatement === null &&
+    statedTotalAid !== null &&
+    (statedTotalAid > G + E + 1 || Math.abs(statedTotalAid - (G + L)) <= 1);
+  const loansCountedAsAid = (understatement?.loansSubtracted ?? 0) > 0 || totalHasLoans;
   if (L > 0 && loansCountedAsAid) {
     add({
       code: "LOAN_IN_AWARD",
@@ -338,7 +350,9 @@ export function analyzeOffer(offer: ExtractedOffer, assumptions: Assumptions, id
   const netPriceGao = coaTotal - G;
 
   // 5. How far the letter's own "you pay" is from it, and why.
-  const stated = offer.stated.netCost;
+  // A letter that prices one term prints its own totals per term too: compare them per year.
+  const statedPerYear = offer.coa.period === "term" ? offer.termsPerYear : 1;
+  const stated = offer.stated.netCost === null ? null : offer.stated.netCost * statedPerYear;
   const understatement =
     stated === null ? null : explainUnderstatement(stated, coa.letter, coa.imputed, netPriceGao, { G, E, L });
 
@@ -385,7 +399,7 @@ export function analyzeOffer(offer: ExtractedOffer, assumptions: Assumptions, id
       totals,
       coa,
       understatement,
-      statedTotalAid: offer.stated.totalAid,
+      statedTotalAid: offer.stated.totalAid === null ? null : offer.stated.totalAid * statedPerYear,
       parentPlus,
       years: assumptions.years,
     }),

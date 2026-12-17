@@ -38,7 +38,7 @@ export const AID_TYPE_TABLE: AidTypeInfo[] = [
   {
     type: "work_study",
     category: "earned",
-    keywords: ["work-study", "work study", "fws", "student employment", "campus employment", "campus job"],
+    keywords: ["work-study", "work study", "fws", "fws award", "work-study award", "work study award", "student employment", "campus employment", "campus job"],
     source: { label: "Federal Work-Study", url: "https://studentaid.gov/understand-aid/types/work-study" },
   },
   {
@@ -53,7 +53,7 @@ export const AID_TYPE_TABLE: AidTypeInfo[] = [
   {
     type: "direct_unsubsidized",
     category: "loan_student",
-    keywords: ["unsubsidized", "unsub"],
+    keywords: ["unsubsidized", "unsub", "stafford"],
     source: {
       label: "Direct Subsidized and Unsubsidized Loans",
       url: "https://studentaid.gov/understand-aid/types/loans/subsidized-unsubsidized",
@@ -68,10 +68,10 @@ export const AID_TYPE_TABLE: AidTypeInfo[] = [
   {
     type: "private_loan",
     category: "loan_private",
-    keywords: ["private loan", "alternative loan", "sallie mae", "discover student", "college ave"],
+    keywords: ["private loan", "private education loan", "private student loan", "alternative loan", "sallie mae", "discover student", "college ave"],
     source: { label: "Federal vs. private loans", url: "https://studentaid.gov/understand-aid/types/loans/federal-vs-private" },
   },
-  { type: "institutional_loan", category: "loan_student", keywords: ["institutional loan", "university loan", "college loan"], source: FSA_TYPES },
+  { type: "institutional_loan", category: "loan_student", keywords: ["institutional loan", "university loan", "college loan", "perkins"], source: FSA_TYPES },
   { type: "other", category: "unknown", keywords: [], source: FSA_TYPES },
 ];
 

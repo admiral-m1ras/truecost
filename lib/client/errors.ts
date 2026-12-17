@@ -6,7 +6,3 @@ export class UserError extends Error {
   }
 }
 
-export function messageOf(e: unknown, fallback: string): string {
-  if (e instanceof UserError) return e.message;
-  return fallback;
-}

@@ -72,7 +72,7 @@ export function MoneyInput({
   const [draft, setDraft] = useState<string | null>(null);
   const shown = draft ?? (value === null ? "" : String(value));
   const parsed = shown.trim() === "" ? null : Number(shown.replace(/[$,\s]/g, ""));
-  const invalid = parsed !== null && (Number.isNaN(parsed) || parsed < 0);
+  const invalid = parsed !== null && (!Number.isFinite(parsed) || parsed < 0);
   return (
     <input
       type="text"
@@ -85,7 +85,7 @@ export function MoneyInput({
         setDraft(text);
         if (text.trim() === "") return onChange(nullable ? null : 0);
         const n = Number(text.replace(/[$,\s]/g, ""));
-        if (!Number.isNaN(n) && n >= 0) onChange(n);
+        if (Number.isFinite(n) && n >= 0) onChange(n);
       }}
       onBlur={() => setDraft(null)}
       className={cn(CONTROL, "num text-right", className)}

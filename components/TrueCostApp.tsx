@@ -105,8 +105,10 @@ export default function TrueCostApp() {
     setStep(to === "xray" ? "xray" : "compare");
     // After the screen behind the story has rendered: land on its title, or on the appeal panel.
     setTimeout(() => {
-      document.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
-      if (to === "negotiate") document.getElementById("negotiate-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (to === "negotiate") {
+        document.getElementById("negotiate-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("negotiate-draft")?.focus({ preventScroll: true });
+      } else document.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
     }, 120);
   }
 
